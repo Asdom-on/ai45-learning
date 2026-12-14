@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'none'; media-src 'none'; connect-src https: http://localhost:* http://127.0.0.1:*; frame-src https://player.bilibili.com; child-src https://player.bilibili.com 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="45 天双线学习计划：主线 AI 应用开发（FastAPI、大模型 API、RAG 项目），辅线 AI 运维与模型部署（Docker、Ollama/vLLM、监控、压测、K8s）。每天 4–5 小时，站内视频、任务打勾、Python 练习判题、验收与笔记，进度只存在你自己的浏览器。">
@@ -12,11 +13,15 @@
 <meta property="og:description" content="主线 AI 应用开发 + 辅线 AI 运维/模型部署，每天 4–5 小时，45 天做出一个可演示的 RAG 应用并完成部署、监控、压测。视频、练习、打勾、笔记都在一页完成。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://asdom-on.github.io/ai45-learning/">
-<meta property="og:image" content="https://asdom-on.github.io/ai45-learning/og-cover.svg">
 <meta property="og:image" content="https://muse.ai/s/aiyun-wei-45tian-xue-xi-gui-hua-fxg6xvs20fw0t/LrbJSZ6yoHvP4dmzb6eQSpcCxW61_Wry88vahzIDxP0/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="AI 应用开发与运维 45 天计划：主线 AI 应用开发，辅线 AI 运维与模型部署">
+<meta property="og:image" content="https://asdom-on.github.io/ai45-learning/og-cover.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:alt" content="AI 应用开发与运维 45 天计划：主线 AI 应用开发，辅线 AI 运维与模型部署">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI 应用开发与运维 45 天计划">
@@ -393,7 +398,7 @@ nav .navin{position:relative;z-index:1}
 #verdict,.hero{scroll-margin-top:72px}
 .cockpit h1 .h1sub::before{content:" · "}
 .noscriptbox{margin-top:16px;border:1px solid var(--warn);background:var(--warnbg);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.6}
-#ioMsg:focus{outline:none}
+#ioMsg:focus{outline:2px solid var(--accent);outline-offset:2px}
 #lastExportInfo{margin:10px 0 0}
 @media (max-width:720px){
 #verdict,.hero{scroll-margin-top:64px}
@@ -464,6 +469,7 @@ nav a.active{background:var(--accent);color:var(--accent-ink)}
 #backTop.show{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .2s,transform .2s}
 @media (hover:hover){.wcard,.btnrow button,.apibox button,.filters button,.daytools button,.exrow button{transition:transform .15s,border-color .15s,box-shadow .15s}.wcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.btnrow button:hover,.apibox button:hover,.filters button:hover,.daytools button:hover,.exrow button:hover{transform:translateY(-1px)}}
 body:has(#videoBar:not([hidden])) #backTop{display:none}
+body:has(#videoBar:not([hidden])){padding-bottom:132px}
 @media (max-width:720px){#continueBtn{flex:1 1 100%;min-height:52px;font-size:16px}}
 @media print{#backTop,.skiplink,#shareBtn{display:none!important}}
 </style>
@@ -478,7 +484,7 @@ body:has(#videoBar:not([hidden])) #backTop{display:none}
 
 <div class="cockpit" id="cockpit" tabindex="-1">
 <h1>AI 应用开发与运维 45 天计划<span class="h1sub">今日学习</span></h1>
-<p class="versionline" title="版本 2026-12-14（第 9 版）">版本 2026-12-14（第 9 版）</p>
+<p class="versionline" title="版本 2026-12-14（第 10 版）">版本 2026-12-14（第 10 版）</p>
 <div class="savealert" id="saveAlert" role="alert" hidden></div>
 <div class="startchoice" id="startChoice" hidden>
 <p><b>第一次来？先选你的开始方式</b>（之后随时能在下方「备份与设置」里改开始日期，进度不丢）：</p>
@@ -550,14 +556,14 @@ body:has(#videoBar:not([hidden])) #backTop{display:none}
 <li><b>我的开始日期 + 按这个日期排 45 天：</b>选你真正开始学的那天，点按钮后 45 天的日期、阶段范围、打卡日历全部平移，已有进度不丢。没确认开始日期前，页面按滚动示例日期（打开页面约一周后）排期预览，不算落后、也不会显示「已结束」，示例日期只展示、不保存为开始日期、导出时记为未确认；确认后就按你自己的日期算，之后日期不会随打开时间平移。</li>
 <li><b>从今天开始：</b>快捷按钮，把开始日期直接设成今天并重排 45 天。防误触同样要点两次确认，4 秒不点自动失效。</li>
 <li><b>打卡日历（45 个小格子）：</b>一格一天，点任意格子直接打开那一天。绿色底=已验收，底部绿线=那个日历日期有学习记录（提前学/补学时绿线落在实际学习日，可能和计划日错位），黄框=今天。标题旁显示连续打卡和累计打卡天数（按实际日期算）。</li>
-<li><b>红色保存报警（出现时）：</b>说明浏览器没能存下进度（无痕模式或空间满），这时立刻点「导出进度」把文件存好，再换普通窗口导入恢复。</li>
-<li><b>同时开两个标签页：</b>进度、开始日期（按最后修改时间）、API 设置和使用说明的折叠状态都会自动同步到另一个标签页；你正在某个输入框里打字时，同步不会覆盖你正在写的内容。但两边同时改同一处时后保存的为准，删除也可能被另一边的旧状态带回来。稳妥做法是只在一个标签页里学习，另一个只看不动。</li>
+<li><b>红色保存报警（出现时）：</b>说明浏览器没能存下进度（无痕模式或空间满），这时立刻点「导出进度」把文件存好，再换普通窗口导入恢复；报警未消除时关闭页面会先弹确认，防止进度悄悄丢失。有进度后本页会向浏览器申请持久化存储（减少长期不用被自动回收的概率），个别浏览器可能弹一次授权询问，拒绝也不影响学习，只是更要勤导出备份。</li>
+<li><b>同时开两个标签页：</b>进度、开始日期（按最后修改时间）、API 设置和使用说明的折叠状态都会自动同步到另一个标签页；你正在某个输入框里打字时，同步不会覆盖你正在写的内容。但两边同时改同一处时，打勾类以同步到的状态为准，笔记/草稿/证据这类文本保留更长的一份（在一边删减变短，另一边的旧长文本可能把删掉的内容带回来），删除也可能被另一边的旧状态带回来。稳妥做法是只在一个标签页里学习，另一个只看不动。</li>
 </ul>
 <h3>隐私与第三方网络请求</h3>
 <ul>
 <li><b>本页本身：</b>进度、笔记、草稿与 API 设置只存当前浏览器的 localStorage，本页代码不会把它们上传，也不需要注册；导出文件不含 API Key。公开链接的托管服务可能记录常规访问日志，这不受本页控制。注意：同一 GitHub 账号下的其他 GitHub Pages 站点与本站同源、共享 localStorage 区域，维护者不要在同一账号下部署来历不明的网页代码；借用他人电脑学习后，记得点 API 区「清除」并导出进度。</li>
 <li><b>B 站视频：</b>只有你点「加载站内视频」后，浏览器才会向 B 站播放器（player.bilibili.com）发请求，B 站可能按其隐私政策使用 Cookie 并读取你的登录状态来决定清晰度；点「在B站打开观看」就是跳转到 B 站。没点加载就不会请求播放器。</li>
-<li><b>Python 练习（Pyodide）：</b>首次点「运行并判题」会从公共 CDN（jsDelivr / unpkg 及其镜像）下载 Python 运行环境，CDN 会看到常规请求信息（如 IP、浏览器标识）；你的代码只在自己浏览器的独立线程里运行，不会上传到 CDN 或本页服务器。</li>
+<li><b>Python 练习（Pyodide）：</b>首次点「运行并判题」会从公共 CDN（jsDelivr / unpkg 及其镜像）下载 Python 运行环境，CDN 会看到常规请求信息（如 IP、浏览器标识）；你的代码只在自己浏览器的独立线程里运行，不会上传到 CDN 或本页服务器。运行环境本身来自公共 CDN、未经完整性校验，判题结果以本地运行为准；只运行你自己写的或可信来源的代码，不要把来历不明的代码粘进来运行。若你把本页另存为本地文件，站内判题还需要同文件夹里的 py-worker.js，缺了它会提示本地运行办法。</li>
 <li><b>API 测试连接：</b>只有二次确认后，浏览器才会向你填写的主机发送 GET /models 请求，填了 Key 时会把 Key 放在请求头里发往该主机——只填你信任的服务商地址。保存设置本身不发请求。</li>
 <li><b>外部链接：</b>学习资源、岗位与证据链接点开后进入第三方站点，受对方隐私政策约束。</li>
 </ul>
@@ -671,7 +677,7 @@ body:has(#videoBar:not([hidden])) #backTop{display:none}
 <div class="apigrid">
 <label>接口地址 base_url<input id="apiBase" type="url" inputmode="url" placeholder="https://…/v1" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <label>模型名 model<input id="apiModel" type="text" placeholder="模型名" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-<label>API Key<input id="apiKey" type="password" placeholder="只存本浏览器" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>API Key<input id="apiKey" type="password" placeholder="只存本浏览器" autocomplete="new-password" autocapitalize="off" spellcheck="false"></label>
 </div>
 <div class="btnrow">
 <button type="button" id="apiSave">保存到本浏览器</button>
@@ -819,7 +825,8 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </section>
 
 <footer>
-<p style="margin:0 0 10px">版本 2026-12-14（第 9 版，定时检查第 1 轮，分支整改第一版，待与下一版一起合并发布）：修复 7 张阶段卡片点击无反应（监听注册位置错误）；多标签清除进度后在本页导入/重置恢复，保存不再被误暂停；导入、重置、撤销重置、改开始日期、今日打卡在本地存储写入失败时不再误报成功，会明确提示先导出备份；打印/存 PDF 不再带出 API 设置区，Key 输入框打印前强制恢复密文；修复 45 个笔记框引导文字不显示；导入预览焦点落在预览框而非合并按钮，防误按回车；回到顶部按钮不可见时不再被键盘聚焦，跳过导航链接真正移交焦点；系统分享失败自动回退复制链接，中文输入法组词时按 / 不再误跳搜索；证据框与接口地址框补移动键盘优化；B 站播放器去掉 autoplay 权限。不改变学习流程、进度格式与任何打勾数据。第 8 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 10 版，定时检查第 2 轮，与第 9 版一起合并发布）：新增内容安全策略（CSP）：页面只允许本站内联脚本与样式、B 站播放器框架和你填写的 API 地址连接，外部脚本、插件对象、表单外发、页面基址劫持一律拦截；为此 Python 练习的独立线程拆为本站同源文件 py-worker.js（运行环境仍从公共 CDN 下载、仍在隔离线程里跑，接触不到进度与 API 设置）。注意：若你把 index.html 单独另存到本地打开，站内判题需要 py-worker.js 与它放在同一文件夹，否则会提示改用本地运行办法或在线版。保存失败（无痕/空间满）时关页面会先拦截确认，避免进度悄悄丢失；有进度后会向浏览器申请持久化存储，降低长期不用被自动回收的概率（浏览器不保证授予，重要进度仍请导出备份）。分享图改为 PNG 优先、本站 SVG 兜底，微信等平台分享更稳。另修：多标签文本合并说明与实际一致（笔记/草稿/证据保留更长的一份）、练习与提问框读屏标签带天数、API Key 框防密码管理器误填、视频悬浮条不再遮住页脚、404 页加安全策略与不收录标记。不改变学习流程、进度格式与任何打勾数据。第 9 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 9 版，定时检查第 1 轮，分支整改第一版，与第 10 版一起合并发布）：修复 7 张阶段卡片点击无反应（监听注册位置错误）；多标签清除进度后在本页导入/重置恢复，保存不再被误暂停；导入、重置、撤销重置、改开始日期、今日打卡在本地存储写入失败时不再误报成功，会明确提示先导出备份；打印/存 PDF 不再带出 API 设置区，Key 输入框打印前强制恢复密文；修复 45 个笔记框引导文字不显示；导入预览焦点落在预览框而非合并按钮，防误按回车；回到顶部按钮不可见时不再被键盘聚焦，跳过导航链接真正移交焦点；系统分享失败自动回退复制链接，中文输入法组词时按 / 不再误跳搜索；证据框与接口地址框补移动键盘优化；B 站播放器去掉 autoplay 权限。不改变学习流程、进度格式与任何打勾数据。第 8 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 8 版，分支整改第二版，与第 7 版一起合并发布）：面向多人使用的便利与界面优化——首屏新增「分享本站」按钮（手机优先唤起系统分享，不支持时复制链接）；长页面新增回到顶部按钮与导航当前位置高亮；键盘用户可用跳过导航链接直达今日学习，搜索框可用 / 快捷键聚焦；去掉仅剩的两处内联点击处理，按钮类型统一补齐，为后续内容安全策略留路；链接失效与问题反馈改为 GitHub Issues 入口，不再无处反馈；分享图改为本站自托管并保留原图兜底；新增友好的 404 页面、robots 与站点地图；界面做克制的视觉升级（驾驶舱渐变、进度条渐变、卡片悬停与展开状态强调），不改变学习流程、进度格式与任何打勾数据。独立复查后又补齐：超长文本不再拖垮全部保存、导出笔记按纯文本转义、API Key 明文风险提示与 30 秒自动隐藏、多标签清除后旧页不再把数据写回、搜索防抖与清除按钮、跨午夜自动刷新今日状态、提问模板覆盖确认。 第 7 版的安全修复与第 6 版的全部功能保留。</p>
 <b>未核实 / 局限</b>
 <ul>
@@ -836,43 +843,6 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </footer>
 </main>
 
-<script type="text/plain" id="pyWorkerSrc">
-var pyodideRef=null;
-self.onmessage=function(e){
-  var d=e.data||{};
-  if(d.type==='init'){
-    try{
-      importScripts(d.base+'pyodide.js');
-      if(!self.loadPyodide)throw new Error('初始化函数缺失');
-      self.loadPyodide({indexURL:d.base}).then(function(py){
-        pyodideRef=py;
-        self.postMessage({type:'ready'});
-      },function(err){
-        self.postMessage({type:'init-error',message:String(err&&err.message||err)});
-      });
-    }catch(err){
-      self.postMessage({type:'init-error',message:String(err&&err.message||err)});
-    }
-  }else if(d.type==='run'){
-    var buf=[],bufLen=0,bufTruncated=false;
-    function pushOut(t){t=String(t);if(bufLen>=20000){bufTruncated=true;return;}
-      var room=20000-bufLen;
-      if(t.length>room){buf.push(t.slice(0,room));bufLen=20000;bufTruncated=true;}
-      else{buf.push(t);bufLen+=t.length;}}
-    pyodideRef.setStdout({batched:pushOut});
-    pyodideRef.setStderr({batched:pushOut});
-    /* 每次判题用全新 globals：删掉函数重跑不会靠上次残留定义判通过 */
-    var freshGlobals=null;
-    try{freshGlobals=pyodideRef.toPy({__name__:'__main__'});}catch(e){freshGlobals=null;}
-    var runPromise=freshGlobals?pyodideRef.runPythonAsync(d.code+'\n'+d.test,{globals:freshGlobals}):pyodideRef.runPythonAsync(d.code+'\n'+d.test);
-    runPromise.then(function(){
-      self.postMessage({type:'result',ok:true,output:buf.join('\n')+(bufTruncated?'\n…（输出太长，已截断，只显示前 20000 字）':'')});
-    },function(err){
-      self.postMessage({type:'result',ok:false,output:(buf.join('\n')+(bufTruncated?'\n…（输出太长，已截断，只显示前 20000 字）':'')+'\n'+String(err)).trim()});
-    }).then(function(){if(freshGlobals&&freshGlobals.destroy)freshGlobals.destroy();});
-  }
-};
-</script>
 <script>
 var WEEKS=[
 {n:1,range:"1月1日–1月7日",days:[1,7],t:"共同底座",d:"Python 补到能独立写脚本、Git、Linux 常用命令与日志、HTTP/API 基础。这一周不学框架，先把手练熟。",out:"产出：GitHub 仓库 + 一个命令行小工具"},
@@ -1198,6 +1168,8 @@ function hideSaveAlert(){var el=document.getElementById('saveAlert');if(el&&!el.
 var storeLoadFailed=false;
 var storeDeletedElsewhere=false;
 var lastKnownRaw=null;
+var unsavedChanges=false; /* 最近一次保存失败/被暂停：关页面前拦截确认，防进度悄悄丢失 */
+var persistRequested=false;
 function mergeStoreInto(dst,src,keepStartDate){
   /* 开始日期合并：keepStartDate（导入合并）时当前状态原样保留；
      否则只有对方「已确认且修改时间更新」才覆盖——未确认状态永不覆盖已确认，
@@ -1219,10 +1191,12 @@ function mergeStoreInto(dst,src,keepStartDate){
 }
 function persistStore(force){
   if(storeDeletedElsewhere&&!force){
+    unsavedChanges=true;
     showSaveAlert('<b>⚠ 已暂停保存：</b>本站进度刚在另一个标签页或浏览器设置里被清除。为避免旧标签页把已删除的数据写回，新的改动暂时不会保存。请先「导出进度」留底，再刷新页面确认；刷新后按清除后的状态继续。');
     return false;
   }
   if(storeLoadFailed){
+    unsavedChanges=true;
     showSaveAlert('<b>⚠ 已暂停保存，防止覆盖旧进度：</b>本地存储里的进度刚才没读出来，为避免把可能还在的旧数据覆盖掉，新的打勾暂时不会写入。请先用「导入进度」恢复备份，或换普通窗口（非无痕）重新打开本页确认；确认旧进度不要了，再点「重置进度」清空后重新开始。');
     return false;
   }
@@ -1241,8 +1215,9 @@ function persistStore(force){
       }
     }
     var raw=JSON.stringify(store);
-    localStorage.setItem(STORE_KEY,raw);lastKnownRaw=raw;hideSaveAlert();return true;}
+    localStorage.setItem(STORE_KEY,raw);lastKnownRaw=raw;unsavedChanges=false;hideSaveAlert();requestPersistStorage();return true;}
   catch(e){
+    unsavedChanges=true;
     showSaveAlert('<b>⚠ 保存失败：</b>浏览器没能把进度写入本地存储（无痕/隐私模式、存储空间满或浏览器限制都可能）。<b>当前页面里的进度还没丢，但关掉页面就没了——请立刻点上方「导出进度」存一份 JSON</b>，再换普通窗口或清理空间后用「导入进度」恢复。');
     return false;
   }
@@ -1297,6 +1272,25 @@ function checkDayRollover(){
 }
 setInterval(checkDayRollover,60000);
 window.addEventListener('pagehide',flushPendingSave);
+function requestPersistStorage(){
+  if(persistRequested)return;
+  /* 只在真有学习进度后申请，避免首次打开就弹授权询问 */
+  var hasProgress=false;
+  try{hasProgress=Object.keys(store.tasks||{}).length+Object.keys(store.pass||{}).length+Object.keys(store.checkins||{}).length>0;}catch(e){}
+  if(!hasProgress)return;
+  persistRequested=true;
+  try{
+    if(navigator.storage&&navigator.storage.persist&&navigator.storage.persisted){
+      navigator.storage.persisted().then(function(already){
+        if(!already)return navigator.storage.persist();
+      }).catch(function(){});
+    }
+  }catch(e){}
+}
+window.addEventListener('beforeunload',function(e){
+  flushPendingSave();
+  if(unsavedChanges){e.preventDefault();e.returnValue='';}
+});
 /* 多标签页同步：另一个标签页保存后，本页自动跟上，不再互相覆盖。
    正在输入的框内容优先保留，并重新排队保存。 */
 window.addEventListener('storage',function(e){
@@ -1394,7 +1388,7 @@ function helpHTML(i){
 return '<div class="helpbox"><h4>卡住了？一键生成提问模板（复制去问 AI / 同学 / 社区）</h4>'+
 '<div class="exrow" style="margin:0"><button type="button" data-help="'+i+'">生成提问模板</button>'+
 '<button type="button" data-copyhelp="'+i+'">复制模板</button><span class="draftmsg" id="helpmsg-'+i+'"></span></div>'+
-'<textarea id="helptext-'+i+'" rows="9" hidden aria-label="提问模板" placeholder="点「生成提问模板」，把报错和已尝试的方法填进去再复制。"></textarea></div>';
+'<textarea id="helptext-'+i+'" rows="9" hidden aria-label="第'+(i+1)+'天提问模板" placeholder="点「生成提问模板」，把报错和已尝试的方法填进去再复制。"></textarea></div>';
 }
 function helpTemplate(i){
 var dt=dayDate(i);
@@ -1628,7 +1622,7 @@ var shown=draft!==undefined?draft:ex.starter;
 var rows=Math.max(9,Math.min(17,shown.split('\n').length+1));
 return '<div class="exbox"><h4>站内 Python 练习（浏览器里直接运行，代码草稿自动保存）</h4><p>'+esc(ex.q)+'</p>'+
 '<p class="exhint" id="exhint-'+i+'" style="margin:0 0 8px">写法：框里 <code>#</code> 开头的是批注说明，不用删也不用改；在批注下面的空白处写你的代码，每行前面空 4 格（和批注对齐），函数名那行不要改名。键盘：Tab 缩进，先按 Esc 再按 Tab（或 Shift+Tab）把焦点移出代码框。</p>'+
-'<textarea class="codearea" id="excode-'+i+'" data-draft="'+i+'" rows="'+rows+'" spellcheck="false" aria-label="练习代码">'+esc(shown)+'</textarea>'+
+'<textarea class="codearea" id="excode-'+i+'" data-draft="'+i+'" rows="'+rows+'" spellcheck="false" aria-label="第'+(i+1)+'天练习代码">'+esc(shown)+'</textarea>'+
 '<div class="exrow"><button type="button" data-run="'+i+'">▶ 运行并判题</button>'+
 '<button type="button" data-answer="'+i+'">看参考答案</button>'+
 '<button type="button" data-resetex="'+i+'">恢复模板</button>'+
@@ -1689,8 +1683,7 @@ function createPyWorker(src,idx,total,onStatus){
     var timer=setTimeout(function(){bad(new Error(src.name+' 超时'));},PYODIDE_SOURCE_TIMEOUT_MS);
     if(onStatus)onStatus('正在加载 Python 运行环境（首次需下载约十几 MB）：尝试第 '+(idx+1)+' / '+total+' 个下载源 '+src.name+'，最多等 '+(PYODIDE_SOURCE_TIMEOUT_MS/1000)+' 秒…');
     try{
-      var srcText=document.getElementById('pyWorkerSrc').textContent;
-      worker=new Worker(URL.createObjectURL(new Blob([srcText],{type:'text/javascript'})));
+      worker=new Worker('py-worker.js?v=10');
     }catch(e){
       var ue=new Error('浏览器不支持 Worker');ue.unsupported=true;bad(ue);return;
     }
@@ -1699,7 +1692,7 @@ function createPyWorker(src,idx,total,onStatus){
       if(d.type==='ready'){if(settled)return;settled=true;clearTimeout(timer);resolve(worker);}
       else if(d.type==='init-error')bad(new Error(src.name+' 加载失败：'+(d.message||'')));
     };
-    worker.onerror=function(){bad(new Error(src.name+' 加载失败'));};
+    worker.onerror=function(){var we=new Error('练习线程文件 py-worker.js 没能加载');we.workerLoad=true;bad(we);};
     worker.postMessage({type:'init',base:src.base});
   });
 }
@@ -1712,7 +1705,7 @@ function ensurePyWorker(onStatus){
   var chain=Promise.reject(new Error('start')),lastErr=null;
   PYODIDE_SOURCES.forEach(function(src,idx){
     chain=chain.catch(function(e){
-      if(e&&e.unsupported)throw e;
+      if(e&&(e.unsupported||e.workerLoad))throw e;
       return createPyWorker(src,idx,PYODIDE_SOURCES.length,onStatus);
     });
   });
@@ -1722,7 +1715,7 @@ function ensurePyWorker(onStatus){
     return worker;
   },function(e){
     pyWorkerPromise=null;
-    if(e&&e.unsupported)throw e;
+    if(e&&(e.unsupported||e.workerLoad))throw e;
     throw new Error('4 个下载源都没能加载 Python 运行环境（多半是当前网络连不上这些 CDN，或浏览器拦截了下载）。');
   });
   return pyWorkerPromise;
@@ -1777,6 +1770,7 @@ function runExercise(i){
     worker.postMessage({type:'run',code:code,test:EXERCISES[i].test});
   }).catch(function(e){
     if(token!==pyRunToken)return;
+    if(e&&e.workerLoad){res.textContent='✕ 练习线程文件没加载出来，见下方本地办法';res.className='exresult bad';restoreBtn();showExerciseFallback(i,'站内判题需要本站的 py-worker.js 文件：如果你把 index.html 单独另存到了本地，请把 py-worker.js 放到同一文件夹，或直接用在线版学习；在线打开仍出现这个提示，可能是网络或浏览器扩展拦截了该文件，换个网络/关掉拦截扩展再重试。');return;}
     if(e&&e.unsupported){res.textContent='✕ 当前浏览器不支持独立线程运行，见下方本地办法';res.className='exresult bad';restoreBtn();showExerciseFallback(i,'为保护你保存在本页的 API 设置与学习进度，练习只在独立线程（Worker）里运行，不在页面主线程里加载第三方运行环境。当前浏览器不支持 Worker，请换新版 Chrome / Edge / Safari，或用下面的本地运行办法判题。','当前浏览器不支持站内运行。');return;}
     res.textContent='✕ 环境加载失败，见下方办法';res.className='exresult bad';restoreBtn();
     showExerciseFallback(i,e.message);
@@ -2556,7 +2550,7 @@ function downloadProgressBackup(prefix){
     progressCopy.startDate=null;progressCopy.startDateConfirmed=false;progressCopy.startDateUpdatedAt=0;
   }
   progressCopy.lastExport=exportedAt;
-  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v9',exportedAt:exportedAt,progress:progressCopy};
+  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v10',exportedAt:exportedAt,progress:progressCopy};
   var name=(prefix||'ai45-progress-')+todayStr().replace(/-/g,'')+'.json';
   var ok=downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name);
   var savedLocal=true;

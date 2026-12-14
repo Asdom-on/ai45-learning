@@ -16,6 +16,8 @@
 - `main` 是 GitHub Pages 正式发布分支。
 - 检查与整改先提交到 `site-audit` 分支；每积累两版整改，再合并到 `main` 发布一次。
 - 合并前检查：页面能打开、版本号一致、导入/导出进度可用、练习 Worker 路径可用、证据链接与 API 测试的安全限制未被放宽。
+- 第 10 版起页面带 CSP（内容安全策略），Python 练习线程是同源文件 `py-worker.js`，必须与 `index.html` 一起发布；合并后实测：站内视频加载、练习判题、API 测试（https 与 http://localhost）、导出进度/笔记/日历下载、浏览器控制台无 CSP 违规。改动资源加载方式（新 CDN、新 iframe 域名等）时同步更新 CSP。
+- 分享图：`og:image` 目前 PNG 优先（外部托管）、本站 `og-cover.svg` 兜底；待维护者把 `og-cover.png` 上传到仓库根目录后，改为只留自托管 PNG 一条。
 
 ## 内容说明
 
