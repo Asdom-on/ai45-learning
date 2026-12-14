@@ -1,1 +1,28 @@
-# AI45-learning
+# AI 应用开发与运维 45 天计划
+
+在线学习页：https://asdom-on.github.io/ai45-learning/
+
+45 天双线学习计划：主线 AI 应用开发（FastAPI、大模型 API、RAG 项目），辅线 AI 运维与模型部署（Docker、Ollama/vLLM、监控、压测、Kubernetes）。每天 4–5 小时，站内视频、任务打勾、Python 练习判题、验收与笔记都在一页完成。
+
+## 数据与隐私
+
+- 进度、笔记、练习草稿和 API 设置只保存在访问者自己浏览器的 localStorage 中，本页不上传、不需要注册。
+- 导出的进度 JSON 不含 API Key。换浏览器或设备前，先导出进度，再在新环境导入。
+- 站内视频来自 Bilibili 嵌入；Python 练习首次运行会从公共 CDN 下载 Pyodide，并在独立 Worker 中运行。
+- API 设置由使用者自行填写；请只填写自己信任的服务商地址，不要把 Key 提交到 GitHub 或发给他人。
+
+## 维护方式
+
+- `main` 是 GitHub Pages 正式发布分支。
+- 检查与整改先提交到 `site-audit` 分支；每积累两版整改，再合并到 `main` 发布一次。
+- 合并前检查：页面能打开、版本号一致、导入/导出进度可用、练习 Worker 路径可用、证据链接与 API 测试的安全限制未被放宽。
+
+## 内容说明
+
+学习资源与岗位链接为第三方公开页面，版权与可用性以原站为准；岗位样本有抓取日期，投递前请以官方页面为准。
+
+## 反馈
+
+链接失效、视频下架或页面问题，请到 [GitHub Issues](https://github.com/Asdom-on/ai45-learning/issues) 反馈，写清第几天、哪个链接。不要在 Issue 里贴 API Key、密码或个人进度文件。
+
+注意：同一 GitHub 账号下的其他 GitHub Pages 站点与本站同源、共享 localStorage 区域，不要在同一账号下部署来历不明的网页代码。

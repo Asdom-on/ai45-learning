@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="45 天双线学习计划：主线 AI 应用开发（FastAPI、大模型 API、RAG 项目），辅线 AI 运维与模型部署（Docker、Ollama/vLLM、监控、压测、K8s）。每天 4–5 小时，站内视频、任务打勾、Python 练习判题、验收与笔记，进度只存在你自己的浏览器。">
-<link rel="canonical" href="https://muse.ai/s/aiyun-wei-45tian-xue-xi-gui-hua-fxg6xvs20fw0t/LrbJSZ6yoHvP4dmzb6eQSpcCxW61_Wry88vahzIDxP0">
+<link rel="canonical" href="https://asdom-on.github.io/ai45-learning/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI 应用开发与运维 45 天计划">
 <meta property="og:description" content="主线 AI 应用开发 + 辅线 AI 运维/模型部署，每天 4–5 小时，45 天做出一个可演示的 RAG 应用并完成部署、监控、压测。视频、练习、打勾、笔记都在一页完成。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:url" content="https://muse.ai/s/aiyun-wei-45tian-xue-xi-gui-hua-fxg6xvs20fw0t/LrbJSZ6yoHvP4dmzb6eQSpcCxW61_Wry88vahzIDxP0">
+<meta property="og:url" content="https://asdom-on.github.io/ai45-learning/">
+<meta property="og:image" content="https://asdom-on.github.io/ai45-learning/og-cover.svg">
 <meta property="og:image" content="https://muse.ai/s/aiyun-wei-45tian-xue-xi-gui-hua-fxg6xvs20fw0t/LrbJSZ6yoHvP4dmzb6eQSpcCxW61_Wry88vahzIDxP0/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +23,8 @@
 <meta name="twitter:description" content="主线 AI 应用开发 + 辅线 AI 运维/模型部署，每天 4–5 小时，45 天做出一个可演示的 RAG 应用并完成部署、监控、压测。">
 <meta name="twitter:image" content="https://muse.ai/s/aiyun-wei-45tian-xue-xi-gui-hua-fxg6xvs20fw0t/LrbJSZ6yoHvP4dmzb6eQSpcCxW61_Wry88vahzIDxP0/assets/og-cover.png">
 <meta name="twitter:image:alt" content="AI 应用开发与运维 45 天计划">
-<meta name="theme-color" content="#0e7a4d">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e7a4d">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b120e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310241a'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%23b8f0cd' text-anchor='middle'%3E45%3C/text%3E%3C/svg%3E">
 <title>AI应用开发与运维45天计划</title>
 <style>
@@ -448,18 +451,34 @@ footer{font-size:14px;line-height:1.7}
 .kicker,.verdict .vt,.wcard .wd,.evhint,.dbox h4,.proj .pn,.role .co,.apigrid label,.exbox h4,.cmdbox h4,.notebox h4,.fallbackbox h4,.helpbox h4{font-size:13.5px}
 #envSnippet,.exout,.cmdbox pre{font-size:13.5px}
 }
+
+/* ===== 第 8 版：面向多人的便利与界面升级（克制，不改学习流程） ===== */
+.skiplink{position:absolute;left:12px;top:-60px;z-index:60;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:10px 16px;border-radius:999px;transition:top .2s}
+.skiplink:focus{top:10px;text-decoration:none}
+body{background-image:radial-gradient(900px 420px at 85% -80px,color-mix(in srgb,var(--accent) 14%,transparent),transparent 65%),radial-gradient(760px 380px at -10% 240px,color-mix(in srgb,var(--aux) 10%,transparent),transparent 60%)}
+.cockpit{background:linear-gradient(160deg,var(--panel),color-mix(in srgb,var(--panel) 72%,var(--panel2)));box-shadow:var(--shadow)}
+#progBar{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--aux)))}
+nav a.active{background:var(--accent);color:var(--accent-ink)}
+.day.open{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 6px 20px rgba(20,40,28,.08)}
+#backTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:19px;font-weight:900;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+#backTop.show{opacity:1;pointer-events:auto;transform:none}
+@media (hover:hover){.wcard,.btnrow button,.apibox button,.filters button,.daytools button,.exrow button{transition:transform .15s,border-color .15s,box-shadow .15s}.wcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.btnrow button:hover,.apibox button:hover,.filters button:hover,.daytools button:hover,.exrow button:hover{transform:translateY(-1px)}}
+body:has(#videoBar:not([hidden])) #backTop{display:none}
+@media (max-width:720px){#continueBtn{flex:1 1 100%;min-height:52px;font-size:16px}}
+@media print{#backTop,.skiplink,#shareBtn{display:none!important}}
 </style>
 </head>
 <body>
+<a class="skiplink" href="#cockpit">跳到今日学习</a>
 <nav aria-label="页面导航"><div class="navin">
 <a href="#cockpit">今日学习</a><a href="#guide">使用说明</a><a href="#verdict">计划总览</a><a href="#api">API 设置</a><a href="#precheck">环境预检</a><a href="#weeks">7个阶段</a><a href="#review">每周复盘</a><a href="#daily">45天逐日计划</a><a href="#notes">笔记汇总</a><a href="#interview">面试</a>
 </div></nav>
-<div class="wrap">
+<main class="wrap">
 <noscript><div class="noscriptbox" role="alert"><b>需要开启 JavaScript：</b>本页的 45 天逐日计划、站内视频、练习判题与打勾进度都由 JavaScript 在你的浏览器里运行和保存，当前浏览器禁用了它，所以这些内容无法显示。请在浏览器设置里允许本站点运行 JavaScript 后刷新，或换一个浏览器打开；下方的使用说明与计划总览文字仍可阅读。</div></noscript>
 
 <div class="cockpit" id="cockpit">
 <h1>AI 应用开发与运维 45 天计划<span class="h1sub">今日学习</span></h1>
-<p class="versionline" title="版本 2026-12-13（第 6 版）">版本 2026-12-13（第 6 版）</p>
+<p class="versionline" title="版本 2026-12-14（第 8 版）">版本 2026-12-14（第 8 版）</p>
 <div class="savealert" id="saveAlert" role="alert" hidden></div>
 <div class="startchoice" id="startChoice" hidden>
 <p><b>第一次来？先选你的开始方式</b>（之后随时能在下方「备份与设置」里改开始日期，进度不丢）：</p>
@@ -476,6 +495,7 @@ footer{font-size:14px;line-height:1.7}
 <button type="button" class="primary" id="continueBtn" data-day="0">继续学习</button>
 <button type="button" id="todayBtn">打开今天</button>
 <button type="button" id="checkinBtn">今日打卡</button>
+<button type="button" id="shareBtn">分享本站</button>
 </div>
 <div class="behindbox" id="behindBox"></div>
 <div class="cockpitmore" id="cockpitMore">
@@ -500,6 +520,7 @@ footer{font-size:14px;line-height:1.7}
 <p class="ionote" id="ioNote"><b>进度保存在哪里：</b>打勾、笔记、草稿和 API 设置只保存在当前浏览器、当前打开方式下（localStorage），本页不会把它们上传，也不需要注册。<b>换浏览器、换设备、无痕窗口，或从本地文件改用公开链接（反之亦然），进度都不会自动跟随</b>——迁移前先「导出进度」，到新环境再「导入进度」。清浏览器数据也会清掉进度，重要节点记得导出备份。导出文件不含 API Key。第三方网络请求见使用说明「隐私与第三方网络请求」与页脚。</p>
 </div>
 
+<button type="button" id="backTop" aria-label="回到页面顶部" title="回到顶部">↑</button>
 <div id="videoBar" hidden><span id="videoBarText"></span><button type="button" class="primary" id="videoBarReturn">回到视频</button><button type="button" id="videoBarStop">停止播放</button></div>
 <details class="guide" id="guide" open>
 <summary><h2>使用说明：每个按钮、每个界面干什么用</h2>（第一次用先看这里，点标题可折叠，折叠状态会被记住）</summary>
@@ -523,6 +544,8 @@ footer{font-size:14px;line-height:1.7}
 <li><b>导入进度：</b>选之前导出的 JSON 文件恢复进度。选完不会立刻写入，先弹出<b>导入预览</b>对比文件和当前进度，你再选：<b>合并导入（推荐）</b>=两边打勾取并集、笔记/草稿/证据保留更长的一份、开始日期保持当前；注意合并不会同步删除——一边删掉的笔记或取消的打勾，合并后可能被另一边「复活」，想让删除生效请用覆盖导入。<b>覆盖导入</b>=用文件完全替换当前进度（合并与覆盖前都会先自动下载一份当前进度的备份）；<b>取消</b>=什么都不改。预览会列清文件与当前浏览器各自的任务、验收、笔记、草稿、证据、自评、复盘、预检数量，并具体算出合并会新增多少、覆盖会删掉当前多少，并提示有多少条非法/超长内容会被丢弃或截断。合并时自评以当前浏览器为准、开始日期保持当前设置（已确认或未确认状态都不变）；覆盖时全部以文件为准（包括开始日期的确认状态）。文件里开始日期缺失、为 null 或不是真实日期时，预览会统一标注为「未确认」，覆盖后按滚动示例展示、需要你重新确认，不会拿当前日期冒充文件日期；旧版备份没有确认标记时，预览会说明推断方式。导入完成后旧的练习输出、提问模板、展开状态、搜索/阶段筛选、待确认预览和正在播的视频会被清理，不残留到新进度上。</li>
 <li><b>导出日历提醒 .ics：</b>按当前开始日期生成 45 条每天当地时间 9:00（提前 10 分钟提醒）的日历文件；时间是浮动的、不绑定时区，换时区旅行后仍按当地 9:00 提醒。每条提醒里都带回本页公开链接，点开即可回到学习页。<b>本地文件用户注意：</b>提醒里的链接打开的是公开链接版，它的进度与你本地文件里的进度互不相通、不会自动跟随（两边是两份独立进度）；想点提醒就在公开链接继续学，先在本地文件里「导出进度」、再到公开链接「导入进度」迁移一次，之后统一只在一处学，或继续用本地文件、只把提醒当闹钟。开始日期未确认时不能导出日历（示例日期只用于展示，不能拿来生成提醒），先确认开始日期再导出。导入手机/电脑日历后每天到点提醒你学习。改了开始日期重新导出再导入即可：每条提醒的编号固定不变、版本号每次导出递增，多数日历会把旧提醒更新到新日期而不是重复添加（从旧版文件第一次换新版时若出现重复，删掉旧的那组一次即可）。编号对所有人相同：发给别人导入各自的日历互不影响，但导入同一个共享日历时后导入的会覆盖先导入的那组。</li>
 <li><b>今日打卡：</b>手动记一次今天学过。平时勾任务/验收/视频/复盘/预检都会自动打卡（记在实际日历日期上，取消打勾不会删打卡），这个按钮是给「今天只看了视频没打勾」这类情况补记的。写笔记、做自评、填证据、写代码草稿不会触发打卡。</li>
+<li><b>分享本站：</b>把本站链接发给想一起学的人。手机上优先唤起系统分享面板，不支持的浏览器会自动复制链接。对方打开后是他们自己的空白进度，与你的互不影响；分享的只是网址，不含你的进度、笔记或 API 设置。</li>
+<li><b>回到顶部按钮（页面右下角 ↑，向下滚动一段后出现）：</b>点它平滑滚回首屏「今日学习」。顶部导航还会高亮你当前正在看的分区；不在输入框里打字时按键盘 <code>/</code> 可直接跳到逐日计划搜索框。</li>
 <li><b>重置进度：</b>清空全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评和打卡记录，从零开始（API 设置、开始日期、界面折叠偏好和上次导出记录保留）；第一次点击时还会显示上次导出备份的时间。防误触：要点两次，第一次点变成「再点一次确认清空」，4 秒不点自动失效；确认清空前会自动下载一份备份，并出现「撤销重置」可恢复（刷新页面后撤销失效，用自动下载的备份导入）；重置同时会清掉练习输出、提问模板、展开状态、搜索/阶段筛选、待确认的导入预览和正在播的视频；开始日期的确认状态保留（未确认仍是未确认，不会因重置被示例日期冒充）。重置后若已产生新进度再点撤销，会先二次确认并自动备份新进度，不会悄悄覆盖。</li>
 <li><b>我的开始日期 + 按这个日期排 45 天：</b>选你真正开始学的那天，点按钮后 45 天的日期、阶段范围、打卡日历全部平移，已有进度不丢。没确认开始日期前，页面按滚动示例日期（打开页面约一周后）排期预览，不算落后、也不会显示「已结束」，示例日期只展示、不保存为开始日期、导出时记为未确认；确认后就按你自己的日期算，之后日期不会随打开时间平移。</li>
 <li><b>从今天开始：</b>快捷按钮，把开始日期直接设成今天并重排 45 天。防误触同样要点两次确认，4 秒不点自动失效。</li>
@@ -532,7 +555,7 @@ footer{font-size:14px;line-height:1.7}
 </ul>
 <h3>隐私与第三方网络请求</h3>
 <ul>
-<li><b>本页本身：</b>进度、笔记、草稿与 API 设置只存当前浏览器的 localStorage，本页代码不会把它们上传，也不需要注册；导出文件不含 API Key。公开链接的托管服务可能记录常规访问日志，这不受本页控制。</li>
+<li><b>本页本身：</b>进度、笔记、草稿与 API 设置只存当前浏览器的 localStorage，本页代码不会把它们上传，也不需要注册；导出文件不含 API Key。公开链接的托管服务可能记录常规访问日志，这不受本页控制。注意：同一 GitHub 账号下的其他 GitHub Pages 站点与本站同源、共享 localStorage 区域，维护者不要在同一账号下部署来历不明的网页代码；借用他人电脑学习后，记得点 API 区「清除」并导出进度。</li>
 <li><b>B 站视频：</b>只有你点「加载站内视频」后，浏览器才会向 B 站播放器（player.bilibili.com）发请求，B 站可能按其隐私政策使用 Cookie 并读取你的登录状态来决定清晰度；点「在B站打开观看」就是跳转到 B 站。没点加载就不会请求播放器。</li>
 <li><b>Python 练习（Pyodide）：</b>首次点「运行并判题」会从公共 CDN（jsDelivr / unpkg 及其镜像）下载 Python 运行环境，CDN 会看到常规请求信息（如 IP、浏览器标识）；你的代码只在自己浏览器的独立线程里运行，不会上传到 CDN 或本页服务器。</li>
 <li><b>API 测试连接：</b>只有二次确认后，浏览器才会向你填写的主机发送 GET /models 请求，填了 Key 时会把 Key 放在请求头里发往该主机——只填你信任的服务商地址。保存设置本身不发请求。</li>
@@ -590,7 +613,7 @@ footer{font-size:14px;line-height:1.7}
 <li><b>当天任务每项前面的方框：</b>做完一项勾一项，自动保存、计入进度条和打卡。<b>核心</b>标签=今天必须做的；<b>可延后</b>标签=状态差或超载时可往后放的，先做核心。</li>
 <li><b>学习资源链接：</b>点开跳到当天官方文档等资料（新标签页），多数免费，只看当天列的就够；标了「商业平台，部分功能可能收费」的是招聘/简历类网站，免费功能够用就别付费。</li>
 <li><b>站内 Python 练习代码框（13 天有）：</b>框里预先只有函数名那一行和 <code>#</code> 开头的批注，中间留空。<code>#</code> 批注是写给你看的说明，不用删、也不用改，运行时会被忽略；你只要在批注下面的空白处写代码（每行前面空 4 格，和批注对齐），函数名那行不要改名。草稿自动保存，写一半离开、搜索筛选都不会丢；已保存的旧草稿不会被新模板覆盖。</li>
-<li><b>▶ 运行并判题：</b>在你浏览器里运行代码并用预置的判题测试判对错，结果显示在按钮旁，输出/报错显示在下方黑框。首次运行要联网下载 Python 运行环境（Pyodide，约十几 MB），页面会依次尝试 4 个下载源并显示进度，每个源最多等 20 秒、最长约 80 秒；之后再运行就快了。环境加载失败时会出现重试按钮和本地运行办法，不会一直转圈。代码在独立线程里运行：写出死循环等超过 10 秒没结束会自动停止并提示，页面不会冻住，草稿也不会丢，改好再运行即可（停止后环境要重新加载一次）。代码框里按 Tab 插入 4 个空格（Shift+Tab 反缩进），按回车自动保持缩进（冒号结尾的行还会多缩进一层）；键盘用户想离开代码框时，先按 Esc 再按 Tab（或 Shift+Tab）即可把焦点移出，不会被 Tab 缩进困住。</li>
+<li><b>▶ 运行并判题：</b>在你浏览器里运行代码并用预置的判题测试判对错，结果显示在按钮旁，输出/报错显示在下方黑框。首次运行要联网下载 Python 运行环境（Pyodide，约十几 MB），页面会依次尝试 4 个下载源并显示进度，每个源最多等 20 秒、最长约 80 秒；之后再运行就快了。环境加载失败时会出现重试按钮和本地运行办法，不会一直转圈。代码在独立线程里运行：写出死循环等超过 10 秒没结束会自动停止并提示，页面不会冻住，草稿也不会丢，改好再运行即可（停止后环境要重新加载一次）。不要把来历不明的代码粘贴进来运行——独立线程能保护本页的 API 设置与进度，但代码仍可能联网或消耗资源，只运行自己写的代码。代码框里按 Tab 插入 4 个空格（Shift+Tab 反缩进），按回车自动保持缩进（冒号结尾的行还会多缩进一层）；键盘用户想离开代码框时，先按 Esc 再按 Tab（或 Shift+Tab）即可把焦点移出，不会被 Tab 缩进困住。</li>
 <li><b>看参考答案：</b>把参考答案填进代码框。代码框里有你写的内容时，第一次点会变成「再点一次确认覆盖草稿」，确认后才覆盖；覆盖后会出现<b>「撤销，恢复我的草稿」</b>按钮，点它能把覆盖前的代码找回来；之后再看答案/恢复模板不会覆盖掉这份已暂存的自有草稿。点运行验证后自己默写一遍才算会，卡住超过 20 分钟再看。</li>
 <li><b>恢复模板：</b>把代码框恢复成只有函数框架 + <code>#</code> 批注、中间留空的模板，重新练时用。同样要二次确认，恢复后也能点「撤销，恢复我的草稿」找回原来的代码。</li>
 <li><b>复制代码+判题测试（本地运行）：</b>把你的代码连同判题测试一起复制，粘贴到本地电脑的 .py 文件里用 Python 运行，看到「判题通过」就是对的。站内环境加载不出来、或想在本地练时用它。</li>
@@ -644,11 +667,11 @@ footer{font-size:14px;line-height:1.7}
 </details></header>
 <div class="apibox" id="api">
 <h2>大模型 API 空位（自己填）</h2>
-<p>这里不预设任何一家。把你选的服务商接口地址、模型名和 Key 填进来，只保存在本浏览器，保存本身不发网络请求；写代码时复制到项目 <code>.env</code>，绝不提交 GitHub。别人打开这个网站，填的是他们自己的。点「测试连接」并二次确认后，浏览器会向你填写的主机发送请求（填了 Key 会带上 Key），只填你信任的服务商地址；非本机的明文 http 地址保存时会警告、测试时会拒绝发送 Key。</p>
+<p>这里不预设任何一家。把你选的服务商接口地址、模型名和 Key 填进来，只保存在本浏览器，保存本身不发网络请求；写代码时复制到项目 <code>.env</code>，绝不提交 GitHub。别人打开这个网站，填的是他们自己的。<b>注意：Key 以明文保存在本浏览器 localStorage，同一浏览器资料的使用者、扩展和开发者工具都能读到；共享电脑不要保存，用完点「清除」。</b>点「测试连接」并二次确认后，浏览器会向你填写的主机发送请求（填了 Key 会带上 Key），只填你信任的服务商地址；非本机的明文 http 地址保存时会警告、测试时会拒绝发送 Key。</p>
 <div class="apigrid">
-<label>接口地址 base_url<input id="apiBase" type="url" placeholder="https://…/v1" autocomplete="off"></label>
-<label>模型名 model<input id="apiModel" type="text" placeholder="模型名" autocomplete="off"></label>
-<label>API Key<input id="apiKey" type="password" placeholder="只存本浏览器" autocomplete="off"></label>
+<label>接口地址 base_url<input id="apiBase" type="url" placeholder="https://…/v1" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>模型名 model<input id="apiModel" type="text" placeholder="模型名" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>API Key<input id="apiKey" type="password" placeholder="只存本浏览器" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 </div>
 <div class="btnrow">
 <button type="button" id="apiSave">保存到本浏览器</button>
@@ -697,9 +720,9 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 <p class="sub">每一天都写清主题、站内视频、具体任务、学习资源（官方文档优先，商业平台已标注可能收费）和验收标准，45 天可自由点开、不锁进度。视频为 B 站公开教学视频的官方嵌入，点击才加载、弹幕已关闭；<b>手机上站内播放器常被 B 站限制，请点每个视频里的「在B站打开观看」去 B 站看（可能唤起 App，也可能打开移动网页，取决于设备设置）</b>，看完回来打勾即可，「尝试站内播放」只是备选；电脑上站内播放，清晰度由 B 站按你的登录状态决定，若模糊，用每个视频旁的「在B站原站高清观看」去原站看，或在播放器里手动切清晰度 / 登录B站；站内播放器加载超时会出现兜底提示（提示消失只代表播放器框架加载出来，不保证能播，黑屏/转圈/报错就点「在B站打开观看」）；其中 40 天为对题视频，第 28、29、34、43、45 天当天无完全对题视频，用最接近的阶段视频替代并已在卡片里标注。任务里的分钟数是参考配比，加上视频预计观看后总量尽量控制在 4–5 小时；做得快就把多余时间投入当天的「验收」打磨，不要提前跳天——后面的天数默认前一天已过关。其中<b>第 1、8、17、27 天是轻量弹性日</b>（卡片上有黄色标识）：这四天本身仍有当天任务（不再假装「不加新任务」），但任务量偏轻、且内置补漏协议——落后时先用这天补前面的核心任务与验收，跟得上就正常推进。每天卡片标注了任务分钟 + 视频预计观看分钟与必看范围，第 6 天视频按整集 90 分钟计入预算（1.5 倍速约 60 分钟）；第 20、30、42、44 天总量超 5 小时，超出的部分已明确标为可延后并写清移到哪天补，只做核心任务加视频都在 5 小时内，不要硬撑全做；任务分「核心 / 可延后」，状态差时照卡片里的 30 分钟保底版做，不要整天放弃。</p>
 <div class="filters" id="weekFilters"></div>
 <div class="daytools">
-<input id="daySearch" type="search" placeholder="搜索第几天、主题、任务、资源、笔记、证据、草稿、练习或命令，多词空格隔开…" aria-label="搜索逐日计划">
+<input id="daySearch" type="search" placeholder="搜索第几天、主题、任务、资源、笔记、证据、草稿、练习或命令，多词空格隔开…" aria-label="搜索逐日计划" title="快捷键：按 / 快速聚焦搜索框">
 <button id="expandBtn" type="button" aria-expanded="false">全部展开</button>
-<span id="dayCount"></span>
+<button id="searchClearBtn" type="button" hidden>清除搜索</button><span id="dayCount" aria-live="polite"></span>
 </div>
 <div id="dayList"></div>
 </section>
@@ -758,10 +781,10 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 <h3 class="jdhead">27 个 JD 证据（辅线投递参考）</h3>
 <p class="sub">JD 于 2026-12-11 通过网页索引检索（非逐页登录核验），岗位随时上下线，投递前以官方页为准。薪资只填 JD 明示者，聚合站「AI 估算薪资」已剔除。DeepSeek、智谱、月之暗面 Kimi、阶跃星辰的 AI 运维/SRE 正职 JD、华为与京东的 AI 运维专岗均未核实到可直接引用的原文，不凑数。</p>
 <div class="filters" id="jdFilters">
-<button data-f="all" class="on" aria-pressed="true">全部 27</button>
-<button data-f="entry" aria-pressed="false">★ 可切入（实习/助理/1–3年）</button>
-<button data-f="mid" aria-pressed="false">中小 / 集成 / 外包</button>
-<button data-f="big" aria-pressed="false">大厂 / 平台（3年+）</button>
+<button type="button" data-f="all" class="on" aria-pressed="true">全部 27</button>
+<button type="button" data-f="entry" aria-pressed="false">★ 可切入（实习/助理/1–3年）</button>
+<button type="button" data-f="mid" aria-pressed="false">中小 / 集成 / 外包</button>
+<button type="button" data-f="big" aria-pressed="false">大厂 / 平台（3年+）</button>
 </div>
 <div class="jdgrid" id="jdGrid"></div>
 </details></section>
@@ -796,7 +819,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </section>
 
 <footer>
-<p style="margin:0 0 10px">版本 2026-12-13（第 6 版）：残余清零——手机端小字逐个放大到至少 13.5px（标签徽章、日历格、DAY 字样、岗位标签、版本行等，打印附网址除外）；开始方式选择只在没选过、尚无学习进度且开始日期未确认时出现；Python 练习主线程兜底的每源超时与 Worker 及页面说明统一为 20 秒（4 源最长约 80 秒）；日历提醒补本地文件回链说明（提醒打开公开链接版，与本地文件进度互不相通，迁移靠导出/导入）。第 5 版的开始日期确认状态机、练习撤销、代码框键盘移出、隐私说明等修复全部保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 8 版，分支整改第二版，与第 7 版一起合并发布）：面向多人使用的便利与界面优化——首屏新增「分享本站」按钮（手机优先唤起系统分享，不支持时复制链接）；长页面新增回到顶部按钮与导航当前位置高亮；键盘用户可用跳过导航链接直达今日学习，搜索框可用 / 快捷键聚焦；去掉仅剩的两处内联点击处理，按钮类型统一补齐，为后续内容安全策略留路；链接失效与问题反馈改为 GitHub Issues 入口，不再无处反馈；分享图改为本站自托管并保留原图兜底；新增友好的 404 页面、robots 与站点地图；界面做克制的视觉升级（驾驶舱渐变、进度条渐变、卡片悬停与展开状态强调），不改变学习流程、进度格式与任何打勾数据。独立复查后又补齐：超长文本不再拖垮全部保存、导出笔记按纯文本转义、API Key 明文风险提示与 30 秒自动隐藏、多标签清除后旧页不再把数据写回、搜索防抖与清除按钮、跨午夜自动刷新今日状态、提问模板覆盖确认。 第 7 版的安全修复与第 6 版的全部功能保留。</p>
 <b>未核实 / 局限</b>
 <ul>
 <li>岗位调研为 2026-12-11 的索引检索样本，JD 与薪资以投递时官方页面为准（JD 链接为历史样本，未做逐个存活核查）。逐日计划的 70 个唯一学习资源链接已于 2026-12-12 逐个核查（状态码、跳转落点与页面标题），其中 6 个已替换：Requests 中文文档（404）改英文官方文档、3 个 LangChain 旧概念页（跳转总览）改新文档对应页、Uvicorn 改新站 uvicorn.dev、Ubuntu 文档改直达 docs.ubuntu.com；其余 64 个当时均可正常打开且内容对题。文档版本仍以打开时为准。</li>
@@ -808,9 +831,9 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 <p style="margin:6px 0"><b>语言与地区：</b>页面为简体中文；视频为 B 站公开教学视频，资源以官方文档为主（含部分英文文档）。云服务器、API 服务商与招聘平台按你所在地区的可得性自行选择，文中预算与平台仅为示例。</p>
 <p style="margin:6px 0"><b>隐私与第三方网络请求：</b>本页的进度、笔记、草稿与 API 设置只保存在你当前浏览器的 localStorage，本页代码不会上传它们，也不需要注册；公开链接托管服务可能记录常规访问日志，不受本页控制。点击加载站内视频后，浏览器会向 B 站播放器发请求，B 站可能按其隐私政策使用 Cookie 并按登录状态决定清晰度；首次运行 Python 练习会从公共 CDN（jsDelivr / unpkg 及其镜像）下载 Pyodide 运行环境，CDN 会看到 IP、浏览器标识等常规请求信息，你的代码只在本机浏览器运行、不上传；「测试连接」二次确认后会向你填写的主机发送 GET /models 请求并在填了 Key 时带上 Key，只填信任的服务商地址。学习资源与岗位链接点开后进入第三方站点，受对方隐私政策约束。</p>
 <p style="margin:6px 0"><b>第三方内容与版权：</b>站内视频为 B 站第三方公开教学内容的官方嵌入，版权归原作者（UP 主）所有，本页不下载、不转存视频；文档与岗位链接版权归各自站点。Python 练习运行环境为 Pyodide（开源）。如你是权利方且认为嵌入或链接不当，请通过你获得本页的渠道联系发布者处理。</p>
-<p style="margin:6px 0"><b>链接失效反馈：</b>本页是静态页面，暂无站内反馈渠道（没有留言表单，也不会收集你的信息）。发现视频或资源链接失效时，先用卡片里的「在B站打开观看」或按资源名搜索官方文档替代；若你是从某人处获得本页链接，可把失效的那一天与链接发给分享者转告维护者。复查节奏：学习资源链接上次逐个核查于 2026-12-12、站内视频于 2026-12-13、岗位 JD 样本为 2026-12-11（日期保留在上方调研区，投递前以官方页为准）；建议维护者至少每季度复查一次链接与视频存活，失效的及时替换或标注。</p>
+<p style="margin:6px 0"><b>链接失效反馈：</b>发现视频或资源链接失效、页面有问题，可到 <a href="https://github.com/Asdom-on/ai45-learning/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 反馈（写清第几天、哪个链接；不要在 Issue 里贴 API Key、密码或个人进度文件）。也可以先用卡片里的「在B站打开观看」或按资源名搜索官方文档替代。复查节奏：学习资源链接上次逐个核查于 2026-12-12、站内视频于 2026-12-13、岗位 JD 样本为 2026-12-11（日期保留在上方调研区，投递前以官方页为准）；建议维护者至少每季度复查一次链接与视频存活，失效的及时替换或标注。</p>
 </footer>
-</div>
+</main>
 
 <script type="text/plain" id="pyWorkerSrc">
 var pyodideRef=null;
@@ -936,7 +959,11 @@ function refreshDisplayStartDate(){
     displayRerenderQueued=true;
     setTimeout(function(){
       displayRerenderQueued=false;
-      renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();renderCockpitExtras();
+      renderToday();renderWeekCards();
+document.getElementById('weekCards').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-weekcard]'):null;
+  if(b)jumpWeek(parseInt(b.dataset.weekcard,10));
+});renderDays();renderReview();renderNotesSummary();renderCockpitExtras();
     },0);
   }
   return startDateStr;
@@ -978,7 +1005,7 @@ function withFocusPreserved(fn){
 function renderWeekCards(){
 withFocusPreserved(function(){
 document.getElementById('weekCards').innerHTML=WEEKS.map(function(w,k){
-return '<button type="button" class="wcard" data-weekcard="'+k+'" onclick="jumpWeek('+k+')" aria-label="只看阶段'+(k+1)+' '+w.t+'的逐日任务"><span class="wd">阶段 '+(k+1)+' · '+weekRangeStr(k)+' · 第'+w.days[0]+'–'+w.days[1]+'天</span>'+
+return '<button type="button" class="wcard" data-weekcard="'+k+'" aria-label="只看阶段'+(k+1)+' '+escAttr(w.t)+'的逐日任务"><span class="wd">阶段 '+(k+1)+' · '+weekRangeStr(k)+' · 第'+w.days[0]+'–'+w.days[1]+'天</span>'+
 '<span class="wtitle">'+w.t+'</span><span class="wdesc">'+w.d+'</span><span class="out" style="display:block">'+w.out+'</span></button>';
 }).join('');
 });
@@ -987,8 +1014,8 @@ renderWeekCards();
 
 var curWeek=-1, expanded=false, forceShow={};
 var wf=document.getElementById('weekFilters');
-wf.innerHTML='<button data-w="-1" class="on" aria-pressed="true">全部 45 天</button>'+WEEKS.map(function(w,k){
-return '<button data-w="'+k+'" aria-pressed="false">阶段'+(k+1)+' '+w.t+'</button>';}).join('');
+wf.innerHTML='<button type="button" data-w="-1" class="on" aria-pressed="true">全部 45 天</button>'+WEEKS.map(function(w,k){
+return '<button type="button" data-w="'+k+'" aria-pressed="false">阶段'+(k+1)+' '+esc(w.t)+'</button>';}).join('');
 wf.querySelectorAll('button').forEach(function(b){b.onclick=function(){setWeek(parseInt(b.dataset.w,10));};});
 function setWeek(k){
 curWeek=k;forceShow={};
@@ -996,7 +1023,17 @@ wf.querySelectorAll('button').forEach(function(x){var on=parseInt(x.dataset.w,10
 renderDays();
 }
 function jumpWeek(k){document.getElementById('daySearch').value='';setWeek(k);document.getElementById('daily').scrollIntoView({behavior:scrollBehavior()});}
-document.getElementById('daySearch').addEventListener('input',function(){forceShow={};renderDays();});
+var searchTimer=null;
+document.getElementById('daySearch').addEventListener('input',function(){
+  var clearBtn=document.getElementById('searchClearBtn');
+  if(clearBtn)clearBtn.hidden=!this.value;
+  if(searchTimer)clearTimeout(searchTimer);
+  searchTimer=setTimeout(function(){searchTimer=null;forceShow={};renderDays();},120);
+});
+document.getElementById('searchClearBtn').onclick=function(){
+  var input=document.getElementById('daySearch');input.value='';this.hidden=true;
+  forceShow={};renderDays();input.focus();
+};
 function syncExpandBtn(){
   var btn=document.getElementById('expandBtn');if(!btn)return;
   var visible=0,open=0;
@@ -1012,7 +1049,7 @@ else{document.querySelectorAll('.day[data-day]').forEach(function(el){
   if(el.style.display!=='none')openDays[parseInt(el.dataset.day,10)]=1;});}
 renderDays();
 };
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function scrollBehavior(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';}catch(e){return 'smooth';}}
 var VIDEOS=[{"bvid": "BV1qW4y1a7fU", "page": 4, "match": "exact", "title": "黑马程序员 Python 零基础全套教程 · Python环境安装(Windows)", "author": "黑马程序员", "note": "先看环境安装；变量在16P、循环38P起、函数51P起，学过的内容倍速跳看。"}, {"bvid": "BV1qW4y1a7fU", "page": 63, "match": "exact", "title": "黑马程序员 Python 零基础全套教程 · 列表的定义语法", "author": "黑马程序员", "note": "列表63P起、字典75P起、文件读写86P起、JSON在100P，按任务顺序跳看。"}, {"bvid": "BV1UR4y1p7s6", "page": 1, "match": "exact", "title": "Python3的requests库使用教程", "author": "程序员宝库", "note": "看 requests 发请求与解析响应；异常/模块在黑马 Python 教程91–95P。"}, {"bvid": "BV1pW411A7a5", "page": 24, "match": "exact", "title": "尚硅谷 Git与GitHub基础全套教程 · 分支概述", "author": "尚硅谷", "note": "分支24–26P（含冲突解决）、GitHub远程库30P起。"}, {"bvid": "BV1nW411L7xm", "page": 23, "match": "exact", "title": "黑马程序员 Linux入门到精通 · 指令和选项", "author": "黑马程序员", "note": "基础指令23P起、权限66P起、网络命令76P、Nginx在106P。"}, {"bvid": "BV1S7411R7kF", "page": 1, "match": "exact", "title": "90分钟搞定Web基础：网络协议，HTTP，Web服务器", "author": "麦叔编程", "note": "整集看完约1.5小时，预算已按 90 分钟计入今天总量；1.5 倍速约 60 分钟看完，省下的时间给健康检查脚本。"}, {"bvid": "BV1a14y1j7ep", "page": 1, "match": "exact", "title": "linux crontab命令 linux如何设置定时任务、计划任务？", "author": "一码界", "note": "短视频看完就动手给健康检查脚本设定时任务。"}, {"bvid": "BV1zV2QBtE39", "page": 3, "match": "exact", "title": "黑马程序员 FastAPI从入门到实战 · 第一个FastAPI程序", "author": "黑马程序员", "note": "3P起步、路由4P、路径/查询参数5–7P。"}, {"bvid": "BV1zV2QBtE39", "page": 8, "match": "exact", "title": "黑马程序员 FastAPI从入门到实战 · 请求体参数", "author": "黑马程序员", "note": "请求体8–9P、响应10P起、异常处理14P、中间件15P。"}, {"bvid": "BV1yjz5BLEoY", "page": 3, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · 代码调用云端的大模型", "author": "黑马程序员", "note": "视频以一家云模型为例；你用自己填的 API 空位替换地址/模型/Key，环境变量保护 Key 看4P。"}, {"bvid": "BV1yjz5BLEoY", "page": 9, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · OpenAI库的流式输出模式", "author": "黑马程序员", "note": "先看流式调用，再把同样的逐块返回搬进你的 FastAPI 接口。"}, {"bvid": "BV1yjz5BLEoY", "page": 11, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · 大模型prompt工程指南", "author": "黑马程序员", "note": "提示词11–12P、JSON数据格式14P、信息抽取15P，对应结构化输出。"}, {"bvid": "BV1Ls411n7mx", "page": 22, "match": "exact", "title": "尚硅谷 Docker迅速入门 · Dockerfile是什么", "author": "尚硅谷", "note": "镜像命令13P、容器命令14–15P、Dockerfile22P起。"}, {"bvid": "BV1gr4y1U7CY", "page": 78, "match": "exact", "title": "尚硅谷 Docker实战教程 · compose是什么能干嘛", "author": "尚硅谷", "note": "Compose概念78–80P、编排服务84–86P。"}, {"bvid": "BV1yjz5BLEoY", "page": 19, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · RAG介绍", "author": "黑马程序员", "note": "RAG全景19P；文档加载39–42P（CSV/JSON/Text/PDF）。"}, {"bvid": "BV1SJM16vEzB", "page": 1, "match": "exact", "title": "RAG 中的文档切分 Chunk 应该怎么做？", "author": "安逸_i", "note": "短视频讲清切分原则，看完用自己的文档对比三种 chunk 大小。"}, {"bvid": "BV1oNv8BPE2m", "page": 1, "match": "exact", "title": "15分钟弄懂Token和Embedding -- 详解LLM与RAG的数据处理机制", "author": "隔壁的程序员老王", "note": "概念先行；向量与余弦相似度也可看黑马RAG教程20–21P。"}, {"bvid": "BV1otokBpENn", "page": 33, "match": "exact", "title": "大模型RAG知识库搭建系统教程 · 向量数据库chromadb详解", "author": "AI应用开发-", "note": "Chroma 入库与检索看这一P，嵌入模型在31P。"}, {"bvid": "BV1yjz5BLEoY", "page": 44, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · 基于向量检索构建提示词", "author": "黑马程序员", "note": "检索片段拼进 Prompt 的核心一P；引用与拒答按任务自己加约束。"}, {"bvid": "BV1yjz5BLEoY", "page": 47, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · RAG项目-文本上传WEB服务", "author": "黑马程序员", "note": "上传服务47P、知识库更新49P、在线检索51–52P。"}, {"bvid": "BV1hMMuzEEVe", "page": 16, "match": "exact", "title": "零基础玩转RAG · RAG指标评估", "author": "大模型RAG教程", "note": "先懂评估指标，再手写20题测试集跑基线。"}, {"bvid": "BV1hMMuzEEVe", "page": 8, "match": "exact", "title": "零基础玩转RAG · 关键字搜索", "author": "大模型RAG教程", "note": "关键词检索原理看这一P；与向量结果融合排序按任务实现。"}, {"bvid": "BV1HANyzoESa", "page": 1, "match": "exact", "title": "ReRank与Embedding模型的区别，RAG该如何选择他们的模型？", "author": "Agent产品经理", "note": "讲清重排与向量模型分工，看完接 rerank 做前后对比。"}, {"bvid": "BV1Jz421Q7Lw", "page": 1, "match": "exact", "title": "如何利用RAGAs评估RAG系统的好坏", "author": "果粒奶优有果粒", "note": "RAGAS 实操；自己的 Recall@k/引用正确率脚本也要写。"}, {"bvid": "BV1iCG169EoH", "page": 1, "match": "exact", "title": "面试官：在多轮对话 RAG 中用户说「那它还有什么优势」系统如何准确检索？", "author": "图灵AI大模型", "note": "短视频正对多轮指代问题；查询改写按任务用模型实现并用测试集验证。"}, {"bvid": "BV1Qv42167ZU", "page": 1, "match": "exact", "title": "大模型Function calling技术详解 | 大模型自动调用外部工具API方法详解", "author": "九天Hector", "note": "整集看工具调用机制，再给应用加一个工具。"}, {"bvid": "BV14rMk69Egw", "page": 1, "match": "exact", "title": "你的Agent遭到Prompt注入攻击，工程上到底怎么防？", "author": "Agent开发入门", "note": "轻量弹性日视频：注入防御看完做恶意文档测试，余力补漏。"}, {"bvid": "BV1otokBpENn", "page": 11, "match": "sub", "title": "大模型RAG知识库搭建系统教程 · RAG检索优化上", "author": "AI应用开发-", "note": "今天是写优化报告、冻结功能，无完全对题视频；用检索优化两P（11–12P）复盘你的改动清单。"}, {"bvid": "BV1zV2QBtE39", "page": 31, "match": "sub", "title": "黑马程序员 FastAPI从入门到实战 · 头条项目-工程结构", "author": "黑马程序员", "note": "今天是自己项目架构定型；借这个真实项目的工程结构与模块化路由（31–32P）对照整理。"}, {"bvid": "BV1yjz5BLEoY", "page": 54, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · RAG项目-聊天页面开发", "author": "黑马程序员", "note": "聊天页54P；流式显示与引用展开按任务在原生 HTML/JS 里实现。"}, {"bvid": "BV1yjz5BLEoY", "page": 53, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · RAG项目-历史会话记录功能的实现", "author": "黑马程序员", "note": "历史会话53P；存储用 SQLite 按任务落地。"}, {"bvid": "BV1PP4y187Wr", "page": 1, "match": "exact", "title": "你不知道的logging日志处理", "author": "武沛齐讲技术", "note": "logging 体系看这一集，再给应用加结构化日志与请求ID。"}, {"bvid": "BV14i4y1c7Jo", "page": 2, "match": "exact", "title": "Pytest自动化测试框架 · 快速上手", "author": "码尚教育软件测试官方", "note": "快速上手2P、用例规则4P、接口测试用例14P。"}, {"bvid": "BV1434y1o74Q", "page": 1, "match": "sub", "title": "Fetch API - JavaScript前端Web工程师", "author": "技术蛋老师", "note": "今天是体验打磨与边界处理，无对题视频；用 Fetch 复习前端请求与错误处理，逐项修别扭点。"}, {"bvid": "BV1Y5411W7j4", "page": 1, "match": "exact", "title": "教你写README.md——GitHub标记语言教程", "author": "大翔_Arcxiang", "note": "看完把 README 定稿、录演示、打 v1.0 标签。"}, {"bvid": "BV1qfPQzBEYR", "page": 2, "match": "exact", "title": "Ollama保姆级教程 · Ollama下载及安装", "author": "大模型观察员", "note": "安装2P、支持的模型3P；拉模型后用 nvidia-smi 看显存。"}, {"bvid": "BV1DiKHeJECw", "page": 1, "match": "exact", "title": "基于vLLM本地部署企业级DeepSeek-R1，30分钟手把手教学", "author": "AI大模型吱吱", "note": "跟着部署一次小模型；跑不通按计划换云GPU并留记录。"}, {"bvid": "BV1aT421y7Ar", "page": 1, "match": "exact", "title": "GitHub Actions工作流自动化的入门核心", "author": "技术蛋老师", "note": "看完给仓库加 push 自动测试的流水线。"}, {"bvid": "BV1F5411J7vK", "page": 1, "match": "exact", "title": "狂神说Nginx最新教程通俗易懂，40分钟搞定", "author": "遇见狂神说", "note": "Nginx 反向代理看这一集，再部署到云服务器。"}, {"bvid": "BV1HT4y1Z7vR", "page": 10, "match": "exact", "title": "尚硅谷 Prometheus+Grafana监控告警系统 · Grafana安装及配置数据源", "author": "尚硅谷", "note": "Prometheus安装5P、PromQL8P、Grafana10–12P、告警16P。"}, {"bvid": "BV11o4y1R7YL", "page": 1, "match": "exact", "title": "Locust性能测试场景设计及分布式压测", "author": "但问智能", "note": "看压测场景设计，再跑并发1/5/10/20出报告。"}, {"bvid": "BV1Qv41167ck", "page": 22, "match": "exact", "title": "黑马程序员K8S全套教程 · 实战入门-Deployment", "author": "黑马Java", "note": "Deployment22P、Service23P、版本回退51P、ConfigMap78P。"}, {"bvid": "BV1qp411f7aA", "page": 1, "match": "sub", "title": "如何写好 github 的 readme ?", "author": "服役蛋饭", "note": "今天是文档与项目故事定稿；用这集检查 README 是否讲清问题、方案与数据。"}, {"bvid": "BV1kq4y1e79W", "page": 1, "match": "exact", "title": "校招不会写简历？手把手教你怎么写简历（计算机专业）", "author": "香菜不香还很臭", "note": "看完写应用开发版与运维版两份简历。"}, {"bvid": "BV1HEXMBoESV", "page": 1, "match": "sub", "title": "25届13-24k大模型应用开发面试经历", "author": "WaVel柒柒", "note": "今天是模拟面试与投递；用真实面试经历对照下方高频题自问自答。"}];
 /* 预计观看分钟为规划估算（按必看范围计），不是视频总时长；超预算时先跳「可跳看」部分 */
@@ -1091,11 +1128,12 @@ var STORE_KEY='ai45-progress-v1', API_KEY='ai45-api-v1';
 function isPlainObj(o){return !!o&&typeof o==='object'&&!Array.isArray(o);}
 /* 字段类型规范化：损坏/手改过的备份里类型不对的字段一律丢弃或截断，
    绝不让字符串/数组/对象冒充打勾表或笔记把页面带崩；旧版正常数据原样保留。 */
-function cleanBoolMap(o,keyOk){
-  var out={};if(!isPlainObj(o))return out;
+function cleanBoolMap(o,keyOk,maxCount){
+  var out={},count=0;if(!isPlainObj(o))return out;
   Object.keys(o).forEach(function(k){
+    if(maxCount&&count>=maxCount)return;
     if(keyOk&&!keyOk(k))return;
-    if(o[k]===1||o[k]===true||o[k]==='1')out[k]=1;
+    if(o[k]===1||o[k]===true||o[k]==='1'){out[k]=1;count++;}
   });
   return out;
 }
@@ -1132,7 +1170,7 @@ function normalizeStore(o){
     drafts:cleanTextMap(o.drafts,20000,true),
     evidence:cleanTextMap(o.evidence,2000),
     rating:rating,
-    checkins:cleanBoolMap(o.checkins,function(k){return isValidDateStr(k);}),
+    checkins:cleanBoolMap(o.checkins,function(k){return isValidDateStr(k);},1000),
     review:cleanBoolMap(o.review,function(k){return /^[0-6]-[0-4]$/.test(k);}),
     startDate:null,
     startDateConfirmed:false,
@@ -1161,6 +1199,7 @@ function showSaveAlert(html){
 }
 function hideSaveAlert(){var el=document.getElementById('saveAlert');if(el&&!el.hidden){el.hidden=true;el.innerHTML='';}}
 var storeLoadFailed=false;
+var storeDeletedElsewhere=false;
 var lastKnownRaw=null;
 function mergeStoreInto(dst,src,keepStartDate){
   /* 开始日期合并：keepStartDate（导入合并）时当前状态原样保留；
@@ -1178,9 +1217,14 @@ function mergeStoreInto(dst,src,keepStartDate){
       var cur=dst[k][key]||'',inc=src[k][key]||'';
       if(inc.length>cur.length)dst[k][key]=inc;});});
   Object.keys(src.rating||{}).forEach(function(key){if(!dst.rating[key])dst.rating[key]=src.rating[key];});
+  if(typeof capCheckins==='function')capCheckins(dst.checkins);
   return dst;
 }
 function persistStore(force){
+  if(storeDeletedElsewhere&&!force){
+    showSaveAlert('<b>⚠ 已暂停保存：</b>本站进度刚在另一个标签页或浏览器设置里被清除。为避免旧标签页把已删除的数据写回，新的改动暂时不会保存。请先「导出进度」留底，再刷新页面确认；刷新后按清除后的状态继续。');
+    return false;
+  }
   if(storeLoadFailed){
     showSaveAlert('<b>⚠ 已暂停保存，防止覆盖旧进度：</b>本地存储里的进度刚才没读出来，为避免把可能还在的旧数据覆盖掉，新的打勾暂时不会写入。请先用「导入进度」恢复备份，或换普通窗口（非无痕）重新打开本页确认；确认旧进度不要了，再点「重置进度」清空后重新开始。');
     return false;
@@ -1220,7 +1264,8 @@ function loadStore(){try{var raw0=localStorage.getItem(STORE_KEY);lastKnownRaw=r
   showSaveAlert('<b>⚠ 进度读取失败：</b>浏览器本地存储里的进度读不出来（可能被浏览器限制或数据损坏），页面暂时按空进度显示。<b>先不要点「重置进度」</b>；如果你有之前导出的 JSON，用「导入进度」恢复；没有的话，换普通窗口（非无痕）重新打开本页再确认。');
   return normalizeStore({});}}
 function todayStr(){var n=new Date();return fmtDate(new Date(n.getFullYear(),n.getMonth(),n.getDate()));}
-function touchCheckin(){store.checkins[todayStr()]=1;}
+function capCheckins(map){var keys=Object.keys(map).sort();while(keys.length>1000){delete map[keys.shift()];}return map;}
+function touchCheckin(){store.checkins[todayStr()]=1;capCheckins(store.checkins);}
 var store=loadStore();
 refreshDisplayStartDate();
 renderWeekCards(); /* 首次渲染时还不知道已确认日期，载入后按真实排期重排阶段卡 */
@@ -1240,12 +1285,22 @@ function flushPendingSave(){
   if(saveTimer){clearTimeout(saveTimer);saveTimer=null;persistStore();}
   if(notesTimer){clearTimeout(notesTimer);notesTimer=null;renderNotesSummary();}
 }
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushPendingSave();});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushPendingSave();else checkDayRollover();});
+window.addEventListener('focus',checkDayRollover);
+var lastSeenToday=null;
+function checkDayRollover(){
+  var t=todayStr();
+  if(lastSeenToday==null){lastSeenToday=t;return;}
+  if(t!==lastSeenToday){lastSeenToday=t;renderToday();renderCockpitExtras();updateProgress();}
+}
+setInterval(checkDayRollover,60000);
 window.addEventListener('pagehide',flushPendingSave);
 /* 多标签页同步：另一个标签页保存后，本页自动跟上，不再互相覆盖。
    正在输入的框内容优先保留，并重新排队保存。 */
 window.addEventListener('storage',function(e){
-  if(e.key!==STORE_KEY||!e.newValue)return;
+  if(e.key!==STORE_KEY)return;
+  if(!e.newValue){storeDeletedElsewhere=true;showSaveAlert('<b>⚠ 本站进度已在别处被清除：</b>为避免本页把已删除的数据写回，已暂停保存。请先「导出进度」留底，再刷新页面。');return;}
+  storeDeletedElsewhere=false;
   var incoming,rawIncoming=null;
   try{rawIncoming=JSON.parse(e.newValue);incoming=normalizeStore(rawIncoming);}catch(err){return;}
   /* 旧版标签页写入的数据没有确认标记：它保存打勾时会把示例/默认日期一起写进来，
@@ -1275,7 +1330,19 @@ window.addEventListener('storage',function(e){
   document.querySelectorAll('#precheck input[type=checkbox]').forEach(function(c,idx){c.checked=!!store.pre[idx];});
   updatePrecheckFold();updateProgress();renderCockpitExtras();refreshPassWarns();
 });
-function escAttr(s){return esc(s).replace(/"/g,'&quot;');}
+function escAttr(s){return esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+/* 证据链接只接受可安全打开的网址：https（本机 localhost 调试可用 http），
+   不带账号密码、不含空白/控制字符；返回规范化后的 href，非法返回空串。
+   防止导入的备份或手填内容把 javascript:、带凭据的钓鱼地址等做成可点链接。 */
+function safeEvidenceUrl(ev){
+  var v=String(ev||'').trim();
+  if(!v||/[\s\u0000-\u001f\u007f]/.test(v))return '';
+  var u;try{u=new URL(v);}catch(e){return '';}
+  var local=['localhost','127.0.0.1','::1','[::1]'].indexOf(u.hostname)>=0;
+  if(u.protocol!=='https:'&&!(local&&u.protocol==='http:'))return '';
+  if(u.username||u.password)return '';
+  return u.href;
+}
 
 
 function taskMinutes(t){var m=t.match(/（(\d+(?:\.\d+)?)(小时|分钟)/);if(!m)return 30;return m[2]==='小时'?Math.round(parseFloat(m[1])*60):parseInt(m[1],10);}
@@ -1550,7 +1617,7 @@ function loadVideo(i){
     '<button type="button" class="reloadbtn" data-videostop="'+i+'">停止站内播放</button>';
   frame.parentNode.insertBefore(help,frame.nextSibling);
   updateVideoBar();
-  try{iframe.focus({preventScroll:true});}catch(e){}
+  /* 不自动聚焦播放器，避免抢走键盘/读屏用户在加载按钮上的焦点 */
 }
 function exerciseHTML(i){
   var ex=EXERCISES[i]; if(!ex) return '';
@@ -1577,59 +1644,17 @@ function cmdHTML(i){
   return '<div class="cmdbox"><h4>本地执行清单（在你的 WSL2 / 本地电脑 / 云服务器上跑，网站不假装终端）</h4>'+
   '<pre>'+esc(c.cmd)+'</pre><p>'+esc(c.note)+' 跑完把关键输出记到下方笔记，再勾验收。</p></div>';
 }
-var pyodidePromise=null,pyodideReady=null;
 /* 多个下载源依次尝试：jsDelivr 主站被墙/抽风时自动换 unpkg 和 jsDelivr 的 Fastly/Gcore 镜像。
-   每个源最多等 20 秒（与 Worker 路径、页面说明统一，4 个源最长约 80 秒），超时就换下一个；全部失败才报错，并清掉缓存让「重试」真的重新加载
-   （旧版把失败的 Promise 缓存住了，第一次失败后点多少次都是同一个失败）。 */
-var PYODIDE_SOURCE_TIMEOUT_MS=20000; /* 每源超时唯一出处：Worker 与主线程兜底共用，文案秒数由此推导 */
+   每个源最多等 20 秒（4 个源最长约 80 秒），超时就换下一个；全部失败才报错。
+   运行环境只进 Worker，不进页面主线程：第三方脚本与练习代码都接触不到
+   页面 DOM 与 localStorage 里的 API 设置和学习进度。 */
+var PYODIDE_SOURCE_TIMEOUT_MS=20000;
 var PYODIDE_SOURCES=[
   {name:'jsDelivr',base:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'},
   {name:'unpkg',base:'https://unpkg.com/pyodide@0.26.4/'},
   {name:'jsDelivr Fastly 镜像',base:'https://fastly.jsdelivr.net/pyodide/v0.26.4/full/'},
   {name:'jsDelivr Gcore 镜像',base:'https://gcore.jsdelivr.net/pyodide/v0.26.4/full/'}
 ];
-function tryPyodideSource(src,idx,total,onStatus){
-  return new Promise(function(resolve,reject){
-    var settled=false;
-    var timer=setTimeout(function(){
-      if(settled)return;settled=true;
-      reject(new Error(src.name+' 超时'));
-    },PYODIDE_SOURCE_TIMEOUT_MS);
-    function ok(py){if(settled)return;settled=true;clearTimeout(timer);resolve(py);}
-    function bad(e){if(settled)return;settled=true;clearTimeout(timer);reject(e instanceof Error?e:new Error(src.name+' 加载失败'));}
-    if(onStatus)onStatus('正在加载 Python 运行环境（首次需下载约十几 MB）：尝试第 '+(idx+1)+' / '+total+' 个下载源 '+src.name+'，最多等 '+(PYODIDE_SOURCE_TIMEOUT_MS/1000)+' 秒…');
-    var sc=document.createElement('script');
-    sc.src=src.base+'pyodide.js';
-    sc.onload=function(){
-      if(settled)return;
-      if(!window.loadPyodide){bad(new Error(src.name+' 脚本已下载但初始化函数缺失'));return;}
-      try{window.loadPyodide({indexURL:src.base}).then(ok,bad);}
-      catch(e){bad(e);}
-    };
-    sc.onerror=function(){bad(new Error(src.name+' 下载失败'));};
-    document.head.appendChild(sc);
-  });
-}
-function loadPyodideOnce(onStatus){
-  if(pyodideReady)return Promise.resolve(pyodideReady);
-  if(pyodidePromise){
-    if(onStatus)onStatus('Python 运行环境正在加载中（依次尝试多个下载源），请稍等，不要重复点…');
-    return pyodidePromise;
-  }
-  var chain=Promise.reject(new Error('start'));
-  PYODIDE_SOURCES.forEach(function(src,idx){
-    chain=chain.catch(function(){return tryPyodideSource(src,idx,PYODIDE_SOURCES.length,onStatus);});
-  });
-  pyodidePromise=chain.then(function(py){
-    pyodideReady=py;
-    if(onStatus)onStatus('Python 运行环境已就绪，正在运行并判题…');
-    return py;
-  },function(){
-    pyodidePromise=null; /* 失败不缓存，下次点运行/重试会重新依次尝试 */
-    throw new Error('4 个下载源都没能加载 Python 运行环境（多半是当前网络连不上这些 CDN，或浏览器拦截了下载）。');
-  });
-  return pyodidePromise;
-}
 function showExerciseFallback(i,msg,title){
   var fb=document.getElementById('exfb-'+i);
   if(!fb)return;
@@ -1645,8 +1670,9 @@ function showExerciseFallback(i,msg,title){
   '<li>也可以先只看代码里 print 的输出对照题目手算预期值（例如第 1 天应输出 2 和 {\'len\': 14, \'words\': 3}），但以「判题通过」为准。</li></ol>'+
   '<p>想继续用站内判题：换个网络（如手机热点）、关掉拦截脚本的扩展、或用电脑浏览器打开本页，再点「重新加载环境并运行」。本地判题通过了就不用等站内环境，直接勾任务继续往下学。</p>';
 }
-/* 练习在 Web Worker 里运行：死循环时主线程可 terminate 掉它，页面不冻、草稿不丢。
-   Worker 不可用（极旧浏览器）才退回主线程运行，那条路没有超时保护，会在提示里写明。 */
+/* 练习只在 Web Worker 里运行：死循环时主线程可 terminate 掉它，页面不冻、草稿不丢；
+   第三方运行环境与练习代码都接触不到页面 DOM 与 localStorage 里的 API 设置。
+   Worker 不可用（极旧浏览器）时不退回主线程，改走本地运行办法。 */
 var pyWorker=null,pyWorkerReady=false,pyWorkerPromise=null,pyRunBusy=false,pyRunToken=0;
 function terminatePyWorker(){
   if(pyWorker){try{pyWorker.terminate();}catch(e){}}
@@ -1699,29 +1725,6 @@ function ensurePyWorker(onStatus){
   });
   return pyWorkerPromise;
 }
-function runExerciseMainThread(i,code,res,out,restoreBtn,token){
-  /* Worker 不可用时的兜底：主线程运行，死循环会冻住页面，先明确警告 */
-  res.textContent='⚠ 当前浏览器不支持独立线程运行，改在页面里直接运行：若写了死循环页面会冻住，刷新即可恢复（草稿已保存）。正在加载/运行…';
-  res.className='exresult';
-  loadPyodideOnce(function(t){if(token===pyRunToken){res.textContent=t;res.className='exresult';}}).then(function(py){
-    if(token!==pyRunToken)return;
-    var buf=[];
-    py.setStdout({batched:function(t){buf.push(t);}});
-    py.setStderr({batched:function(t){buf.push(t);}});
-    var fg=null;try{fg=py.toPy({__name__:'__main__'});}catch(e){}
-    return (fg?py.runPythonAsync(code+'\n'+EXERCISES[i].test,{globals:fg}):py.runPythonAsync(code+'\n'+EXERCISES[i].test)).then(function(){
-      out.hidden=false;out.textContent=capExerciseOutput(buf.join('\n'))||'（无输出）';
-      res.textContent='✓ 全部测试通过';res.className='exresult ok';restoreBtn();
-    },function(err){
-      out.hidden=false;out.textContent=capExerciseOutput((buf.join('\n')+'\n'+String(err)).trim());
-      res.textContent='✕ 未通过，看下方报错改一改';res.className='exresult bad';restoreBtn();
-    });
-  }).catch(function(e){
-    if(token!==pyRunToken)return;
-    res.textContent='✕ 环境加载失败，见下方办法';res.className='exresult bad';restoreBtn();
-    showExerciseFallback(i,e.message);
-  });
-}
 function runExercise(i){
   var res=document.getElementById('exres-'+i),out=document.getElementById('exout-'+i);
   var fb=document.getElementById('exfb-'+i); if(fb)fb.hidden=true;
@@ -1772,7 +1775,7 @@ function runExercise(i){
     worker.postMessage({type:'run',code:code,test:EXERCISES[i].test});
   }).catch(function(e){
     if(token!==pyRunToken)return;
-    if(e&&e.unsupported){runExerciseMainThread(i,code,res,out,restoreBtn,token);return;}
+    if(e&&e.unsupported){res.textContent='✕ 当前浏览器不支持独立线程运行，见下方本地办法';res.className='exresult bad';restoreBtn();showExerciseFallback(i,'为保护你保存在本页的 API 设置与学习进度，练习只在独立线程（Worker）里运行，不在页面主线程里加载第三方运行环境。当前浏览器不支持 Worker，请换新版 Chrome / Edge / Safari，或用下面的本地运行办法判题。','当前浏览器不支持站内运行。');return;}
     res.textContent='✕ 环境加载失败，见下方办法';res.className='exresult bad';restoreBtn();
     showExerciseFallback(i,e.message);
   });
@@ -1794,7 +1797,7 @@ function evidenceWrapInnerHTML(i,ev){
     :'<span class="evhint"><b>旧证据（非里程碑日）：</b>这是以前填的证据，可继续编辑，清空即删除。</span>')+
   '<input type="text" data-evidence="'+i+'" value="'+escAttr(ev)+'" placeholder="验收证据链接'+(MILESTONE[i+1]?'：'+escAttr(MILESTONE[i+1]):'')+'（自动保存）" aria-label="第'+(i+1)+'天验收证据链接">'+
   '<span class="charcount" data-countfor="evidence-'+i+'"></span>'+
-  '<span data-evlink="'+i+'">'+(/^https?:\/\//.test(ev)?'<a href="'+escAttr(ev)+'" target="_blank" rel="noopener noreferrer">打开证据 ↗</a>':'')+'</span>';
+  '<span data-evlink="'+i+'">'+(safeEvidenceUrl(ev)?'<a href="'+escAttr(safeEvidenceUrl(ev))+'" target="_blank" rel="noopener noreferrer">打开证据 ↗</a>':'')+'</span>';
 }
 function buildDays(){
 var html='',lastWeek=-1;
@@ -1807,12 +1810,12 @@ var isOpen=!!openDays[i];
 var ev=(store.evidence[i]||'').trim();
 var rate=store.rating[i]||'';
 html+='<div class="day'+(day[1]==='aux'?' aux':'')+(buf?' buffer':'')+(isOpen?' open':'')+'" data-day="'+i+'" id="day-'+(i+1)+'">'+
-'<button type="button" data-daytoggle="'+i+'" aria-expanded="'+(isOpen?'true':'false')+'" aria-label="'+(isOpen?'收起':'展开')+'第'+(i+1)+'天：'+escAttr(day[0])+(buf?'（轻量弹性日）':'')+(MILESTONE[i+1]?'（里程碑日）':'')+'">'+
+'<button type="button" data-daytoggle="'+i+'" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="daybody-'+(i+1)+'" aria-label="'+(isOpen?'收起':'展开')+'第'+(i+1)+'天：'+escAttr(day[0])+(buf?'（轻量弹性日）':'')+(MILESTONE[i+1]?'（里程碑日）':'')+'">'+
 '<span class="dnum"><span>DAY</span><b>'+(i+1)+'</b></span>'+
 '<span><span class="daytitle">'+esc(day[0])+(buf?'<span class="buftag">轻量弹性日 · 补漏协议</span>':'')+(MILESTONE[i+1]?'<span class="miletag">★ 里程碑日 · 填证据</span>':'')+'</span>'+
 '<span class="dmeta" data-dmeta="'+i+'">'+dayMetaHTML(i)+'</span> <span class="statusbadge"></span></span>'+
 '<span class="linetag">'+LINE[day[1]]+'</span><span class="chev" aria-hidden="true">▾</span></button>'+
-'<div class="dbody">'+(OVERLOAD_NOTES[i]?'<div class="overnote"><b>超载安排（不用硬撑）：</b>'+OVERLOAD_NOTES[i]+'</div>':'')+(buf?'<div class="bufnote"><b>轻量弹性日（原缓冲日改名）：</b>这一天本身仍有下面的新任务，不再假装「不加新任务」。补漏协议——<b>落后时</b>：先补前面未验收天的核心任务与验收，今天的新任务只做核心项、视频只看必看范围，可延后项全部往后放；<b>跟得上时</b>：正常做完今天，余力复盘前面自评为黄/红的天，不要提前跳天。</div>':'')+
+'<div class="dbody" id="daybody-'+(i+1)+'">'+(OVERLOAD_NOTES[i]?'<div class="overnote"><b>超载安排（不用硬撑）：</b>'+OVERLOAD_NOTES[i]+'</div>':'')+(buf?'<div class="bufnote"><b>轻量弹性日（原缓冲日改名）：</b>这一天本身仍有下面的新任务，不再假装「不加新任务」。补漏协议——<b>落后时</b>：先补前面未验收天的核心任务与验收，今天的新任务只做核心项、视频只看必看范围，可延后项全部往后放；<b>跟得上时</b>：正常做完今天，余力复盘前面自评为黄/红的天，不要提前跳天。</div>':'')+
 videoHTML(i)+
 '<div class="dgrid">'+
 '<div class="dbox"><h4>当天任务（核心先做，可延后项状态差时往后放；打勾自动保存）</h4>'+day[2].map(function(t,ti){
@@ -1820,7 +1823,7 @@ var core=isCoreTask(i,ti);
 return '<label class="checkline taskline"><input type="checkbox" data-task="'+i+'-'+ti+'"'+(store.tasks[i+'-'+ti]?' checked':'')+'><span><span class="'+(core?'corebadge':'delaybadge')+'">'+(core?'核心':'可延后')+'</span>'+esc(t)+'</span></label>';}).join('')+'</div>'+
 '<div class="dbox res"><h4>学习资源（官方文档优先，多数免费）</h4>'+day[3].map(function(r){
 var commercial=/zhipin\.com|zhaopin\.com|nowcoder\.com|wondercv\.com/.test(r[1]);
-return '<a href="'+r[1]+'" target="_blank" rel="noopener noreferrer">'+esc(r[0])+' ↗'+(commercial?' <span class="minibadge">（商业平台，部分功能可能收费）</span>':'')+'</a>';}).join('')+'</div>'+
+return '<a href="'+escAttr(r[1])+'" target="_blank" rel="noopener noreferrer">'+esc(r[0])+' ↗'+(commercial?' <span class="minibadge">（商业平台，部分功能可能收费）</span>':'')+'</a>';}).join('')+'</div>'+
 '</div>'+fallbackHTML(i)+exerciseHTML(i)+cmdHTML(i)+
 '<div class="pass"><label class="checkline"><input type="checkbox" data-pass="'+i+'"'+(store.pass[i]?' checked':'')+'><span><b>✓ 当天验收：</b>'+esc(day[4])+'</span></label>'+
 '<div class="passconfirm" data-passconfirm="'+i+'" hidden></div>'+
@@ -1832,7 +1835,7 @@ return '<button type="button" class="r-'+r[0]+'" data-rate="'+i+'-'+r[0]+'" aria
 '</span></div>'+
 '<div class="passwarn" data-warn="'+i+'" hidden></div></div>'+
 '<div class="notebox"><h4>今日笔记 / 卡点（自动保存到本浏览器） <span class="charcount" data-countfor="note-'+i+'"></span></h4>'+
-'<textarea data-note="'+i+'" rows="3" placeholder="学完写三行：今天搞懂了什么、卡在哪、明天先补什么…">'+esc(store.notes[i]||'')+'</textarea></div>'+
+'<textarea data-note="'+i+'" rows="3" aria-label="第'+(i+1)+'天今日笔记" placeholder=""学完写三行：今天搞懂了什么、卡在哪、明天先补什么…">'+esc(store.notes[i]||'')+'</textarea></div>'+
 helpHTML(i)+
 '</div></div>';
 });
@@ -1860,7 +1863,7 @@ document.querySelectorAll('[data-evwrap]').forEach(function(el){
   if(!show&&el.innerHTML&&!el.contains(document.activeElement))el.innerHTML='';});
 document.querySelectorAll('[data-evlink]').forEach(function(el){
   var ev=(store.evidence[el.dataset.evlink]||'').trim();
-  el.innerHTML=/^https?:\/\//.test(ev)?'<a href="'+escAttr(ev)+'" target="_blank" rel="noopener noreferrer">打开证据 ↗</a>':'';});
+  el.innerHTML=safeEvidenceUrl(ev)?'<a href="'+escAttr(safeEvidenceUrl(ev))+'" target="_blank" rel="noopener noreferrer">打开证据 ↗</a>':'';});
 document.querySelectorAll('[data-rate]').forEach(function(el){
   var parts=el.dataset.rate.split('-');
   el.setAttribute('aria-pressed',store.rating[parts[0]]===parts[1]?'true':'false');});
@@ -1952,13 +1955,13 @@ document.getElementById('dayList').addEventListener('change',function(e){
 });
 document.getElementById('dayList').addEventListener('input',function(e){
   var t=e.target;
-  if(t.dataset.note!==undefined&&t.dataset.note!==''){store.notes[t.dataset.note]=t.value;
+  if(t.dataset.note!==undefined&&t.dataset.note!==''){store.notes[t.dataset.note]=t.value.slice(0,20000);
     schedulePersist();scheduleNotesRender();updateTextCounters();}
-  else if(t.dataset.draft!==undefined&&t.dataset.draft!==''){store.drafts[t.dataset.draft]=t.value;
+  else if(t.dataset.draft!==undefined&&t.dataset.draft!==''){store.drafts[t.dataset.draft]=t.value.slice(0,20000);
     schedulePersist();updateTextCounters();}
-  else if(t.dataset.evidence!==undefined&&t.dataset.evidence!==''){store.evidence[t.dataset.evidence]=t.value;
+  else if(t.dataset.evidence!==undefined&&t.dataset.evidence!==''){store.evidence[t.dataset.evidence]=t.value.slice(0,2000);
     var evv=t.value.trim(),linkEl=document.querySelector('[data-evlink="'+t.dataset.evidence+'"]');
-    if(linkEl)linkEl.innerHTML=/^https?:\/\//.test(evv)?'<a href="'+escAttr(evv)+'" target="_blank" rel="noopener noreferrer">打开证据 ↗</a>':'';
+    if(linkEl)linkEl.innerHTML=safeEvidenceUrl(evv)?'<a href="'+escAttr(safeEvidenceUrl(evv))+'" target="_blank" rel="noopener noreferrer">打开证据 ↗</a>':'';
     schedulePersist();refreshPassWarns();scheduleNotesRender();updateTextCounters();}
 });
 document.getElementById('dayList').addEventListener('focusout',function(e){
@@ -1996,12 +1999,14 @@ function copyText(text,msgEl,okMsg){
     navigator.clipboard.writeText(text).then(done,function(){fallbackCopy();});
   }else fallbackCopy();
   function fallbackCopy(){
+    var prevFocus=document.activeElement;
     var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
     document.body.appendChild(ta);ta.focus();ta.select();
     var ok=false;
     try{ok=document.execCommand('copy');}catch(e){ok=false;}
     if(ok)done();else if(msgEl)msgEl.textContent='✕ 复制失败（浏览器拒绝了自动复制），请长按或全选手动复制。';
     ta.remove();
+    if(prevFocus&&prevFocus.focus){try{prevFocus.focus({preventScroll:true});}catch(e){}}
   }
 }
 /* 代码框：Tab 插入 4 空格（多行选中则整段缩进，Shift+Tab 反缩进），回车自动缩进。
@@ -2129,7 +2134,8 @@ document.getElementById('dayList').addEventListener('click',function(e){
       if(!exUndo[j])exUndo[j]=[];
       var topSnap=exUndo[j][exUndo[j].length-1];
       if(!topSnap||topSnap.code!==ta.value)
-        exUndo[j].push({code:ta.value,hadDraft:store.drafts[j]!==undefined});
+        exUndo[j].push({code:ta.value.slice(0,20000),hadDraft:store.drafts[j]!==undefined});
+      while(exUndo[j].length>5)exUndo[j].shift();
     }
     ta.value=target;
     if(isAns)store.drafts[j]=target;else delete store.drafts[j];
@@ -2186,6 +2192,8 @@ document.getElementById('dayList').addEventListener('click',function(e){
   }
   else if(b.dataset.help!==undefined&&b.dataset.help!==''){
     var hi=parseInt(b.dataset.help,10),ta=document.getElementById('helptext-'+hi);
+    if(!ta.hidden&&ta.value.trim()&&ta.value!==helpTemplate(hi)&&
+       !window.confirm('提问框里已有你填写的内容，重新生成模板会覆盖它。确定覆盖吗？'))return;
     ta.hidden=false;ta.value=helpTemplate(hi);ta.focus();
     document.getElementById('helpmsg-'+hi).textContent='把报错和已尝试的方法填进去，再点复制。';
   }
@@ -2267,7 +2275,7 @@ function renderCockpitExtras(){
     '尚未确认：输入框里是滚动示例日期（打开页面约一周后），只用于展示、不会自动保存；选好你的开始日点「按这个日期排 45 天」才算确认，确认后每天日期、阶段范围和打卡日历按它排，进度不丢。':
     '已确认开始日期 '+startDateStr+'，不会随打开时间平移；改日期后每天的日期、阶段范围和打卡日历会平移，进度不丢。';
   var le=document.getElementById('lastExportInfo');
-  if(le)le.textContent=store.lastExport?('上次导出备份：'+formatExportTime(store.lastExport)):'上次导出备份：从未导出（建议现在点「导出进度」存一份）';
+  if(le)le.textContent=store.lastExport?('上次触发导出：'+formatExportTime(store.lastExport)):'上次触发导出：从未导出（建议现在点「导出进度」存一份）';
 }
 document.getElementById('calGrid').addEventListener('click',function(e){
   var b=e.target.closest('[data-calday]');if(!b)return;
@@ -2319,7 +2327,7 @@ function icsFold(line){
   out.push(cur);
   return out.join('\r\n');
 }
-var PUBLIC_PAGE_URL='https://muse.ai/s/aiyun-wei-45tian-xue-xi-gui-hua-fxg6xvs20fw0t/LrbJSZ6yoHvP4dmzb6eQSpcCxW61_Wry88vahzIDxP0';
+var PUBLIC_PAGE_URL='https://asdom-on.github.io/ai45-learning/';
 document.getElementById('icsBtn').onclick=function(){
   if(startDateUnconfirmed()){
     document.getElementById('ioMsg').textContent='✕ 还不能导出日历提醒：开始日期尚未确认，当前只是滚动示例日期（'+startDateStr+'），示例只用于展示、不能生成提醒。请先在「备份与设置」里选好开始日期并点「按这个日期排 45 天」（或点「从今天开始」），确认后再导出。';
@@ -2386,8 +2394,12 @@ document.getElementById('reviewGrid').addEventListener('change',function(e){
 /* ===== 笔记汇总 + Markdown 导出 ===== */
 function mdEscape(t){return String(t).replace(/\\/g,'\\\\').replace(/([`*_\[\]#])/g,'\\$1');}
 function mdNote(t){
-  return String(t).split('\n').map(function(line){
-    return /^(#{1,6}\s|---|===)/.test(line)?'\\'+line:line;}).join('\n');
+  /* 笔记按纯文本导出：转义 HTML 与图片/链接语法，避免导出文件在支持 HTML 的
+     Markdown 渲染器里变成原始 HTML、远程图片或伪装链接。 */
+  return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/!\[/g,'!\\[').replace(/\]\(/g,'\\](')
+    .split('\n').map(function(line){
+      return /^(#{1,6}\s|---|===)/.test(line)?'\\'+line:line;}).join('\n');
 }
 function notesMarkdown(){
   refreshDisplayStartDate();
@@ -2405,7 +2417,7 @@ function notesMarkdown(){
     var dt=dayDate(i);
     lines.push('## 第 '+(i+1)+' 天 · '+mdEscape(day[0])+'（'+dt.full+' '+dt.w+'）');
     lines.push('- 状态：'+(store.pass[i]?'已验收':'未验收')+(rate?' · 自评：'+({red:'红（没过关）',yellow:'黄（勉强）',green:'绿（过关）'}[rate]):''));
-    if(ev)lines.push('- 验收证据：'+(/^https?:\/\//.test(ev)&&!/\s/.test(ev)?'<'+ev.replace(/>/g,'%3E')+'>':mdEscape(ev)));
+    if(ev)lines.push('- 验收证据：'+(safeEvidenceUrl(ev)?'<'+safeEvidenceUrl(ev).replace(/>/g,'%3E')+'>':mdEscape(ev)));
     lines.push('- 当天验收标准：'+mdEscape(day[4]));
     if(note){lines.push('','笔记：','',mdNote(note));}
     lines.push('');
@@ -2423,7 +2435,7 @@ function renderNotesSummary(){
     cards.push('<div class="notecard"><h3>第 '+(i+1)+' 天 · '+esc(day[0])+' <span class="minibadge">'+dt.full+' '+dt.w+(store.pass[i]?' · 已验收':'')+
       (rate?' · 自评'+({red:'红',yellow:'黄',green:'绿'}[rate]):'')+'</span></h3>'+
       (note?esc(note):'<span class="minibadge">'+(store.pass[i]?'（已验收，无笔记）':'（无笔记）')+'</span>')+
-      (ev?'\n证据：'+(/^https?:\/\//.test(ev)?'<a data-notelink="'+i+'" href="'+escAttr(ev)+'" target="_blank" rel="noopener noreferrer">'+esc(ev)+' ↗</a>':esc(ev)):'')+
+      (ev?'\n证据：'+(safeEvidenceUrl(ev)?'<a data-notelink="'+i+'" href="'+escAttr(safeEvidenceUrl(ev))+'" target="_blank" rel="noopener noreferrer">'+esc(ev)+' ↗</a>':esc(ev)):'')+
       '</div>');
   });
   withFocusPreserved(function(){list.innerHTML=cards.length?cards.join(''):'<div class="empty">还没有记录。在任意一天的卡片里写今日笔记、填验收证据、做自评或勾验收，这里会自动汇总。</div>';});
@@ -2528,7 +2540,7 @@ function backupReminder(){
   if(!has)return;
   if(!store.lastExport){msg.textContent='提醒：你已有学习进度但从没导出备份。清浏览器数据会丢进度，建议现在点「导出进度」存一份。';return;}
   var days=Math.floor((Date.now()-new Date(store.lastExport).getTime())/86400000);
-  if(days>=7)msg.textContent='提醒：上次导出备份是 '+days+' 天前，建议再导出一份最新的。';
+  if(days>=7)msg.textContent='提醒：上次触发导出是 '+days+' 天前，建议再导出一份最新的。';
 }
 function downloadProgressBackup(prefix){
   flushPendingSave();
@@ -2541,7 +2553,7 @@ function downloadProgressBackup(prefix){
     progressCopy.startDate=null;progressCopy.startDateConfirmed=false;progressCopy.startDateUpdatedAt=0;
   }
   progressCopy.lastExport=exportedAt;
-  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-13-v6',exportedAt:exportedAt,progress:progressCopy};
+  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v8',exportedAt:exportedAt,progress:progressCopy};
   var name=(prefix||'ai45-progress-')+todayStr().replace(/-/g,'')+'.json';
   var ok=downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name);
   var savedLocal=true;
@@ -2594,7 +2606,7 @@ function startDateImportNote(p,inc){
   if(p.startDate===undefined||p.startDate===null)
     return '开始日期未确认（文件里没有开始日期）';
   if(!isValidDateStr(p.startDate))
-    return '开始日期未确认（文件里的开始日期「'+String(p.startDate).slice(0,20)+'」不是真实日期，已忽略该值）';
+    return '开始日期未确认（文件里的开始日期「'+esc(String(p.startDate).slice(0,20))+'」不是真实日期，已忽略该值）';
   if(p.startDateConfirmed===false)
     return '开始日期未确认（文件标记为未确认，附带的日期只是示例，已忽略）';
   if(p.startDateConfirmed===undefined)
@@ -2742,7 +2754,7 @@ document.getElementById('resetBtn').onclick=function(){
     btn.classList.add('armconfirm');
     msg.textContent=storeLoadFailed?
       '⚠ 特别警告：当前进度之前读取失败，页面显示的是空状态，浏览器里可能还存着读不出来的旧进度。现在重置会把那份旧数据一并覆盖、且无法自动备份（读不出来就备份不了），撤销也恢复不了它。建议先换普通窗口重新打开确认，或用已有备份导入；确认旧数据不要了，再在 4 秒内点一次清空。':
-      '清空范围：全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评、打卡记录都会删除；保留：API 设置、开始日期、界面折叠偏好、上次导出记录。上次导出备份：'+(store.lastExport?formatExportTime(store.lastExport):'从未导出')+'。确认清空前会自动下载一份备份，并可点「撤销重置」恢复。4 秒内再点一次确认，不点自动取消。';
+      '清空范围：全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评、打卡记录都会删除；保留：API 设置、开始日期、界面折叠偏好、上次导出记录。上次触发导出：'+(store.lastExport?formatExportTime(store.lastExport):'从未导出')+'。确认清空前会自动下载一份备份，并可点「撤销重置」恢复。4 秒内再点一次确认，不点自动取消。';
     if(resetArmTimer)clearTimeout(resetArmTimer);
     resetArmTimer=setTimeout(function(){
       btn.dataset.arm='';btn.textContent='重置进度';btn.classList.remove('armconfirm');
@@ -2853,6 +2865,13 @@ function loadApi(){
   });
   window.addEventListener('storage',function(e){
     if(e.key!==API_KEY)return;
+    if(!e.newValue){
+      baseEl.value='';modelEl.value='';keyEl.value='';keyEl.type='password';
+      var tg0=document.getElementById('apiToggleKey');tg0.textContent='显示 Key';tg0.setAttribute('aria-pressed','false');
+      refreshSnippet();
+      document.getElementById('apiMsg').textContent='API 设置已在另一个标签页清除，本页填写框已同步清空，避免旧 Key 被重新保存。';
+      return;
+    }
     var editing=[baseEl,modelEl,keyEl].indexOf(document.activeElement)>=0;
     if(editing){
       document.getElementById('apiMsg').textContent='另一个标签页更新了 API 设置；你正在本页编辑，未被覆盖。你点「保存到本浏览器」后以本页填写为准。';
@@ -2918,14 +2937,27 @@ function loadApi(){
     refreshSnippet();
     document.getElementById('apiMsg').textContent=cleared?'✓ 已清除本浏览器里保存的 API 设置。':'✕ 清除失败：浏览器本地存储操作被拒绝，旧设置可能还在。换普通窗口打开本页再点一次清除。';
   };
+  var apiKeyHideTimer=null;
+  function hideApiKey(){
+    if(apiKeyHideTimer){clearTimeout(apiKeyHideTimer);apiKeyHideTimer=null;}
+    keyEl.type='password';
+    var tg=document.getElementById('apiToggleKey');
+    tg.textContent='显示 Key';tg.setAttribute('aria-pressed','false');
+  }
   document.getElementById('apiToggleKey').onclick=function(){
     var show=keyEl.type==='password';
-    keyEl.type=show?'text':'password';
-    this.textContent=show?'隐藏 Key':'显示 Key';
-    this.setAttribute('aria-pressed',show?'true':'false');
+    if(!show){hideApiKey();return;}
+    keyEl.type='text';
+    this.textContent='隐藏 Key';
+    this.setAttribute('aria-pressed','true');
+    if(apiKeyHideTimer)clearTimeout(apiKeyHideTimer);
+    apiKeyHideTimer=setTimeout(hideApiKey,30000);
   };
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden')hideApiKey();
+  });
   document.getElementById('apiCopyEnv').onclick=function(){
-    copyText(envText(true),document.getElementById('apiMsg'),'✓ .env 内容已复制（含 Key，只粘贴到你本地 .env，别发给别人）');
+    copyText(envText(true),document.getElementById('apiMsg'),'✓ .env 内容已复制（含 Key，只粘贴到你本地 .env，别发给别人；粘贴完请复制一段无关文字清掉剪贴板）');
   };
   var apiTestArmedFor='',apiTestArmTimer=null;
   document.getElementById('apiTest').onclick=function(){
@@ -2965,7 +2997,7 @@ function loadApi(){
     if(keyEl.value.trim())headers['Authorization']='Bearer '+keyEl.value.trim();
     var ctrl=('AbortController' in window)?new AbortController():null;
     var timer=ctrl?setTimeout(function(){ctrl.abort();},10000):null;
-    fetch(base+'/models',{method:'GET',headers:headers,signal:ctrl?ctrl.signal:undefined})
+    fetch(base+'/models',{method:'GET',headers:headers,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',signal:ctrl?ctrl.signal:undefined})
       .then(function(r){
         if(timer)clearTimeout(timer);
         if(r.ok)msg.textContent='✓ 连接成功（主机 '+url.host+'，HTTP '+r.status+'）：地址与 Key 至少能通过 /models 校验。模型名是否可用还要在第 10 天的 /chat 里实测。';
@@ -3021,7 +3053,7 @@ window.addEventListener('afterprint',function(){
     if(cb){try{cb.focus({preventScroll:true});}catch(e){}}
   };
   document.getElementById('choicePick').onclick=function(){
-    done();writeUiState({startUnconfirmed:1});renderToday();
+    box.hidden=true;writeUiState({startUnconfirmed:1});renderToday();
     var more=document.getElementById('cockpitMore');
     if(more&&!more.classList.contains('open'))document.getElementById('cockpitMoreBtn').click();
     var sd=document.getElementById('startDate');
@@ -3092,7 +3124,7 @@ document.getElementById('jdGrid').innerHTML=JD.filter(function(j){return f==='al
 return '<div class="jd"><div class="co">'+j[0]+'</div><div class="ti">'+j[1]+'</div>'+
 '<div class="meta"><span>'+j[2]+'</span><span>'+j[3]+'</span>'+
 (j[4]?'<span class="pay">'+j[4]+'</span>':'<span>薪资未披露</span>')+'</div>'+
-'<div class="src"><span>'+j[5]+'</span><a href="'+j[7]+'" target="_blank" rel="noopener noreferrer">'+host(j[7])+' ↗</a></div></div>';
+'<div class="src"><span>'+esc(j[5])+'</span><a href="'+escAttr(j[7])+'" target="_blank" rel="noopener noreferrer">'+esc(host(j[7]))+' ↗</a></div></div>';
 }).join('');
 }
 renderJD('all');
@@ -3102,6 +3134,43 @@ document.querySelectorAll('#jdFilters button').forEach(function(x){x.classList.r
 b.classList.add('on');b.setAttribute('aria-pressed','true');renderJD(b.dataset.f);
 };
 });
+
+
+/* ===== 第 8 版便利功能：分享、回到顶部、导航高亮、搜索快捷键 ===== */
+(function(){
+  var shareBtn=document.getElementById('shareBtn');
+  if(shareBtn)shareBtn.onclick=function(){
+    var url='https://asdom-on.github.io/ai45-learning/';
+    var data={title:'AI 应用开发与运维 45 天计划',text:'45 天双线学习计划：主线 AI 应用开发，辅线 AI 运维/模型部署，每天 4–5 小时，进度各自保存在自己浏览器。',url:url};
+    if(navigator.share){navigator.share(data).catch(function(){});return;}
+    copyText(url,document.getElementById('ioMsg'),'✓ 本站链接已复制，发给想一起学的人即可（各自进度互不影响）');
+  };
+  var backTop=document.getElementById('backTop');
+  if(backTop){
+    var onScroll=function(){backTop.classList.toggle('show',window.scrollY>900);};
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    backTop.onclick=function(){window.scrollTo({top:0,behavior:scrollBehavior()});};
+  }
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  if('IntersectionObserver' in window&&navLinks.length){
+    var byId={};navLinks.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a;});
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting&&byId[en.target.id]){
+          navLinks.forEach(function(a){var on=a===byId[en.target.id];a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+        }
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    Object.keys(byId).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey)return;
+    var t=e.target,tag=t&&t.tagName;
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;
+    var search=document.getElementById('daySearch');
+    if(search){e.preventDefault();search.scrollIntoView({behavior:scrollBehavior(),block:'center'});search.focus({preventScroll:true});}
+  });
+})();
 
 var QA=[
 ["RAG 回答不准，你怎么定位是检索还是生成的问题？","先看召回片段：<b>片段里没有答案</b>是检索问题（查切分、Embedding、top-k、混合检索权重）；<b>片段有答案但回答错</b>是生成问题（查 Prompt 约束、引用要求、模型能力）。用 30 题测试集量化：Recall@k 看检索，引用正确率与人工评分看生成——这是第 21、24 天你亲手做过的事，直接讲数据。"],
@@ -3116,9 +3185,13 @@ var QA=[
 ["K8s Pod 起不来怎么办？怎么回滚？","<code>kubectl describe pod</code> 看 Events：ImagePullBackOff 查镜像与权限，CrashLoopBackOff 查 <code>logs --previous</code>。回滚用 <code>rollout undo</code>，先恢复再定位——第 42 天演练过，直接讲复盘。"],
 ["你的项目能扛多少并发？瓶颈在哪？","用第 41 天压测报告回答：并发 1/5/10/20 的延迟、吞吐、错误率，瓶颈通常在模型生成而非检索；优化方向是流式、缓存、限流、换推理引擎。没有数据就不要报数字。"]
 ];
-document.getElementById('qaList').innerHTML=QA.map(function(q){
-return '<div class="qa"><button aria-expanded="false" onclick="var o=this.parentNode.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)">'+q[0]+'<span class="chev" aria-hidden="true">▾</span></button><div class="ab">'+q[1]+'</div></div>';
+document.getElementById('qaList').innerHTML=QA.map(function(q,qi){
+return '<div class="qa"><button type="button" aria-expanded="false" aria-controls="qa-ab-'+qi+'">'+q[0]+'<span class="chev" aria-hidden="true">▾</span></button><div class="ab" id="qa-ab-'+qi+'">'+q[1]+'</div></div>';
 }).join('');
+document.getElementById('qaList').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.qa>button'):null;if(!b)return;
+  var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');
+});
 </script>
 </body>
 </html>
