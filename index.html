@@ -12,6 +12,7 @@
 <meta property="og:description" content="主线 AI 应用开发 + 辅线 AI 运维/模型部署，每天 4–5 小时，45 天做出一个可演示的 RAG 应用并完成部署、监控、压测。视频、练习、打勾、笔记都在一页完成。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://asdom-on.github.io/ai45-learning/">
+<meta property="og:image" content="https://asdom-on.github.io/ai45-learning/og-cover.svg">
 <meta property="og:image" content="https://muse.ai/s/aiyun-wei-45tian-xue-xi-gui-hua-fxg6xvs20fw0t/LrbJSZ6yoHvP4dmzb6eQSpcCxW61_Wry88vahzIDxP0/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -449,9 +450,23 @@ footer{font-size:14px;line-height:1.7}
 .kicker,.verdict .vt,.wcard .wd,.evhint,.dbox h4,.proj .pn,.role .co,.apigrid label,.exbox h4,.cmdbox h4,.notebox h4,.fallbackbox h4,.helpbox h4{font-size:13.5px}
 #envSnippet,.exout,.cmdbox pre{font-size:13.5px}
 }
+
+/* ===== 第 8 版：面向多人的便利与界面升级（克制，不改学习流程） ===== */
+.skiplink{position:absolute;left:12px;top:-60px;z-index:60;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:10px 16px;border-radius:999px;transition:top .2s}
+.skiplink:focus{top:10px;text-decoration:none}
+body{background-image:radial-gradient(900px 420px at 85% -80px,color-mix(in srgb,var(--accent) 14%,transparent),transparent 65%),radial-gradient(760px 380px at -10% 240px,color-mix(in srgb,var(--aux) 10%,transparent),transparent 60%)}
+.cockpit{background:linear-gradient(160deg,var(--panel),color-mix(in srgb,var(--panel) 72%,var(--panel2)));box-shadow:var(--shadow)}
+#progBar{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--aux)))}
+nav a.active{background:var(--accent);color:var(--accent-ink)}
+.day.open{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 6px 20px rgba(20,40,28,.08)}
+#backTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:19px;font-weight:900;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+#backTop.show{opacity:1;pointer-events:auto;transform:none}
+@media (hover:hover){.wcard,.btnrow button,.apibox button,.filters button,.daytools button,.exrow button{transition:transform .15s,border-color .15s,box-shadow .15s}.wcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.btnrow button:hover,.apibox button:hover,.filters button:hover,.daytools button:hover,.exrow button:hover{transform:translateY(-1px)}}
+@media print{#backTop,.skiplink,#shareBtn{display:none!important}}
 </style>
 </head>
 <body>
+<a class="skiplink" href="#cockpit">跳到今日学习</a>
 <nav aria-label="页面导航"><div class="navin">
 <a href="#cockpit">今日学习</a><a href="#guide">使用说明</a><a href="#verdict">计划总览</a><a href="#api">API 设置</a><a href="#precheck">环境预检</a><a href="#weeks">7个阶段</a><a href="#review">每周复盘</a><a href="#daily">45天逐日计划</a><a href="#notes">笔记汇总</a><a href="#interview">面试</a>
 </div></nav>
@@ -460,7 +475,7 @@ footer{font-size:14px;line-height:1.7}
 
 <div class="cockpit" id="cockpit">
 <h1>AI 应用开发与运维 45 天计划<span class="h1sub">今日学习</span></h1>
-<p class="versionline" title="版本 2026-12-14（第 7 版）">版本 2026-12-14（第 7 版）</p>
+<p class="versionline" title="版本 2026-12-14（第 8 版）">版本 2026-12-14（第 8 版）</p>
 <div class="savealert" id="saveAlert" role="alert" hidden></div>
 <div class="startchoice" id="startChoice" hidden>
 <p><b>第一次来？先选你的开始方式</b>（之后随时能在下方「备份与设置」里改开始日期，进度不丢）：</p>
@@ -477,6 +492,7 @@ footer{font-size:14px;line-height:1.7}
 <button type="button" class="primary" id="continueBtn" data-day="0">继续学习</button>
 <button type="button" id="todayBtn">打开今天</button>
 <button type="button" id="checkinBtn">今日打卡</button>
+<button type="button" id="shareBtn">分享本站</button>
 </div>
 <div class="behindbox" id="behindBox"></div>
 <div class="cockpitmore" id="cockpitMore">
@@ -501,6 +517,7 @@ footer{font-size:14px;line-height:1.7}
 <p class="ionote" id="ioNote"><b>进度保存在哪里：</b>打勾、笔记、草稿和 API 设置只保存在当前浏览器、当前打开方式下（localStorage），本页不会把它们上传，也不需要注册。<b>换浏览器、换设备、无痕窗口，或从本地文件改用公开链接（反之亦然），进度都不会自动跟随</b>——迁移前先「导出进度」，到新环境再「导入进度」。清浏览器数据也会清掉进度，重要节点记得导出备份。导出文件不含 API Key。第三方网络请求见使用说明「隐私与第三方网络请求」与页脚。</p>
 </div>
 
+<button type="button" id="backTop" aria-label="回到页面顶部" title="回到顶部">↑</button>
 <div id="videoBar" hidden><span id="videoBarText"></span><button type="button" class="primary" id="videoBarReturn">回到视频</button><button type="button" id="videoBarStop">停止播放</button></div>
 <details class="guide" id="guide" open>
 <summary><h2>使用说明：每个按钮、每个界面干什么用</h2>（第一次用先看这里，点标题可折叠，折叠状态会被记住）</summary>
@@ -524,6 +541,8 @@ footer{font-size:14px;line-height:1.7}
 <li><b>导入进度：</b>选之前导出的 JSON 文件恢复进度。选完不会立刻写入，先弹出<b>导入预览</b>对比文件和当前进度，你再选：<b>合并导入（推荐）</b>=两边打勾取并集、笔记/草稿/证据保留更长的一份、开始日期保持当前；注意合并不会同步删除——一边删掉的笔记或取消的打勾，合并后可能被另一边「复活」，想让删除生效请用覆盖导入。<b>覆盖导入</b>=用文件完全替换当前进度（合并与覆盖前都会先自动下载一份当前进度的备份）；<b>取消</b>=什么都不改。预览会列清文件与当前浏览器各自的任务、验收、笔记、草稿、证据、自评、复盘、预检数量，并具体算出合并会新增多少、覆盖会删掉当前多少，并提示有多少条非法/超长内容会被丢弃或截断。合并时自评以当前浏览器为准、开始日期保持当前设置（已确认或未确认状态都不变）；覆盖时全部以文件为准（包括开始日期的确认状态）。文件里开始日期缺失、为 null 或不是真实日期时，预览会统一标注为「未确认」，覆盖后按滚动示例展示、需要你重新确认，不会拿当前日期冒充文件日期；旧版备份没有确认标记时，预览会说明推断方式。导入完成后旧的练习输出、提问模板、展开状态、搜索/阶段筛选、待确认预览和正在播的视频会被清理，不残留到新进度上。</li>
 <li><b>导出日历提醒 .ics：</b>按当前开始日期生成 45 条每天当地时间 9:00（提前 10 分钟提醒）的日历文件；时间是浮动的、不绑定时区，换时区旅行后仍按当地 9:00 提醒。每条提醒里都带回本页公开链接，点开即可回到学习页。<b>本地文件用户注意：</b>提醒里的链接打开的是公开链接版，它的进度与你本地文件里的进度互不相通、不会自动跟随（两边是两份独立进度）；想点提醒就在公开链接继续学，先在本地文件里「导出进度」、再到公开链接「导入进度」迁移一次，之后统一只在一处学，或继续用本地文件、只把提醒当闹钟。开始日期未确认时不能导出日历（示例日期只用于展示，不能拿来生成提醒），先确认开始日期再导出。导入手机/电脑日历后每天到点提醒你学习。改了开始日期重新导出再导入即可：每条提醒的编号固定不变、版本号每次导出递增，多数日历会把旧提醒更新到新日期而不是重复添加（从旧版文件第一次换新版时若出现重复，删掉旧的那组一次即可）。编号对所有人相同：发给别人导入各自的日历互不影响，但导入同一个共享日历时后导入的会覆盖先导入的那组。</li>
 <li><b>今日打卡：</b>手动记一次今天学过。平时勾任务/验收/视频/复盘/预检都会自动打卡（记在实际日历日期上，取消打勾不会删打卡），这个按钮是给「今天只看了视频没打勾」这类情况补记的。写笔记、做自评、填证据、写代码草稿不会触发打卡。</li>
+<li><b>分享本站：</b>把本站链接发给想一起学的人。手机上优先唤起系统分享面板，不支持的浏览器会自动复制链接。对方打开后是他们自己的空白进度，与你的互不影响；分享的只是网址，不含你的进度、笔记或 API 设置。</li>
+<li><b>回到顶部按钮（页面右下角 ↑，向下滚动一段后出现）：</b>点它平滑滚回首屏「今日学习」。顶部导航还会高亮你当前正在看的分区；不在输入框里打字时按键盘 <code>/</code> 可直接跳到逐日计划搜索框。</li>
 <li><b>重置进度：</b>清空全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评和打卡记录，从零开始（API 设置、开始日期、界面折叠偏好和上次导出记录保留）；第一次点击时还会显示上次导出备份的时间。防误触：要点两次，第一次点变成「再点一次确认清空」，4 秒不点自动失效；确认清空前会自动下载一份备份，并出现「撤销重置」可恢复（刷新页面后撤销失效，用自动下载的备份导入）；重置同时会清掉练习输出、提问模板、展开状态、搜索/阶段筛选、待确认的导入预览和正在播的视频；开始日期的确认状态保留（未确认仍是未确认，不会因重置被示例日期冒充）。重置后若已产生新进度再点撤销，会先二次确认并自动备份新进度，不会悄悄覆盖。</li>
 <li><b>我的开始日期 + 按这个日期排 45 天：</b>选你真正开始学的那天，点按钮后 45 天的日期、阶段范围、打卡日历全部平移，已有进度不丢。没确认开始日期前，页面按滚动示例日期（打开页面约一周后）排期预览，不算落后、也不会显示「已结束」，示例日期只展示、不保存为开始日期、导出时记为未确认；确认后就按你自己的日期算，之后日期不会随打开时间平移。</li>
 <li><b>从今天开始：</b>快捷按钮，把开始日期直接设成今天并重排 45 天。防误触同样要点两次确认，4 秒不点自动失效。</li>
@@ -533,7 +552,7 @@ footer{font-size:14px;line-height:1.7}
 </ul>
 <h3>隐私与第三方网络请求</h3>
 <ul>
-<li><b>本页本身：</b>进度、笔记、草稿与 API 设置只存当前浏览器的 localStorage，本页代码不会把它们上传，也不需要注册；导出文件不含 API Key。公开链接的托管服务可能记录常规访问日志，这不受本页控制。</li>
+<li><b>本页本身：</b>进度、笔记、草稿与 API 设置只存当前浏览器的 localStorage，本页代码不会把它们上传，也不需要注册；导出文件不含 API Key。公开链接的托管服务可能记录常规访问日志，这不受本页控制。注意：同一 GitHub 账号下的其他 GitHub Pages 站点与本站同源、共享 localStorage 区域，维护者不要在同一账号下部署来历不明的网页代码；借用他人电脑学习后，记得点 API 区「清除」并导出进度。</li>
 <li><b>B 站视频：</b>只有你点「加载站内视频」后，浏览器才会向 B 站播放器（player.bilibili.com）发请求，B 站可能按其隐私政策使用 Cookie 并读取你的登录状态来决定清晰度；点「在B站打开观看」就是跳转到 B 站。没点加载就不会请求播放器。</li>
 <li><b>Python 练习（Pyodide）：</b>首次点「运行并判题」会从公共 CDN（jsDelivr / unpkg 及其镜像）下载 Python 运行环境，CDN 会看到常规请求信息（如 IP、浏览器标识）；你的代码只在自己浏览器的独立线程里运行，不会上传到 CDN 或本页服务器。</li>
 <li><b>API 测试连接：</b>只有二次确认后，浏览器才会向你填写的主机发送 GET /models 请求，填了 Key 时会把 Key 放在请求头里发往该主机——只填你信任的服务商地址。保存设置本身不发请求。</li>
@@ -591,7 +610,7 @@ footer{font-size:14px;line-height:1.7}
 <li><b>当天任务每项前面的方框：</b>做完一项勾一项，自动保存、计入进度条和打卡。<b>核心</b>标签=今天必须做的；<b>可延后</b>标签=状态差或超载时可往后放的，先做核心。</li>
 <li><b>学习资源链接：</b>点开跳到当天官方文档等资料（新标签页），多数免费，只看当天列的就够；标了「商业平台，部分功能可能收费」的是招聘/简历类网站，免费功能够用就别付费。</li>
 <li><b>站内 Python 练习代码框（13 天有）：</b>框里预先只有函数名那一行和 <code>#</code> 开头的批注，中间留空。<code>#</code> 批注是写给你看的说明，不用删、也不用改，运行时会被忽略；你只要在批注下面的空白处写代码（每行前面空 4 格，和批注对齐），函数名那行不要改名。草稿自动保存，写一半离开、搜索筛选都不会丢；已保存的旧草稿不会被新模板覆盖。</li>
-<li><b>▶ 运行并判题：</b>在你浏览器里运行代码并用预置的判题测试判对错，结果显示在按钮旁，输出/报错显示在下方黑框。首次运行要联网下载 Python 运行环境（Pyodide，约十几 MB），页面会依次尝试 4 个下载源并显示进度，每个源最多等 20 秒、最长约 80 秒；之后再运行就快了。环境加载失败时会出现重试按钮和本地运行办法，不会一直转圈。代码在独立线程里运行：写出死循环等超过 10 秒没结束会自动停止并提示，页面不会冻住，草稿也不会丢，改好再运行即可（停止后环境要重新加载一次）。代码框里按 Tab 插入 4 个空格（Shift+Tab 反缩进），按回车自动保持缩进（冒号结尾的行还会多缩进一层）；键盘用户想离开代码框时，先按 Esc 再按 Tab（或 Shift+Tab）即可把焦点移出，不会被 Tab 缩进困住。</li>
+<li><b>▶ 运行并判题：</b>在你浏览器里运行代码并用预置的判题测试判对错，结果显示在按钮旁，输出/报错显示在下方黑框。首次运行要联网下载 Python 运行环境（Pyodide，约十几 MB），页面会依次尝试 4 个下载源并显示进度，每个源最多等 20 秒、最长约 80 秒；之后再运行就快了。环境加载失败时会出现重试按钮和本地运行办法，不会一直转圈。代码在独立线程里运行：写出死循环等超过 10 秒没结束会自动停止并提示，页面不会冻住，草稿也不会丢，改好再运行即可（停止后环境要重新加载一次）。不要把来历不明的代码粘贴进来运行——独立线程能保护本页的 API 设置与进度，但代码仍可能联网或消耗资源，只运行自己写的代码。代码框里按 Tab 插入 4 个空格（Shift+Tab 反缩进），按回车自动保持缩进（冒号结尾的行还会多缩进一层）；键盘用户想离开代码框时，先按 Esc 再按 Tab（或 Shift+Tab）即可把焦点移出，不会被 Tab 缩进困住。</li>
 <li><b>看参考答案：</b>把参考答案填进代码框。代码框里有你写的内容时，第一次点会变成「再点一次确认覆盖草稿」，确认后才覆盖；覆盖后会出现<b>「撤销，恢复我的草稿」</b>按钮，点它能把覆盖前的代码找回来；之后再看答案/恢复模板不会覆盖掉这份已暂存的自有草稿。点运行验证后自己默写一遍才算会，卡住超过 20 分钟再看。</li>
 <li><b>恢复模板：</b>把代码框恢复成只有函数框架 + <code>#</code> 批注、中间留空的模板，重新练时用。同样要二次确认，恢复后也能点「撤销，恢复我的草稿」找回原来的代码。</li>
 <li><b>复制代码+判题测试（本地运行）：</b>把你的代码连同判题测试一起复制，粘贴到本地电脑的 .py 文件里用 Python 运行，看到「判题通过」就是对的。站内环境加载不出来、或想在本地练时用它。</li>
@@ -647,9 +666,9 @@ footer{font-size:14px;line-height:1.7}
 <h2>大模型 API 空位（自己填）</h2>
 <p>这里不预设任何一家。把你选的服务商接口地址、模型名和 Key 填进来，只保存在本浏览器，保存本身不发网络请求；写代码时复制到项目 <code>.env</code>，绝不提交 GitHub。别人打开这个网站，填的是他们自己的。点「测试连接」并二次确认后，浏览器会向你填写的主机发送请求（填了 Key 会带上 Key），只填你信任的服务商地址；非本机的明文 http 地址保存时会警告、测试时会拒绝发送 Key。</p>
 <div class="apigrid">
-<label>接口地址 base_url<input id="apiBase" type="url" placeholder="https://…/v1" autocomplete="off"></label>
-<label>模型名 model<input id="apiModel" type="text" placeholder="模型名" autocomplete="off"></label>
-<label>API Key<input id="apiKey" type="password" placeholder="只存本浏览器" autocomplete="off"></label>
+<label>接口地址 base_url<input id="apiBase" type="url" placeholder="https://…/v1" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>模型名 model<input id="apiModel" type="text" placeholder="模型名" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>API Key<input id="apiKey" type="password" placeholder="只存本浏览器" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 </div>
 <div class="btnrow">
 <button type="button" id="apiSave">保存到本浏览器</button>
@@ -698,7 +717,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 <p class="sub">每一天都写清主题、站内视频、具体任务、学习资源（官方文档优先，商业平台已标注可能收费）和验收标准，45 天可自由点开、不锁进度。视频为 B 站公开教学视频的官方嵌入，点击才加载、弹幕已关闭；<b>手机上站内播放器常被 B 站限制，请点每个视频里的「在B站打开观看」去 B 站看（可能唤起 App，也可能打开移动网页，取决于设备设置）</b>，看完回来打勾即可，「尝试站内播放」只是备选；电脑上站内播放，清晰度由 B 站按你的登录状态决定，若模糊，用每个视频旁的「在B站原站高清观看」去原站看，或在播放器里手动切清晰度 / 登录B站；站内播放器加载超时会出现兜底提示（提示消失只代表播放器框架加载出来，不保证能播，黑屏/转圈/报错就点「在B站打开观看」）；其中 40 天为对题视频，第 28、29、34、43、45 天当天无完全对题视频，用最接近的阶段视频替代并已在卡片里标注。任务里的分钟数是参考配比，加上视频预计观看后总量尽量控制在 4–5 小时；做得快就把多余时间投入当天的「验收」打磨，不要提前跳天——后面的天数默认前一天已过关。其中<b>第 1、8、17、27 天是轻量弹性日</b>（卡片上有黄色标识）：这四天本身仍有当天任务（不再假装「不加新任务」），但任务量偏轻、且内置补漏协议——落后时先用这天补前面的核心任务与验收，跟得上就正常推进。每天卡片标注了任务分钟 + 视频预计观看分钟与必看范围，第 6 天视频按整集 90 分钟计入预算（1.5 倍速约 60 分钟）；第 20、30、42、44 天总量超 5 小时，超出的部分已明确标为可延后并写清移到哪天补，只做核心任务加视频都在 5 小时内，不要硬撑全做；任务分「核心 / 可延后」，状态差时照卡片里的 30 分钟保底版做，不要整天放弃。</p>
 <div class="filters" id="weekFilters"></div>
 <div class="daytools">
-<input id="daySearch" type="search" placeholder="搜索第几天、主题、任务、资源、笔记、证据、草稿、练习或命令，多词空格隔开…" aria-label="搜索逐日计划">
+<input id="daySearch" type="search" placeholder="搜索第几天、主题、任务、资源、笔记、证据、草稿、练习或命令，多词空格隔开…" aria-label="搜索逐日计划" title="快捷键：按 / 快速聚焦搜索框">
 <button id="expandBtn" type="button" aria-expanded="false">全部展开</button>
 <span id="dayCount"></span>
 </div>
@@ -759,10 +778,10 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 <h3 class="jdhead">27 个 JD 证据（辅线投递参考）</h3>
 <p class="sub">JD 于 2026-12-11 通过网页索引检索（非逐页登录核验），岗位随时上下线，投递前以官方页为准。薪资只填 JD 明示者，聚合站「AI 估算薪资」已剔除。DeepSeek、智谱、月之暗面 Kimi、阶跃星辰的 AI 运维/SRE 正职 JD、华为与京东的 AI 运维专岗均未核实到可直接引用的原文，不凑数。</p>
 <div class="filters" id="jdFilters">
-<button data-f="all" class="on" aria-pressed="true">全部 27</button>
-<button data-f="entry" aria-pressed="false">★ 可切入（实习/助理/1–3年）</button>
-<button data-f="mid" aria-pressed="false">中小 / 集成 / 外包</button>
-<button data-f="big" aria-pressed="false">大厂 / 平台（3年+）</button>
+<button type="button" data-f="all" class="on" aria-pressed="true">全部 27</button>
+<button type="button" data-f="entry" aria-pressed="false">★ 可切入（实习/助理/1–3年）</button>
+<button type="button" data-f="mid" aria-pressed="false">中小 / 集成 / 外包</button>
+<button type="button" data-f="big" aria-pressed="false">大厂 / 平台（3年+）</button>
 </div>
 <div class="jdgrid" id="jdGrid"></div>
 </details></section>
@@ -797,7 +816,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </section>
 
 <footer>
-<p style="margin:0 0 10px">版本 2026-12-14（第 7 版，分支整改第一版）：安全审计修复——导入预览里非法开始日期改为转义显示，堵住恶意备份文件借预览注入 HTML 的路径；验收证据只接受无账号密码的 https 链接（本机 localhost 的 http 除外），并统一规范化后再打开；Python 练习取消主线程兜底，只在独立 Worker 里运行，第三方运行环境与练习代码都接触不到页面里的 API 设置与进度存储，不支持 Worker 的浏览器改用本地运行办法；API 测试连接不带 Cookie、不跟随重定向、不发送来源页；打卡记录设上限，防异常备份撑爆本地存储；本站正式网址统一为 GitHub Pages 地址，日历提醒与分享信息同步更新。第 6 版的移动小字、开始日期确认状态机、练习撤销、代码框键盘移出、隐私说明等修复全部保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 8 版，分支整改第二版，与第 7 版一起合并发布）：面向多人使用的便利与界面优化——首屏新增「分享本站」按钮（手机优先唤起系统分享，不支持时复制链接）；长页面新增回到顶部按钮与导航当前位置高亮；键盘用户可用跳过导航链接直达今日学习，搜索框可用 / 快捷键聚焦；去掉仅剩的两处内联点击处理，按钮类型统一补齐，为后续内容安全策略留路；链接失效与问题反馈改为 GitHub Issues 入口，不再无处反馈；分享图改为本站自托管并保留原图兜底；新增友好的 404 页面、robots 与站点地图；界面做克制的视觉升级（驾驶舱渐变、进度条渐变、卡片悬停与展开状态强调），不改变学习流程、进度格式与任何打勾数据。第 7 版的安全修复与第 6 版的全部功能保留。</p>
 <b>未核实 / 局限</b>
 <ul>
 <li>岗位调研为 2026-12-11 的索引检索样本，JD 与薪资以投递时官方页面为准（JD 链接为历史样本，未做逐个存活核查）。逐日计划的 70 个唯一学习资源链接已于 2026-12-12 逐个核查（状态码、跳转落点与页面标题），其中 6 个已替换：Requests 中文文档（404）改英文官方文档、3 个 LangChain 旧概念页（跳转总览）改新文档对应页、Uvicorn 改新站 uvicorn.dev、Ubuntu 文档改直达 docs.ubuntu.com；其余 64 个当时均可正常打开且内容对题。文档版本仍以打开时为准。</li>
@@ -809,7 +828,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 <p style="margin:6px 0"><b>语言与地区：</b>页面为简体中文；视频为 B 站公开教学视频，资源以官方文档为主（含部分英文文档）。云服务器、API 服务商与招聘平台按你所在地区的可得性自行选择，文中预算与平台仅为示例。</p>
 <p style="margin:6px 0"><b>隐私与第三方网络请求：</b>本页的进度、笔记、草稿与 API 设置只保存在你当前浏览器的 localStorage，本页代码不会上传它们，也不需要注册；公开链接托管服务可能记录常规访问日志，不受本页控制。点击加载站内视频后，浏览器会向 B 站播放器发请求，B 站可能按其隐私政策使用 Cookie 并按登录状态决定清晰度；首次运行 Python 练习会从公共 CDN（jsDelivr / unpkg 及其镜像）下载 Pyodide 运行环境，CDN 会看到 IP、浏览器标识等常规请求信息，你的代码只在本机浏览器运行、不上传；「测试连接」二次确认后会向你填写的主机发送 GET /models 请求并在填了 Key 时带上 Key，只填信任的服务商地址。学习资源与岗位链接点开后进入第三方站点，受对方隐私政策约束。</p>
 <p style="margin:6px 0"><b>第三方内容与版权：</b>站内视频为 B 站第三方公开教学内容的官方嵌入，版权归原作者（UP 主）所有，本页不下载、不转存视频；文档与岗位链接版权归各自站点。Python 练习运行环境为 Pyodide（开源）。如你是权利方且认为嵌入或链接不当，请通过你获得本页的渠道联系发布者处理。</p>
-<p style="margin:6px 0"><b>链接失效反馈：</b>本页是静态页面，暂无站内反馈渠道（没有留言表单，也不会收集你的信息）。发现视频或资源链接失效时，先用卡片里的「在B站打开观看」或按资源名搜索官方文档替代；若你是从某人处获得本页链接，可把失效的那一天与链接发给分享者转告维护者。复查节奏：学习资源链接上次逐个核查于 2026-12-12、站内视频于 2026-12-13、岗位 JD 样本为 2026-12-11（日期保留在上方调研区，投递前以官方页为准）；建议维护者至少每季度复查一次链接与视频存活，失效的及时替换或标注。</p>
+<p style="margin:6px 0"><b>链接失效反馈：</b>发现视频或资源链接失效、页面有问题，可到 <a href="https://github.com/Asdom-on/ai45-learning/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 反馈（写清第几天、哪个链接；不要在 Issue 里贴 API Key、密码或个人进度文件）。也可以先用卡片里的「在B站打开观看」或按资源名搜索官方文档替代。复查节奏：学习资源链接上次逐个核查于 2026-12-12、站内视频于 2026-12-13、岗位 JD 样本为 2026-12-11（日期保留在上方调研区，投递前以官方页为准）；建议维护者至少每季度复查一次链接与视频存活，失效的及时替换或标注。</p>
 </footer>
 </div>
 
@@ -937,7 +956,11 @@ function refreshDisplayStartDate(){
     displayRerenderQueued=true;
     setTimeout(function(){
       displayRerenderQueued=false;
-      renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();renderCockpitExtras();
+      renderToday();renderWeekCards();
+document.getElementById('weekCards').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-weekcard]'):null;
+  if(b)jumpWeek(parseInt(b.dataset.weekcard,10));
+});renderDays();renderReview();renderNotesSummary();renderCockpitExtras();
     },0);
   }
   return startDateStr;
@@ -979,7 +1002,7 @@ function withFocusPreserved(fn){
 function renderWeekCards(){
 withFocusPreserved(function(){
 document.getElementById('weekCards').innerHTML=WEEKS.map(function(w,k){
-return '<button type="button" class="wcard" data-weekcard="'+k+'" onclick="jumpWeek('+k+')" aria-label="只看阶段'+(k+1)+' '+w.t+'的逐日任务"><span class="wd">阶段 '+(k+1)+' · '+weekRangeStr(k)+' · 第'+w.days[0]+'–'+w.days[1]+'天</span>'+
+return '<button type="button" class="wcard" data-weekcard="'+k+'" aria-label="只看阶段'+(k+1)+' '+escAttr(w.t)+'的逐日任务"><span class="wd">阶段 '+(k+1)+' · '+weekRangeStr(k)+' · 第'+w.days[0]+'–'+w.days[1]+'天</span>'+
 '<span class="wtitle">'+w.t+'</span><span class="wdesc">'+w.d+'</span><span class="out" style="display:block">'+w.out+'</span></button>';
 }).join('');
 });
@@ -988,8 +1011,8 @@ renderWeekCards();
 
 var curWeek=-1, expanded=false, forceShow={};
 var wf=document.getElementById('weekFilters');
-wf.innerHTML='<button data-w="-1" class="on" aria-pressed="true">全部 45 天</button>'+WEEKS.map(function(w,k){
-return '<button data-w="'+k+'" aria-pressed="false">阶段'+(k+1)+' '+w.t+'</button>';}).join('');
+wf.innerHTML='<button type="button" data-w="-1" class="on" aria-pressed="true">全部 45 天</button>'+WEEKS.map(function(w,k){
+return '<button type="button" data-w="'+k+'" aria-pressed="false">阶段'+(k+1)+' '+esc(w.t)+'</button>';}).join('');
 wf.querySelectorAll('button').forEach(function(b){b.onclick=function(){setWeek(parseInt(b.dataset.w,10));};});
 function setWeek(k){
 curWeek=k;forceShow={};
@@ -2491,7 +2514,7 @@ function downloadProgressBackup(prefix){
     progressCopy.startDate=null;progressCopy.startDateConfirmed=false;progressCopy.startDateUpdatedAt=0;
   }
   progressCopy.lastExport=exportedAt;
-  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v7',exportedAt:exportedAt,progress:progressCopy};
+  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v8',exportedAt:exportedAt,progress:progressCopy};
   var name=(prefix||'ai45-progress-')+todayStr().replace(/-/g,'')+'.json';
   var ok=downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name);
   var savedLocal=true;
@@ -3053,6 +3076,43 @@ b.classList.add('on');b.setAttribute('aria-pressed','true');renderJD(b.dataset.f
 };
 });
 
+
+/* ===== 第 8 版便利功能：分享、回到顶部、导航高亮、搜索快捷键 ===== */
+(function(){
+  var shareBtn=document.getElementById('shareBtn');
+  if(shareBtn)shareBtn.onclick=function(){
+    var url='https://asdom-on.github.io/ai45-learning/';
+    var data={title:'AI 应用开发与运维 45 天计划',text:'45 天双线学习计划：主线 AI 应用开发，辅线 AI 运维/模型部署，每天 4–5 小时，进度各自保存在自己浏览器。',url:url};
+    if(navigator.share){navigator.share(data).catch(function(){});return;}
+    copyText(url,document.getElementById('ioMsg'),'✓ 本站链接已复制，发给想一起学的人即可（各自进度互不影响）');
+  };
+  var backTop=document.getElementById('backTop');
+  if(backTop){
+    var onScroll=function(){backTop.classList.toggle('show',window.scrollY>900);};
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    backTop.onclick=function(){window.scrollTo({top:0,behavior:scrollBehavior()});};
+  }
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  if('IntersectionObserver' in window&&navLinks.length){
+    var byId={};navLinks.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a;});
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting&&byId[en.target.id]){
+          navLinks.forEach(function(a){a.classList.toggle('active',a===byId[en.target.id]);});
+        }
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    Object.keys(byId).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey)return;
+    var t=e.target,tag=t&&t.tagName;
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;
+    var search=document.getElementById('daySearch');
+    if(search){e.preventDefault();search.scrollIntoView({behavior:scrollBehavior(),block:'center'});search.focus({preventScroll:true});}
+  });
+})();
+
 var QA=[
 ["RAG 回答不准，你怎么定位是检索还是生成的问题？","先看召回片段：<b>片段里没有答案</b>是检索问题（查切分、Embedding、top-k、混合检索权重）；<b>片段有答案但回答错</b>是生成问题（查 Prompt 约束、引用要求、模型能力）。用 30 题测试集量化：Recall@k 看检索，引用正确率与人工评分看生成——这是第 21、24 天你亲手做过的事，直接讲数据。"],
 ["chunk 大小怎么选？Embedding 模型换了要注意什么？","chunk 太小丢上下文、太大稀释相关性并浪费 token；用测试集对比不同大小的命中率再定，并保留重叠与元数据。<b>换 Embedding 模型必须重建全部索引</b>，新旧向量不在同一空间，不能混用。"],
@@ -3067,8 +3127,12 @@ var QA=[
 ["你的项目能扛多少并发？瓶颈在哪？","用第 41 天压测报告回答：并发 1/5/10/20 的延迟、吞吐、错误率，瓶颈通常在模型生成而非检索；优化方向是流式、缓存、限流、换推理引擎。没有数据就不要报数字。"]
 ];
 document.getElementById('qaList').innerHTML=QA.map(function(q){
-return '<div class="qa"><button aria-expanded="false" onclick="var o=this.parentNode.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)">'+q[0]+'<span class="chev" aria-hidden="true">▾</span></button><div class="ab">'+q[1]+'</div></div>';
+return '<div class="qa"><button type="button" aria-expanded="false">'+q[0]+'<span class="chev" aria-hidden="true">▾</span></button><div class="ab">'+q[1]+'</div></div>';
 }).join('');
+document.getElementById('qaList').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.qa>button'):null;if(!b)return;
+  var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');
+});
 </script>
 </body>
 </html>

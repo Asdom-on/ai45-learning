@@ -20,3 +20,9 @@
 ## 内容说明
 
 学习资源与岗位链接为第三方公开页面，版权与可用性以原站为准；岗位样本有抓取日期，投递前请以官方页面为准。
+
+## 反馈
+
+链接失效、视频下架或页面问题，请到 [GitHub Issues](https://github.com/Asdom-on/ai45-learning/issues) 反馈，写清第几天、哪个链接。不要在 Issue 里贴 API Key、密码或个人进度文件。
+
+注意：同一 GitHub 账号下的其他 GitHub Pages 站点与本站同源、共享 localStorage 区域，不要在同一账号下部署来历不明的网页代码。

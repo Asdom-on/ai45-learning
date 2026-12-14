@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asdom-on.github.io/ai45-learning/sitemap.xml
