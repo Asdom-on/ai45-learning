@@ -497,7 +497,7 @@ body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-ins
 
 <div class="cockpit" id="cockpit" tabindex="-1">
 <h1>AI 应用开发与运维 45 天计划<span class="h1sub">今日学习</span></h1>
-<p class="versionline" title="版本 2026-12-14（第 12 版）">版本 2026-12-14（第 12 版）</p>
+<p class="versionline" title="版本 2026-12-14（第 13 版）">版本 2026-12-14（第 13 版）</p>
 <div class="savealert" id="saveAlert" role="alert" hidden></div>
 <div class="startchoice" id="startChoice" hidden>
 <p><b>第一次来？先选你的开始方式</b>（之后随时能在下方「备份与设置」里改开始日期，进度不丢）：</p><p class="minibadge">前提：需要一台能用终端的电脑（Windows 装 WSL2）、GitHub 与 B 站账号、每天约 4–5 小时。还没备齐就先「自选开始日期」或「先预览计划」，按下方「开始前环境预检」备好再开始。</p>
@@ -525,7 +525,7 @@ body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-ins
 <div class="btnrow">
 <button type="button" id="exportBtn">导出进度</button>
 <button type="button" id="importBtn">导入进度</button>
-<button type="button" id="icsBtn" title="按当前开始日期生成 45 天日历提醒文件，导入手机/电脑日历">导出日历提醒 .ics</button>
+<label class="icstimelabel">提醒时间 <input type="time" id="icsTime" value="09:00" aria-label="日历提醒时间"></label><button type="button" id="icsBtn" title="按当前开始日期生成 45 天日历提醒文件，导入手机/电脑日历">导出日历提醒 .ics</button>
 <button type="button" id="resetBtn">重置进度</button>
 <button type="button" id="resetUndoBtn" hidden>撤销重置</button>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
@@ -562,7 +562,7 @@ body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-ins
 <li><b>打开今天：</b>按日历日期打开今天对应的那一天（还没到开始日期则打开第 1 天，结束后打开第 45 天）。和「继续学习」的区别：一个按日期、一个按进度，落后时两者打开的不是同一天。</li>
 <li><b>导出进度：</b>把打勾、笔记、草稿、打卡、开始日期下载成一个 JSON 备份文件（不含 API Key）。换电脑、清浏览器、换浏览器、换打开方式（本地文件↔公开链接）前必须先导；建议每周导一次存到预检里定的备份位置。点完请到浏览器下载列表确认文件真的下载下来了，页面只能触发下载、无法保证浏览器一定保存成功；「上次导出」时间只在下载成功触发后才更新，下载被拒绝不会假装已备份。在微信里打开时下载常被拦截，请点右上角「在浏览器打开」后再导出；iPhone/iPad 请到「文件」App 或浏览器下载列表确认。</li>
 <li><b>导入进度：</b>选之前导出的 JSON 文件恢复进度。选完不会立刻写入，先弹出<b>导入预览</b>对比文件和当前进度，你再选：<b>合并导入（推荐）</b>=两边打勾取并集、笔记/草稿/证据保留更长的一份、开始日期保持当前；注意合并不会同步删除——一边删掉的笔记或取消的打勾，合并后可能被另一边「复活」，想让删除生效请用覆盖导入。<b>覆盖导入</b>=用文件完全替换当前进度（合并与覆盖前都会先自动下载一份当前进度的备份）；<b>取消</b>=什么都不改。预览会列清文件与当前浏览器各自的任务、验收、笔记、草稿、证据、自评、复盘、预检数量，并具体算出合并会新增多少、覆盖会删掉当前多少，并提示有多少条非法/超长内容会被丢弃或截断。合并时自评以当前浏览器为准、开始日期保持当前设置（已确认或未确认状态都不变）；覆盖时全部以文件为准（包括开始日期的确认状态）。文件里开始日期缺失、为 null 或不是真实日期时，预览会统一标注为「未确认」，覆盖后按滚动示例展示、需要你重新确认，不会拿当前日期冒充文件日期；旧版备份没有确认标记时，预览会说明推断方式。导入完成后旧的练习输出、提问模板、展开状态、搜索/阶段筛选、待确认预览和正在播的视频会被清理，不残留到新进度上。</li>
-<li><b>导出日历提醒 .ics：</b>按当前开始日期生成 45 条每天当地时间 9:00（提前 10 分钟提醒）的日历文件；时间是浮动的、不绑定时区，换时区旅行后仍按当地 9:00 提醒。每条提醒里都带回本页公开链接，点开即可回到学习页。<b>本地文件用户注意：</b>提醒里的链接打开的是公开链接版，它的进度与你本地文件里的进度互不相通、不会自动跟随（两边是两份独立进度）；想点提醒就在公开链接继续学，先在本地文件里「导出进度」、再到公开链接「导入进度」迁移一次，之后统一只在一处学，或继续用本地文件、只把提醒当闹钟。开始日期未确认时不能导出日历（示例日期只用于展示，不能拿来生成提醒），先确认开始日期再导出。导入手机/电脑日历后每天到点提醒你学习。改了开始日期重新导出再导入即可：每条提醒的编号固定不变、版本号每次导出递增，多数日历会把旧提醒更新到新日期而不是重复添加（从旧版文件第一次换新版时若出现重复，删掉旧的那组一次即可）。编号对所有人相同：发给别人导入各自的日历互不影响，但导入同一个共享日历时后导入的会覆盖先导入的那组。</li>
+<li><b>导出日历提醒 .ics：</b>按当前开始日期生成 45 条每天定时提醒的日历文件（时间在导出按钮旁选，默认 9:00、提前 10 分钟提醒，选择会被记住）；时间是浮动的、不绑定时区，换时区旅行后仍按当地所选时间提醒。每条提醒里都带回本页公开链接，点开即可回到学习页。<b>本地文件用户注意：</b>提醒里的链接打开的是公开链接版，它的进度与你本地文件里的进度互不相通、不会自动跟随（两边是两份独立进度）；想点提醒就在公开链接继续学，先在本地文件里「导出进度」、再到公开链接「导入进度」迁移一次，之后统一只在一处学，或继续用本地文件、只把提醒当闹钟。开始日期未确认时不能导出日历（示例日期只用于展示，不能拿来生成提醒），先确认开始日期再导出。导入手机/电脑日历后每天到点提醒你学习。改了开始日期重新导出再导入即可：每条提醒的编号固定不变、版本号每次导出递增，多数日历会把旧提醒更新到新日期而不是重复添加（从旧版文件第一次换新版时若出现重复，删掉旧的那组一次即可）。编号对所有人相同：发给别人导入各自的日历互不影响，但导入同一个共享日历时后导入的会覆盖先导入的那组。</li>
 <li><b>今日打卡：</b>手动记一次今天学过。平时勾任务/验收/视频/复盘/预检都会自动打卡（记在实际日历日期上，取消打勾不会删打卡），这个按钮是给「今天只看了视频没打勾」这类情况补记的。写笔记、做自评、填证据、写代码草稿不会触发打卡。</li>
 <li><b>分享本站：</b>把本站链接发给想一起学的人。手机上优先唤起系统分享面板，不支持或分享失败的浏览器会自动复制链接。对方打开后是他们自己的空白进度，与你的互不影响；分享的只是网址，不含你的进度、笔记或 API 设置。</li>
 <li><b>回到顶部按钮（页面右下角 ↑，向下滚动一段后出现）：</b>点它平滑滚回首屏「今日学习」。顶部导航还会高亮你当前正在看的分区；不在输入框里打字时按键盘 <code>/</code> 可直接跳到逐日计划搜索框。</li>
@@ -839,6 +839,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </section>
 
 <footer>
+<p style="margin:0 0 10px">版本 2026-12-14（第 13 版，定时检查第 5 轮，分支整改第一版）：数据可靠性与实用性——导入预览与重置确认的过期校验补齐：预览/武装后另一标签页清除数据或产生新进度，确认时会作废并要求重新确认，不再把已清除数据写回或误清新进度；撤销重置不再因单纯导出过一次就误报已有新进度；保存因存储空间满失败时，报警会给出当前进度大小和最大的几段文本（第几天笔记/草稿），知道该删哪里；导出备份文件名带时分秒，同一天多次备份不再互相覆盖；日卡与阶段卡的读屏标签补齐日期、任务进度、已验收数并随状态更新；日历提醒时间可在导出按钮旁自选（默认 9:00，选择会被记住、多标签同步），晚间学习的人不用再去日历里逐条改 45 个事件。不改变学习流程、进度格式与任何打勾数据。第 12 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 12 版，定时检查第 4 轮，分支整改第二版，与第 11 版一起合并发布）：手机与无障碍优化——所有二次确认（重置、从今天开始、覆盖草稿、撤销重置、API 测试确认）的有效期从 4–10 秒统一延长到 30 秒，读屏和行动不便的用户来得及读完说明再确认；键盘焦点不再丢失：加载站内视频、阶段卡跳转、回到顶部、悬浮条停播、导入预览过期后焦点都落到合理位置；导出/导入等操作反馈移到「备份与设置」上方，手机上点完就能看见；首次开始方式下补前提说明（电脑终端、账号、每天 4–5 小时）；视频悬浮条与练习反馈加读屏播报；预检折叠标题与多处链接触控高度补到 44px 以上；输入框边框与占位文字对比增强，日卡/问答焦点框不再被裁；手机搜索/证据/API 输入框按回车收键盘或跳下一框；适配 Windows 高对比模式。不改变学习流程、进度格式与任何打勾数据。第 11 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 11 版，定时检查第 3 轮，分支整改第一版）：保存失败时页面底部出现红色横幅并带「立即导出进度」按钮，在逐日卡片里操作也能看见，不用回顶部找导出；导入预览打开后若当前进度又被改动（本页或另一个标签页），点合并/覆盖会先作废过期预览、要求重新选文件确认，不再按旧对比数字导入；补齐全部清除本地数据时的删除保护，旧标签页不会把已清除的进度与 API 设置写回；手机写 Python 代码框关闭自动大写与自动纠正；顶部导航高亮项自动滚入可见区；站内播放器加载成功后右上角浮层自动隐藏，不再全程遮挡画面；页脚学习资源链接数量与实际对齐（78 条、73 个唯一链接）。不改变学习流程、进度格式与任何打勾数据。第 10 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 10 版，定时检查第 2 轮，与第 9 版一起合并发布）：新增内容安全策略（CSP）：页面只允许本站内联脚本与样式、B 站播放器框架和你填写的 API 地址连接，外部脚本、插件对象、表单外发、页面基址劫持一律拦截；为此 Python 练习的独立线程拆为本站同源文件 py-worker.js（运行环境仍从公共 CDN 下载、仍在隔离线程里跑，接触不到进度与 API 设置）。注意：若你把 index.html 单独另存到本地打开，站内判题需要 py-worker.js 与它放在同一文件夹，否则会提示改用本地运行办法或在线版。保存失败（无痕/空间满）时关页面会先拦截确认，避免进度悄悄丢失；有进度后会向浏览器申请持久化存储，降低长期不用被自动回收的概率（浏览器不保证授予，重要进度仍请导出备份）。分享图改为 PNG 优先、本站 SVG 兜底，微信等平台分享更稳。另修：多标签文本合并说明与实际一致（笔记/草稿/证据保留更长的一份）、练习与提问框读屏标签带天数、API Key 框防密码管理器误填、视频悬浮条不再遮住页脚、404 页加安全策略与不收录标记。不改变学习流程、进度格式与任何打勾数据。第 9 版及更早的全部功能保留。</p>
@@ -985,10 +986,23 @@ function withFocusPreserved(fn){
   }
   return out;
 }
+function dayToggleLabel(i,open){
+  var d=(typeof dayDate==='function')?dayDate(i):null;
+  var st=(typeof store!=='undefined'&&store)?dayStatus(i):null;
+  return (open?'收起':'展开')+'第'+(i+1)+'天：'+DAYS[i][0]
+    +(d?'，'+d.m+'月'+d.d+'日'+d.w:'')
+    +(st?(st.pass?'，已验收':'，任务 '+st.done+'/'+st.total):'')
+    +(BUFFER[i+1]?'，轻量弹性日':'')+(MILESTONE[i+1]?'，里程碑日':'');
+}
+function weekCardLabel(k){
+  var w=WEEKS[k],done=0,total=w.days[1]-w.days[0]+1;
+  if(typeof store!=='undefined'&&store){for(var i=w.days[0]-1;i<w.days[1];i++)if(store.pass[i])done++;}
+  return '只看阶段'+(k+1)+' '+w.t+'的逐日任务，第'+w.days[0]+'–'+w.days[1]+'天，'+weekRangeStr(k)+'，已验收 '+done+'/'+total;
+}
 function renderWeekCards(){
 withFocusPreserved(function(){
 document.getElementById('weekCards').innerHTML=WEEKS.map(function(w,k){
-return '<button type="button" class="wcard" data-weekcard="'+k+'" aria-label="只看阶段'+(k+1)+' '+escAttr(w.t)+'的逐日任务"><span class="wd">阶段 '+(k+1)+' · '+weekRangeStr(k)+' · 第'+w.days[0]+'–'+w.days[1]+'天</span>'+
+return '<button type="button" class="wcard" data-weekcard="'+k+'" aria-label="'+escAttr(weekCardLabel(k))+'"><span class="wd">阶段 '+(k+1)+' · '+weekRangeStr(k)+' · 第'+w.days[0]+'–'+w.days[1]+'天</span>'+
 '<span class="wtitle">'+w.t+'</span><span class="wdesc">'+w.d+'</span><span class="out" style="display:block">'+w.out+'</span></button>';
 }).join('');
 });
@@ -1254,7 +1268,19 @@ function persistStore(force){
     localStorage.setItem(STORE_KEY,raw);lastKnownRaw=raw;unsavedChanges=false;hideSaveAlert();requestPersistStorage();return true;}
   catch(e){
     unsavedChanges=true;
-    showSaveAlert('<b>⚠ 保存失败：</b>浏览器没能把进度写入本地存储（无痕/隐私模式、存储空间满或浏览器限制都可能）。<b>当前页面里的进度还没丢，但关掉页面就没了——请立刻点上方「导出进度」存一份 JSON</b>，再换普通窗口或清理空间后用「导入进度」恢复。');
+    var quota=e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014);
+    var diag='';
+    if(quota){
+      var big=[];
+      [['notes','笔记'],['drafts','练习草稿'],['evidence','证据']].forEach(function(pair){
+        Object.keys(store[pair[0]]||{}).forEach(function(k){
+          var len=(store[pair[0]][k]||'').length;
+          if(len>2000)big.push({len:len,label:'第'+(+k+1)+'天'+pair[1]+'（'+len+' 字）'});});});
+      big.sort(function(a,b){return b.len-a.len;});
+      diag=' 这次是<b>存储空间满</b>：当前进度约 '+(JSON.stringify(store).length/1024).toFixed(0)+' KB'
+        +(big.length?'，最大的文本是 '+big.slice(0,3).map(function(x){return x.label;}).join('、')+'——先导出备份，再删减这些长文本，或清理同源其他站点的存储。':'。');
+    }
+    showSaveAlert('<b>⚠ 保存失败：</b>浏览器没能把进度写入本地存储（无痕/隐私模式、存储空间满或浏览器限制都可能）。'+diag+'<b>当前页面里的进度还没丢，但关掉页面就没了——请立刻点「导出进度」存一份 JSON</b>，再换普通窗口或清理空间后用「导入进度」恢复。');
     return false;
   }
 }
@@ -1465,7 +1491,11 @@ function updateProgress(){
     if(badge){badge.textContent=st.pass?'✓ 已验收':(st.done>0?st.done+'/'+st.total+' 任务':'');
       badge.className='statusbadge'+(st.pass?' done':'');}
     el.classList.toggle('passed',st.pass);
+    var tb=el.querySelector('[data-daytoggle]');
+    if(tb)tb.setAttribute('aria-label',dayToggleLabel(i,!!openDays[i]));
   });
+  document.querySelectorAll('[data-weekcard]').forEach(function(b){
+    b.setAttribute('aria-label',weekCardLabel(parseInt(b.dataset.weekcard,10)));});
 }
 function todayIndex(){
   /* 用年月日做 UTC 差：本地午夜相减在夏令时切换日是 23/25 小时，floor 会差一天 */
@@ -1517,7 +1547,7 @@ function gotoDay(i){
   if(el){el.classList.add('open');
     var btn=el.querySelector('[data-daytoggle]');
     if(btn){btn.setAttribute('aria-expanded','true');
-      btn.setAttribute('aria-label','收起第'+(i+1)+'天：'+DAYS[i][0]);}
+      btn.setAttribute('aria-label',dayToggleLabel(i,true));}
     try{history.replaceState(null,'','#day-'+(i+1));}catch(err){}
     el.scrollIntoView({behavior:scrollBehavior(),block:'start'});
     if(btn){try{btn.focus({preventScroll:true});}catch(err){btn.focus();}}
@@ -1847,7 +1877,7 @@ var isOpen=!!openDays[i];
 var ev=(store.evidence[i]||'').trim();
 var rate=store.rating[i]||'';
 html+='<div class="day'+(day[1]==='aux'?' aux':'')+(buf?' buffer':'')+(isOpen?' open':'')+'" data-day="'+i+'" id="day-'+(i+1)+'">'+
-'<button type="button" data-daytoggle="'+i+'" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="daybody-'+(i+1)+'" aria-label="'+(isOpen?'收起':'展开')+'第'+(i+1)+'天：'+escAttr(day[0])+(buf?'（轻量弹性日）':'')+(MILESTONE[i+1]?'（里程碑日）':'')+'">'+
+'<button type="button" data-daytoggle="'+i+'" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="daybody-'+(i+1)+'" aria-label="'+escAttr(dayToggleLabel(i,isOpen))+'">'+
 '<span class="dnum"><span>DAY</span><b>'+(i+1)+'</b></span>'+
 '<span><span class="daytitle">'+esc(day[0])+(buf?'<span class="buftag">轻量弹性日 · 补漏协议</span>':'')+(MILESTONE[i+1]?'<span class="miletag">★ 里程碑日 · 填证据</span>':'')+'</span>'+
 '<span class="dmeta" data-dmeta="'+i+'">'+dayMetaHTML(i)+'</span> <span class="statusbadge"></span></span>'+
@@ -1945,7 +1975,7 @@ if(card){
   card.classList.toggle('open',isOpen);
   var btn=card.querySelector('[data-daytoggle]');
   if(btn){btn.setAttribute('aria-expanded',isOpen?'true':'false');
-    btn.setAttribute('aria-label',(isOpen?'收起':'展开')+'第'+(i+1)+'天：'+day[0]+(buf?'（轻量弹性日）':'')+(MILESTONE[i+1]?'（里程碑日）':''));}
+    btn.setAttribute('aria-label',dayToggleLabel(i,isOpen));}
 }
 });
 document.querySelectorAll('[data-weekhead]').forEach(function(el){
@@ -2107,7 +2137,7 @@ document.getElementById('dayList').addEventListener('click',function(e){
     var di=parseInt(b.dataset.daytoggle,10);
     var card=b.parentNode,open=!card.classList.contains('open');
     card.classList.toggle('open',open);
-    b.setAttribute('aria-expanded',open?'true':'false');
+    b.setAttribute('aria-expanded',open?'true':'false');b.setAttribute('aria-label',dayToggleLabel(di,open));
     if(open){openDays[di]=1;try{history.replaceState(null,'','#day-'+(di+1));}catch(err){}}
     else delete openDays[di];
     syncExpandBtn();updateVideoBar();
@@ -2366,6 +2396,17 @@ function icsFold(line){
   return out.join('\r\n');
 }
 var PUBLIC_PAGE_URL='https://asdom-on.github.io/ai45-learning/';
+(function(){var t=document.getElementById('icsTime');if(!t)return;
+  var saved=readUiState().icsTime;
+  if(saved&&/^\d{2}:\d{2}$/.test(saved))t.value=saved;
+  t.addEventListener('change',function(){
+    if(/^\d{2}:\d{2}$/.test(t.value))writeUiState({icsTime:t.value});});
+  window.addEventListener('storage',function(e){
+    if(e.key!=='ai45-ui-v1'||!e.newValue)return;
+    try{var u=JSON.parse(e.newValue);
+      if(u.icsTime&&/^\d{2}:\d{2}$/.test(u.icsTime)&&document.activeElement!==t)t.value=u.icsTime;}catch(err){}
+  });
+})();
 document.getElementById('icsBtn').onclick=function(){
   if(startDateUnconfirmed()){
     document.getElementById('ioMsg').textContent='✕ 还不能导出日历提醒：开始日期尚未确认，当前只是滚动示例日期（'+startDateStr+'），示例只用于展示、不能生成提醒。请先在「备份与设置」里选好开始日期并点「按这个日期排 45 天」（或点「从今天开始」），确认后再导出。';
@@ -2381,27 +2422,36 @@ document.getElementById('icsBtn').onclick=function(){
   writeUiState({icsSeq:seq});
   /* DTSTART 用浮动时间（不带时区、不写 X-WR-TIMEZONE）：多数日历按设备当地时间 9:00 显示，换时区仍是当地 9:00 */
   var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ai45-learning//45day-plan//ZH-CN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:AI应用开发与运维45天学习'];
+  var icsTimeEl=document.getElementById('icsTime');
+  var icsTime=(icsTimeEl&&/^\d{2}:\d{2}$/.test(icsTimeEl.value))?icsTimeEl.value:'09:00';
+  var icsHH=+icsTime.slice(0,2),icsMM=+icsTime.slice(3,5);
+  var icsStart='T'+icsTime.replace(':','')+'00';
+  var icsEndMin=icsHH*60+icsMM+30,icsEndDayOff=icsEndMin>=1440?1:0;
+  icsEndMin=icsEndMin%1440;
+  var _p2=function(n){return (n<10?'0':'')+n;};
+  var icsEnd='T'+_p2(Math.floor(icsEndMin/60))+_p2(icsEndMin%60)+'00';
   for(var i=0;i<45;i++){
     var d=dateOfDay(i),ds=fmtDate(d).replace(/-/g,'');
+    var dsEnd=fmtDate(dateOfDay(i+icsEndDayOff)).replace(/-/g,'');
     var core=DAYS[i][2][firstCoreTask(i)].replace(/（[^）]*）/g,'');
     var desc='第 '+(i+1)+' 天 · '+DAYS[i][0]+(BUFFER[i+1]?'（轻量弹性日：落后时先补漏）':'')+'。预计 4-5 小时：先看当天视频必看范围，再做核心任务。第一个核心任务：'+core+'。验收标准：'+DAYS[i][4]+' 打开学习页点「继续学习」进入当天卡片：'+PUBLIC_PAGE_URL+'（此链接是公开链接版；若你平时用本地文件学习，两边进度互不相通、不会自动跟随，请先在本地文件里「导出进度」、再到公开链接「导入进度」，或统一只在一处学习。）';
     lines.push('BEGIN:VEVENT',
       'UID:ai45-day'+(i+1)+'@ai45-learning',
       'SEQUENCE:'+seq,
       'DTSTAMP:'+stamp,
-      'DTSTART:'+ds+'T090000',
-      'DTEND:'+ds+'T093000',
+      'DTSTART:'+ds+icsStart,
+      'DTEND:'+dsEnd+icsEnd,
       'SUMMARY:'+icsEscape('开始学习第 '+(i+1)+' 天：'+DAYS[i][0]),
       'URL:'+PUBLIC_PAGE_URL,
       'DESCRIPTION:'+icsEscape(desc),
       'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT10M',
-      'DESCRIPTION:'+icsEscape('9 点开始学习第 '+(i+1)+' 天：'+DAYS[i][0]),
+      'DESCRIPTION:'+icsEscape(icsTime+' 开始学习第 '+(i+1)+' 天：'+DAYS[i][0]),
       'END:VALARM','END:VEVENT');
   }
   lines.push('END:VCALENDAR');
   var icsName='ai45-calendar-'+startDateStr+'.ics';
   var icsOk=downloadBlob(new Blob([lines.map(icsFold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}),icsName);
-  document.getElementById('ioMsg').textContent=icsOk?('✓ 已触发下载 '+icsName+'（请到浏览器下载列表确认）：按开始日期 '+startDateStr+' 生成 45 条提醒，每天当地时间 9:00 开始、提前 10 分钟提醒（浮动时间，不绑定时区，换时区旅行后仍按当地 9:00 提醒）。每条提醒都带回本页公开链接——注意：若你平时用本地文件版学习，点提醒打开的是公开链接版，那里的进度与本地文件互不相通、不会自动跟随；想在公开链接继续学，先在本地文件里「导出进度」再到公开链接「导入进度」，或统一只在一处学习。把文件导入手机/电脑日历即可；想换时间，在日历里改这一组事件的开始时间。改了开始日期重新导出再导入即可：每条提醒编号固定且版本号递增，多数日历会更新旧提醒而不是重复添加（第一次从旧版文件换过来若重复，删旧组一次）。注意：编号对所有人相同——把文件发给别人导入各自的日历互不影响，但若导入同一个共享日历，后导入的会覆盖先导入的那组；想在同一日历保留两组，请先删旧组或导入不同日历。'+downloadEnvHint()):'✕ 日历文件下载被浏览器拒绝，请换普通窗口或电脑浏览器重试。';
+  document.getElementById('ioMsg').textContent=icsOk?('✓ 已触发下载 '+icsName+'（请到浏览器下载列表确认）：按开始日期 '+startDateStr+' 生成 45 条提醒，每天当地时间 '+icsTime+' 开始、提前 10 分钟提醒（浮动时间，不绑定时区，换时区旅行后仍按当地 '+icsTime+' 提醒；时间可在导出按钮旁改）。每条提醒都带回本页公开链接——注意：若你平时用本地文件版学习，点提醒打开的是公开链接版，那里的进度与本地文件互不相通、不会自动跟随；想在公开链接继续学，先在本地文件里「导出进度」再到公开链接「导入进度」，或统一只在一处学习。把文件导入手机/电脑日历即可；想换时间，改导出按钮旁的时间后重新导出再导入即可更新。改了开始日期重新导出再导入即可：每条提醒编号固定且版本号递增，多数日历会更新旧提醒而不是重复添加（第一次从旧版文件换过来若重复，删旧组一次）。注意：编号对所有人相同——把文件发给别人导入各自的日历互不影响，但若导入同一个共享日历，后导入的会覆盖先导入的那组；想在同一日历保留两组，请先删旧组或导入不同日历。'+downloadEnvHint()):'✕ 日历文件下载被浏览器拒绝，请换普通窗口或电脑浏览器重试。';
 };
 document.getElementById('checkinBtn').onclick=function(){
   touchCheckin();var checkinOk=saveStore();
@@ -2592,8 +2642,9 @@ function downloadProgressBackup(prefix){
     progressCopy.startDate=null;progressCopy.startDateConfirmed=false;progressCopy.startDateUpdatedAt=0;
   }
   progressCopy.lastExport=exportedAt;
-  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v12',exportedAt:exportedAt,progress:progressCopy};
-  var name=(prefix||'ai45-progress-')+todayStr().replace(/-/g,'')+'.json';
+  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v13',exportedAt:exportedAt,progress:progressCopy};
+  var _now=new Date(),_pad=function(n){return (n<10?'0':'')+n;};
+  var name=(prefix||'ai45-progress-')+todayStr().replace(/-/g,'')+'-'+_pad(_now.getHours())+_pad(_now.getMinutes())+_pad(_now.getSeconds())+'.json';
   var ok=downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name);
   var savedLocal=true;
   if(ok){store.lastExport=exportedAt;savedLocal=persistStore();}
@@ -2610,7 +2661,7 @@ document.getElementById('exportBtn').onclick=function(){
     (r.savedLocal?'换电脑/清浏览器/换打开方式前记得再导一次。':'⚠ 但本地保存失败，这份文件就是你唯一的备份，务必存好，换普通窗口后用「导入进度」恢复。'))+downloadEnvHint();
 };
 var pendingImport=null,importSeq=0,pendingImportFingerprint=null;
-function storeFingerprint(){try{var c=JSON.parse(JSON.stringify(store));delete c.lastExport;return JSON.stringify(c);}catch(e){return '';}}
+function storeFingerprint(){try{var c=JSON.parse(JSON.stringify(store));delete c.lastExport;return JSON.stringify(c)+'|'+(storeDeletedElsewhere?'D':'')+(storeLoadFailed?'L':'');}catch(e){return '';}}
 function countOf(o){return o?Object.keys(o).length:0;}
 function countNonEmpty(o){return o?Object.keys(o).filter(function(k){return (o[k]||'').trim();}).length:0;}
 document.getElementById('importBtn').onclick=function(){document.getElementById('importFile').click();};
@@ -2791,10 +2842,11 @@ function afterImport(msg){
   var io=document.getElementById('ioMsg');io.textContent=savedOk?msg:(msg+' ⚠ 但没能写入浏览器本地存储（见上方红色报警）：当前页面里是导入后的进度，关掉页面就会丢，请立刻点「导出进度」存一份 JSON，再换普通窗口导入。');
   try{io.focus({preventScroll:true});}catch(err){}
 }
-var resetArmTimer=null,resetUndoSnapshot=null,resetBaseline=null;
+var resetArmTimer=null,resetUndoSnapshot=null,resetBaseline=null,resetArmFingerprint=null;
 document.getElementById('resetBtn').onclick=function(){
   var btn=this,msg=document.getElementById('ioMsg');
   if(btn.dataset.arm!=='1'){
+    resetArmFingerprint=storeFingerprint();
     btn.dataset.arm='1';btn.textContent='再点一次确认清空全部进度';
     btn.classList.add('armconfirm');
     msg.textContent=storeLoadFailed?
@@ -2808,6 +2860,13 @@ document.getElementById('resetBtn').onclick=function(){
   }
   if(resetArmTimer)clearTimeout(resetArmTimer);
   flushPendingSave();
+  if(resetArmFingerprint!==null&&storeFingerprint()!==resetArmFingerprint){
+    btn.dataset.arm='';btn.textContent='重置进度';btn.classList.remove('armconfirm');resetArmFingerprint=null;
+    msg.textContent='⚠ 确认期间当前进度又变了（本页或另一个标签页改过），这次没有清空。请重新点「重置进度」看清范围再确认。';
+    try{msg.focus({preventScroll:true});}catch(e){}
+    return;
+  }
+  resetArmFingerprint=null;
   var wasLoadFailed=storeLoadFailed;
   resetUndoSnapshot=wasLoadFailed?null:JSON.stringify({store:store,startDate:startDateStr});
   /* 读取失败时绝不拿空状态冒充备份下载，更不能让它覆盖用户手里的真备份 */
@@ -2821,7 +2880,7 @@ document.getElementById('resetBtn').onclick=function(){
   btn.dataset.arm='';btn.textContent='重置进度';btn.classList.remove('armconfirm');
   clearTransientState();
   var resetSavedOk=saveStore(true);renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();
-  resetBaseline=JSON.stringify(store);
+  resetBaseline=storeFingerprint();
   document.querySelectorAll('#precheck input[type=checkbox]').forEach(function(c){c.checked=false;});
   updatePrecheckFold();
   document.getElementById('resetUndoBtn').hidden=wasLoadFailed;
@@ -2832,7 +2891,7 @@ document.getElementById('resetBtn').onclick=function(){
 document.getElementById('resetUndoBtn').onclick=function(){
   if(!resetUndoSnapshot)return;
   flushPendingSave();
-  var hasNewProgress=resetBaseline!==null&&JSON.stringify(store)!==resetBaseline;
+  var hasNewProgress=resetBaseline!==null&&storeFingerprint()!==resetBaseline;
   if(hasNewProgress&&this.dataset.arm!=='1'){
     this.dataset.arm='1';this.textContent='撤销会覆盖重置后的新进度，再点一次确认（会先备份）';
     this.classList.add('armconfirm');
