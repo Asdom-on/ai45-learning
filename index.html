@@ -28,6 +28,7 @@
 <meta name="twitter:description" content="主线 AI 应用开发 + 辅线 AI 运维/模型部署，每天 4–5 小时，45 天做出一个可演示的 RAG 应用并完成部署、监控、压测。">
 <meta name="twitter:image" content="https://muse.ai/s/aiyun-wei-45tian-xue-xi-gui-hua-fxg6xvs20fw0t/LrbJSZ6yoHvP4dmzb6eQSpcCxW61_Wry88vahzIDxP0/assets/og-cover.png">
 <meta name="twitter:image:alt" content="AI 应用开发与运维 45 天计划">
+<meta name="apple-mobile-web-app-title" content="AI45天计划">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e7a4d">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b120e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310241a'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%23b8f0cd' text-anchor='middle'%3E45%3C/text%3E%3C/svg%3E">
@@ -66,7 +67,7 @@ input,textarea,select{font-size:16px}
 .evwrap[hidden]{display:none}
 .framehelp[hidden]{display:none}
 .framehelp{position:absolute;right:10px;top:10px;z-index:3;background:rgba(7,19,12,.88);color:#b8f0cd;font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-@media print{nav,#videoBar,.apibox,#api,.btnrow,.daytools,.filters,.videoactions,.videohelp,.framehelp,.cockpitmorebtn,.startchoice,#importBox,.exrow,.helpbox,.passconfirm,.exfallback,.ratebtns,.charcount,.draftmsg,.startrow,.savealert,.chev,.foldhint,#precheckStatus{display:none!important}.evrow a{display:none!important}.checkline input{accent-color:#000}body{background:#fff;color:#000;font-size:13px}.wrap{max-width:none;padding:0}.card,.cockpit,.apibox,.precheck{break-inside:avoid;border-color:#999;box-shadow:none}.day{break-inside:auto;border-color:#999;box-shadow:none}.dbody{display:block!important}.cockpitmorebody{display:block!important}a{color:#000;text-decoration:underline}.videoframe{display:none}.videobox{background:#fff;color:#000;border:1px solid #999}.videobox h4,.videometa,.watchline{color:#000}.videometa b,.watchline b{color:#000}.res a::after,.jd .src a::after,footer a::after{content:" (" attr(href) ")";font-size:11px;word-break:break-all}.codearea,.notebox textarea,.helpbox textarea{height:auto;overflow:visible}section{padding-top:24px}h2,.weekhead,.day>button{break-after:avoid}}
+@media print{nav,#videoBar,.apibox,#api,.btnrow,.daytools,.filters,.videoactions,.videohelp,.framehelp,.cockpitmorebtn,.startchoice,#importBox,.exrow,.helpbox,.passconfirm,.exfallback,.ratebtns,.charcount,.draftmsg,.startrow,.savealert,.chev,.foldhint,#precheckStatus{display:none!important}.evrow a{display:none!important}.checkline input{accent-color:#000}body{background:#fff;color:#000;font-size:13px}.wrap{max-width:none;padding:0}.card,.cockpit,.apibox,.precheck{break-inside:avoid;border-color:#999;box-shadow:none}.day{break-inside:auto;border-color:#999;box-shadow:none}.dbody{display:block!important}.day,.weekhead{display:block!important}#dayEmpty{display:none!important}.cockpitmorebody{display:block!important}a{color:#000;text-decoration:underline}.videoframe{display:none}.videobox{background:#fff;color:#000;border:1px solid #999}.videobox h4,.videometa,.watchline{color:#000}.videometa b,.watchline b{color:#000}.res a::after,.jd .src a::after,footer a::after{content:" (" attr(href) ")";font-size:11px;word-break:break-all}.codearea,.notebox textarea,.helpbox textarea{height:auto;overflow:visible}section{padding-top:24px}h2,.weekhead,.day>button{break-after:avoid}}
 .lede{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:840px;margin:0}
 .verdict{margin-top:26px;background:var(--code);color:#e8f5ec;border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
 .verdict .vt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color:var(--codeink);font-size:13px;margin-bottom:8px}
@@ -366,11 +367,13 @@ section,.day,.cockpit,.apibox,.precheck{scroll-margin-top:72px}
 .passconfirm .btnrow{margin-top:8px}
 button.armconfirm{background:var(--warn);color:var(--warn-ink);border-color:var(--warn);font-weight:700}
 #precheckFold>summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center}
-.videohelp a,.notesum a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.videohelp a,#notesList a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.notegoto{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;vertical-align:middle}
+.dailyfold>summary,.historyfold>summary{cursor:pointer;min-height:48px;display:flex;align-items:center}
 input[type=text],input[type=url],input[type=password],input[type=search],input[type=date],textarea,select{border:1px solid color-mix(in srgb,var(--muted) 65%,transparent)}
 ::placeholder{color:var(--muted);opacity:1}
 .day>button:focus-visible,.qa>button:focus-visible{outline-offset:-3px}
-@media (forced-colors:active){.calcell{border:1px solid CanvasText}.calcell.pass{outline:2px solid Highlight}.calcell.today{outline:3px double Highlight}nav a.active,.filters button.on{outline:2px solid Highlight}.progtrack{border:1px solid CanvasText}#progBar{background:Highlight}}
+@media (forced-colors:active){.calcell{border:1px solid CanvasText}.calcell.passed{outline:2px solid Highlight}.calcell.today{outline:3px double Highlight}nav a.active,.filters button.on{outline:2px solid Highlight}.progtrack{border:1px solid CanvasText}#progBar{background:Highlight}}
 #precheckFold>summary::-webkit-details-marker{display:none}
 #precheckFold>summary h2{display:inline}
 #precheckStatus{color:var(--accent-text);font-weight:700;font-size:14px;margin-left:10px}
@@ -487,6 +490,29 @@ body:has(#saveBar:not([hidden])){padding-bottom:132px}
 body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 @media (max-width:720px){#continueBtn{flex:1 1 100%;min-height:52px;font-size:16px}}
 @media print{#backTop,.skiplink,#shareBtn,#saveBar{display:none!important}}
+
+@media (max-width:720px){
+.day>button{display:grid;grid-template-columns:48px 1fr auto;gap:6px 12px;align-items:start}
+.day>button .dnum{grid-row:1/3;width:48px}
+.day>button .linetag{grid-column:2;justify-self:start}
+.day>button .chev{grid-column:3;grid-row:1}
+.miletag,.buftag{display:table;margin:4px 0 0}
+.cmdbox pre,#envSnippet{white-space:pre-wrap;word-break:break-all}
+}
+footer>*,.ionote,.caveat{max-width:920px}
+.dailyfold>summary,.historyfold>summary{font-weight:700}
+@media print{
+:root{--bg:#fff;--panel:#fff;--panel2:#f2f2f2;--ink:#000;--muted:#333;--line:#999;--chip:#eee;--code:#fff;--codeink:#000;--accent:#000;--accent-text:#000;--aux:#000;--auxbg:#eee;--warn:#000;--warnbg:#fff;--bad:#000;--badbg:#fff;--shadow:none}
+body{background:#fff!important;background-image:none!important}
+*{box-shadow:none!important}
+.verdict,.proj,.dnum,.codearea,.cmdbox pre,.exout{color:#000!important;background:#fff!important;border:1px solid #999}
+.verdict p,.verdict small,.verdict .vt,.proj *{color:#000!important}
+.qa .ab{display:block!important}
+.notegoto,.guidetoc,.historyfold{display:none!important}
+textarea{field-sizing:content}
+.jd,.qa,.role,.wcard,.notecard{break-inside:avoid}
+.cockpit,.precheck{break-inside:auto}
+}
 </style>
 </head>
 <body>
@@ -499,7 +525,7 @@ body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-ins
 
 <div class="cockpit" id="cockpit" tabindex="-1">
 <h1>AI 应用开发与运维 45 天计划<span class="h1sub">今日学习</span></h1>
-<p class="versionline" title="版本 2026-12-14（第 18 版）">版本 2026-12-14（第 18 版）</p>
+<p class="versionline" title="版本 2026-12-14（第 25 版）">版本 2026-12-14（第 25 版）</p>
 <div class="savealert" id="saveAlert" role="alert" hidden></div>
 <div class="startchoice" id="startChoice" hidden>
 <p><b>第一次来？先选你的开始方式</b>（之后随时能在下方「备份与设置」里改开始日期，进度不丢）：</p><p class="minibadge">前提：需要一台能用终端的电脑（Windows 装 WSL2）、GitHub 与 B 站账号、每天约 4–5 小时。还没备齐就先「自选开始日期」或「先预览计划」，按下方「开始前环境预检」备好再开始。</p>
@@ -568,20 +594,20 @@ body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-ins
 <li><b>导入进度：</b>选之前导出的 JSON 文件恢复进度。选完不会立刻写入，先弹出<b>导入预览</b>对比文件和当前进度，你再选：<b>合并导入（推荐）</b>=两边打勾取并集、笔记/草稿/证据保留更长的一份、开始日期保持当前；注意合并不会同步删除——一边删掉的笔记或取消的打勾，合并后可能被另一边「复活」，想让删除生效请用覆盖导入。<b>覆盖导入</b>=用文件完全替换当前进度（合并与覆盖前都会先自动下载一份当前进度的备份）；<b>取消</b>=什么都不改。预览会列清文件与当前浏览器各自的任务、验收、笔记、草稿、证据、自评、复盘、预检数量，并具体算出合并会新增多少、覆盖会删掉当前多少，并提示有多少条非法/超长内容会被丢弃或截断。合并时自评以当前浏览器为准、开始日期保持当前设置（已确认或未确认状态都不变）；覆盖时全部以文件为准（包括开始日期的确认状态）。文件里开始日期缺失、为 null 或不是真实日期时，预览会统一标注为「未确认」，覆盖后按滚动示例展示、需要你重新确认，不会拿当前日期冒充文件日期；旧版备份没有确认标记时，预览会说明推断方式。导入完成后旧的练习输出、提问模板、展开状态、搜索/阶段筛选、待确认预览和正在播的视频会被清理，不残留到新进度上。</li>
 <li><b>导出日历提醒 .ics：</b>按当前开始日期生成 45 条每天定时提醒的日历文件（时间在导出按钮旁选，默认 9:00、提前 10 分钟提醒，选择会被记住）；时间是浮动的、不绑定时区，换时区旅行后仍按当地所选时间提醒。每条提醒里都带回本页公开链接，点开即可回到学习页。<b>本地文件用户注意：</b>提醒里的链接打开的是公开链接版，它的进度与你本地文件里的进度互不相通、不会自动跟随（两边是两份独立进度）；想点提醒就在公开链接继续学，先在本地文件里「导出进度」、再到公开链接「导入进度」迁移一次，之后统一只在一处学，或继续用本地文件、只把提醒当闹钟。开始日期未确认时不能导出日历（示例日期只用于展示，不能拿来生成提醒），先确认开始日期再导出。导入手机/电脑日历后每天到点提醒你学习。改了开始日期重新导出再导入即可：每条提醒的编号固定不变、版本号每次导出递增，多数日历会把旧提醒更新到新日期而不是重复添加（从旧版文件第一次换新版时若出现重复，删掉旧的那组一次即可）。编号对所有人相同：发给别人导入各自的日历互不影响，但导入同一个共享日历时后导入的会覆盖先导入的那组。</li>
 <li><b>今日打卡：</b>手动记一次今天学过。平时勾任务/验收/视频/复盘/预检都会自动打卡（记在实际日历日期上，取消打勾不会删打卡），这个按钮是给「今天只看了视频没打勾」这类情况补记的。写笔记、做自评、填证据、写代码草稿不会触发打卡。</li>
-<li><b>分享本站：</b>把本站链接发给想一起学的人。手机上优先唤起系统分享面板，不支持或分享失败的浏览器会自动复制链接。对方打开后是他们自己的空白进度，与你的互不影响；分享的只是网址，不含你的进度、笔记或 API 设置。</li>
+<li><b>分享本站：</b>把本站链接发给想一起学的人。手机上优先唤起系统分享面板，不支持或分享失败的浏览器会自动复制链接。对方打开后是他们自己的空白进度，与你的互不影响；分享的只是网址，不含你的进度、笔记或 API 设置。每天回访建议把本站加到手机主屏幕：从这个在线链接打开后用浏览器菜单「添加到主屏幕」，之后点图标直达；注意从本地文件添加的进度与在线版不互通；已加过主屏幕图标的若打开后是空白进度，删掉图标重新从在线链接添加即可（旧图标可能用了独立存储，与浏览器进度分开）。</li>
 <li><b>回到顶部按钮（页面右下角 ↑，向下滚动一段后出现）：</b>点它平滑滚回首屏「今日学习」。顶部导航还会高亮你当前正在看的分区；不在输入框里打字时按键盘 <code>/</code> 可直接跳到逐日计划搜索框。</li>
 <li><b>重置进度：</b>清空全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评和打卡记录，从零开始（API 设置、开始日期、界面折叠偏好和上次导出记录保留）；第一次点击时还会显示上次导出备份的时间。防误触：要点两次，第一次点变成「再点一次确认清空」，30 秒不点自动失效；确认清空前会自动下载一份备份，并出现「撤销重置」可恢复（刷新页面后撤销失效，用自动下载的备份导入）；重置同时会清掉练习输出、提问模板、展开状态、搜索/阶段筛选、待确认的导入预览和正在播的视频；开始日期的确认状态保留（未确认仍是未确认，不会因重置被示例日期冒充）。重置后若已产生新进度再点撤销，会先二次确认并自动备份新进度，不会悄悄覆盖。</li>
 <li><b>我的开始日期 + 按这个日期排 45 天：</b>选你真正开始学的那天，点按钮后 45 天的日期、阶段范围、打卡日历全部平移，已有进度不丢。没确认开始日期前，页面按滚动示例日期（打开页面约一周后）排期预览，不算落后、也不会显示「已结束」，示例日期只展示、不保存为开始日期、导出时记为未确认；确认后就按你自己的日期算，之后日期不会随打开时间平移。</li>
 <li><b>从今天开始：</b>快捷按钮，把开始日期直接设成今天并重排 45 天。防误触同样要点两次确认，30 秒不点自动失效。</li>
 <li><b>打卡日历（45 个小格子）：</b>一格一天，点任意格子直接打开那一天。绿色底=已验收，底部绿线=那个日历日期有学习记录（提前学/补学时绿线落在实际学习日，可能和计划日错位），黄框=今天。标题旁显示连续打卡和累计打卡天数（按实际日期算）。</li>
 <li><b>红色保存报警（出现时）：</b>说明浏览器没能存下进度（无痕模式或空间满），这时页面底部会出现红色横幅，立刻点横幅里的「立即导出进度」（或上方「导出进度」）把文件存好，再换普通窗口导入恢复；保存恢复后横幅会自动消失；报警未消除时关闭页面会先弹确认，防止进度悄悄丢失。有进度后本页会向浏览器申请持久化存储（减少长期不用被自动回收的概率），个别浏览器可能弹一次授权询问，拒绝也不影响学习，只是更要勤导出备份。</li>
-<li><b>同时开两个标签页：</b>进度、开始日期（按最后修改时间）、API 设置和使用说明的折叠状态都会自动同步到另一个标签页；你正在某个输入框里打字时，同步不会覆盖你正在写的内容。但两边同时改同一处时，打勾类以同步到的状态为准，笔记/草稿/证据这类文本保留更长的一份（在一边删减变短，另一边的旧长文本可能把删掉的内容带回来），删除也可能被另一边的旧状态带回来。稳妥做法是只在一个标签页里学习，另一个只看不动。</li>
+<li><b>同时开两个标签页：</b>进度、开始日期（按最后修改时间）、API 设置和使用说明的折叠状态都会自动同步到另一个标签页；你正在某个输入框里打字时，同步不会覆盖你正在写的内容。但两边同时改同一处时以最后保存的一边为准（你正在输入的文本会保留并重新保存，删减也会正常生效）；一边清除全部进度时另一边会暂停保存并提醒导出留底，不会把已删除数据写回。稳妥做法是只在一个标签页里学习，另一个只看不动。</li>
 </ul>
 <h3 id="guide-2">隐私与第三方网络请求</h3>
 <ul>
 <li><b>本页本身：</b>进度、笔记、草稿与 API 设置只存当前浏览器的 localStorage，本页代码不会把它们上传，也不需要注册；导出文件不含 API Key。公开链接的托管服务可能记录常规访问日志，这不受本页控制。注意：同一 GitHub 账号下的其他 GitHub Pages 站点与本站同源、共享 localStorage 区域，维护者不要在同一账号下部署来历不明的网页代码；借用他人电脑学习后，记得点 API 区「清除」并导出进度。</li>
 <li><b>B 站视频：</b>只有你点「加载站内视频」后，浏览器才会向 B 站播放器（player.bilibili.com）发请求，B 站可能按其隐私政策使用 Cookie 并读取你的登录状态来决定清晰度；点「在B站打开观看」就是跳转到 B 站。没点加载就不会请求播放器。</li>
-<li><b>Python 练习（Pyodide）：</b>首次点「运行并判题」会从公共 CDN（jsDelivr / unpkg 及其镜像）下载 Python 运行环境，CDN 会看到常规请求信息（如 IP、浏览器标识）；你的代码只在自己浏览器的独立线程里运行，不会上传到 CDN 或本页服务器。运行环境本身来自公共 CDN、未经完整性校验，判题结果以本地运行为准；只运行你自己写的或可信来源的代码，不要把来历不明的代码粘进来运行。若你把本页另存为本地文件，站内判题还需要同文件夹里的 py-worker.js，缺了它会提示本地运行办法。</li>
+<li><b>Python 练习（Pyodide）：</b>首次点「运行并判题」会从公共 CDN（jsDelivr / unpkg 及其镜像）下载 Python 运行环境，CDN 会看到常规请求信息（如 IP、浏览器标识）；你的代码只在自己浏览器的独立线程里运行，不会上传到 CDN 或本页服务器。运行环境本身来自公共 CDN、未经完整性校验，判题结果以本地运行为准；只运行你自己写的或可信来源的代码，不要把来历不明的代码粘进来运行。若你把本页另存为本地文件直接双击打开，Chrome 等浏览器会拦截本地文件启动判题线程，py-worker.js 放对了也起不来；请用在线版，或在本文件夹起本地静态服务器（如 python -m http.server）后用 http://localhost 打开，站内判题才可用，否则用练习下方的本地运行办法。</li>
 <li><b>API 测试连接：</b>只有二次确认后，浏览器才会向你填写的主机发送 GET /models 请求，填了 Key 时会把 Key 放在请求头里发往该主机——只填你信任的服务商地址。保存设置本身不发请求。</li>
 <li><b>外部链接：</b>学习资源、岗位与证据链接点开后进入第三方站点，受对方隐私政策约束。</li>
 </ul>
@@ -612,13 +638,14 @@ body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-ins
 <h3 id="guide-7">45 天逐日计划：筛选与搜索</h3>
 <ul>
 <li><b>阶段筛选按钮（全部 45 天 / 阶段1…7）：</b>只显示选中的阶段，再点「全部 45 天」恢复。只是过滤显示，不影响进度，也不会清掉已加载的视频、练习输出和提问模板里填的内容——切回来都还在。</li>
-<li><b>搜索框：</b>输入关键词（如 RAG、Docker、压测）只显示匹配的天，搜索范围包括第几天（如「第12天」）、主题、任务、资源名、你写的笔记、证据与练习草稿、视频标题、练习题和命令清单；多个词用空格隔开表示同时满足（如「Docker 压测」）。清空输入恢复全部。搜索只是隐藏不匹配的卡片，正在播的视频、练习输出、提问模板填写内容都不会被清掉；改开始日期同样保留这些临时状态。但导入进度和重置进度会清理它们（旧状态的临时内容不残留到新进度上）。</li>
+<li><b>搜索框：</b>输入关键词（如 RAG、Docker、压测）只显示匹配的天，搜索范围包括第几天（如「第12天」）、主题、任务、资源名、你写的笔记、证据与练习草稿、视频标题、练习题和命令清单；多个词用空格隔开表示同时满足（如「Docker 压测」）；也能按状态和日期搜，如「未验收」「自评红」「未验收 Docker」「1月13日」。搜索结果里勾验收或改自评，当前卡片不会立刻消失（防止焦点丢失），改一下搜索词就按新状态过滤。清空输入恢复全部。搜索只是隐藏不匹配的卡片，正在播的视频、练习输出、提问模板填写内容都不会被清掉；改开始日期同样保留这些临时状态。但导入进度和重置进度会清理它们（旧状态的临时内容不残留到新进度上）。</li>
 <li><b>全部展开 / 全部收起：</b>「展开显示的 X 天」展开当前筛选/搜索下显示的全部天卡片；「全部收起」收起全部 45 天（含被筛选隐藏的）。按钮文字会随当前显示卡片的实际展开状态更新。</li>
 <li><b>「显示 X 天」：</b>当前筛选/搜索下有几天，不用点。</li>
 </ul>
 <h3 id="guide-8">每天卡片（点卡片标题行展开/收起）</h3>
 <ul>
 <li><b>卡片标题行：</b>点一下展开这一天，再点收起。标题行上的日期、任务+视频分钟数、主线/辅线标签、已验收或任务进度徽标都是状态显示；黄色「轻量弹性日」表示这天（第 1/8/17/27 天）任务偏轻、落后时优先用它补漏。</li>
+<li><b>卡片底部「打开下一天 / 回今日学习」：</b>学完一天不用滚回顶部，点「打开下一天」直接进下一天（第 45 天是「去投递策略」），「回今日学习」回到首屏驾驶舱。</li>
 <li><b>超载安排 / 轻量弹性日说明框（卡片内顶部，出现时）：</b>告诉你这天超 5 小时的部分哪些可延后、移到哪天补，或弹性日怎么补漏。照做即可，不用硬撑。</li>
 <li><b>30 分钟保底版（卡片内）：</b>状态差、没时间时的最低配做法（10+15+5 分钟），做完也算今天没断档。只是说明，没有按钮。</li>
 </ul>
@@ -851,6 +878,13 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </section>
 
 <footer>
+<p style="margin:0 0 10px">版本 2026-12-14（第 25 版，继续检查第 17 轮收尾微修，本地整改，待一次性合并发布）：API 测试在途时清除/保存/别处同步后旧结果不再覆盖新提示；保存恢复后旧的保存失败提示同步更新；只有开始日期时别处清除也会触发关页警告；去掉无实际作用的独立容器 meta。继续检查至此收尾：剩余为真机验证与分享图自托管（待维护者上传 og-cover.png）。不改变学习流程、进度格式与任何打勾数据。第 24 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 24 版，继续检查第 16 轮，本地整改，已随第 25 版合并发布）：API 多标签同步以未保存标记为准，已清除的 Key 不再可能被旧页写回；练习旧加载链失效后立即中止、不再清掉新链；午夜前打开页面跨天也能正确刷新今日状态；API 测试在途禁用按钮、改内容后旧结果不再覆盖；多标签说明与实际机制对齐；别处清除进度时关页警告覆盖全部进度类型。不改变学习流程、进度格式与任何打勾数据。第 23 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 23 版，继续检查第 15 轮，本地整改，已随第 25 版合并发布）：练习环境加载中导入/重置后重跑不再被旧加载链误杀；复制 .env 与保存/测试同一套规范化校验（完整接口地址自动去后缀、Key 空格拦截）；别处清除 API 设置不再清空本页正在填写的内容；带 BOM 的备份文件可正常导入；复制代码提示不再写进隐藏框；撤销恢复的草稿保证落盘；导入预览不再把良性空值误报非法；打印后 Key 按钮标签、搜索清除按钮等状态残留修正。不改变学习流程、进度格式与任何打勾数据。第 22 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 22 版，继续检查第 14 轮，本地整改，已随第 25 版合并发布）：手机日卡标题行改两行布局，标题不再被标签挤压、里程碑/弹性日标签不再溢出裁切；打印全面修正——深色模式与关背景图形时文字不再白字白纸、面试答案打印自动展开、历史版本与按钮不再印出、长笔记/草稿打印不截断；面试题补项目介绍、工具调用、FastAPI 接口、方向动机 4 道开场题；角色卡样本口径与天数标注对齐。不改变学习流程、进度格式与任何打勾数据。第 21 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 21 版，继续检查第 13 轮，本地整改，已随第 25 版合并发布）：主屏幕快捷方式改回浏览器打开、与浏览器共用进度（去掉独立容器 meta，说明补空白进度处理）；落后补救不再指向已过去的弹性日；Redis 可选实验标记与文案一致（可延后）；长距离跳转不再全程平滑滚动、跳转后焦点跟随；开始日期距今很远时软提醒查年份；使用说明补状态/日期搜索与卡片底部按钮。不改变学习流程、进度格式与任何打勾数据。第 20 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 20 版，继续检查第 12 轮，本地整改，已随第 25 版合并发布）：落后口径修正——今天还没学不再算落后，正常进度早上不再挨黄色警告；10 项验收主任务核心标记修正（健康检查脚本、README、测试集、压测等不再误标可延后）；自选开始日期后刷新不再重弹三选一；每天卡片底部加「打开下一天/回今日学习」；先预览计划直达逐日计划；搜索可搜已验收/未验收/自评红黄绿/日期且无搜索词时不再全量拼接；部署周教学补句（vLLM 接入应用、云端用云 API 与 .env 重建、kind 镜像导入与 Secret、Redis 可选降级）；加主屏幕标题 meta。不改变学习流程、进度格式与任何打勾数据。第 19 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 19 版，继续检查第 11 轮，本地整改，已随第 25 版合并发布）：打印补齐——搜过关键词或选了阶段后打印，也会自动展开全部 45 天，不再缺天；本地文件打开时判题失败提示说清是浏览器拦截本地线程、不是文件位置问题，并给出在线版/本地静态服务器办法；笔记汇总「打开第 N 天」按钮与折叠条补齐 44px 触控高度、笔记证据链接与高对比模式已验收格样式修正；提问模板重新生成改页内二次确认，不再依赖系统弹窗；导入预览不再把前导零键误报为非法丢弃。不改变学习流程、进度格式与任何打勾数据。第 18 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 18 版，定时检查第 10 轮，最终发布版）：10 轮检查收官——第 13–17 版的本地整改随本版一次性合并发布。最后一轮全量回归修复：手机导航毛玻璃真正关闭（CSS 顺序）、笔记汇总跳回当天按钮与展开按钮文案真正落地、404 页跟随系统浅色/深色、README 发布清单补齐。10 轮累计：安全（CSP、导入/证据/API 加固）、数据可靠性（多标签、损坏防护、保存可见性）、手机与无障碍、内容一致性、性能与视觉全面整改。不改变学习流程、进度格式与任何打勾数据。第 17 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 17 版，定时检查第 9 轮，本地整改，已随第 18 版合并发布）：性能与视觉——修复使用说明 13 个小标题不可见（上一版锚点改造的文本事故）；打字时字数统计只更新当前字段，不再每键全量扫描；搜索/筛选/展开只改可见性，不再全量同步 45 张卡；手机导航去掉毛玻璃模糊，滚动更顺；逐日计划长说明折叠，关键点留在标题行，总览大标题层级收敛；笔记汇总每张卡可一键跳回当天修改，展开按钮文案写清只展开显示的天；404 页跟随系统浅色/深色。不改变学习流程、进度格式与任何打勾数据。第 16 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 16 版，定时检查第 8 轮，本地整改，已随第 18 版合并发布）：内容一致性与信息层级——版本发布状态标注补齐（哪版已上线、哪版待合并写清）；页脚历史版本记录折叠，未核实/局限、适用人群、隐私等重要信息不再被版本墙埋没；使用说明加快速定位锚点，并补打印/存 PDF、深色模式跟随系统、#day-天数直达链接三项已实现功能的说明，修正两处与实际不符的描述；手机上日卡主线/辅线标签恢复显示（小字）；README 与站点现状对齐（手机视频路径、本地判题需 py-worker.js 同目录、发布文件清单、维护方式）。不改变学习流程、进度格式与任何打勾数据。第 15 版及更早的全部功能保留。</p>
@@ -904,7 +938,7 @@ var DAYS=[
 ["流式输出（SSE）","main",["理解为什么聊天要用流式：首 token 延迟与用户体验（30分钟）","把 /chat 改为 StreamingResponse，逐块返回模型输出（2小时）","写一个最小 HTML 页面用 fetch 读取流并逐字显示（90分钟）","处理中途断开、模型报错时的前端提示（30分钟）"],[["FastAPI 流式响应","https://fastapi.tiangolo.com/zh/advanced/custom-response/"],["MDN Server-Sent Events","https://developer.mozilla.org/zh-CN/docs/Web/API/Server-sent_events"]],"页面上回答逐字出现；断网或报错时有明确提示而不是卡死。"],
 ["Prompt 与结构化输出","main",["学 system/user 角色分工、少样本示例、输出格式约束（60分钟）","让模型按 JSON Schema 返回结构化结果（如摘要+关键词+情感），用 Pydantic 校验（90分钟）","校验失败时自动重试一次并记录失败样本（60分钟）","对比 3 种 Prompt 写法的效果，写进笔记（45分钟）"],[["OpenAI Prompt 工程指南","https://platform.openai.com/docs/guides/prompt-engineering"],["JSON Schema 官方站","https://json-schema.org/"]],"结构化输出 10 次至少 9 次通过校验；能说清 Prompt 改动带来的效果差异。"],
 ["Docker：把服务装进容器","aux",["理解镜像/容器/仓库，装 Docker Desktop 或 Linux Docker（45分钟）","为聊天服务写 Dockerfile：基础镜像、依赖、启动命令（90分钟）","构建镜像并运行，映射端口，curl 验证；看容器日志（60分钟）","学镜像瘦身：.dockerignore、精简基础镜像（45分钟）"],[["Docker 官方文档","https://docs.docker.com/"],["Dockerfile 参考","https://docs.docker.com/reference/dockerfile/"]],"一条 docker build + docker run 能在干净环境起服务，别人拿到仓库能复现。"],
-["Docker Compose 与周验收","aux",["用 Compose 编排服务+环境变量+健康检查（90分钟）","给服务加一个 Redis 做简单缓存或限流计数（75分钟）","写 README：架构一句话、启动步骤、接口示例、演示截图（60分钟）","周验收：删掉本地进程，只用 Compose 从零启动并演示对话（45分钟）"],[["Docker Compose 文档","https://docs.docker.com/compose/"],["Redis 官方文档","https://redis.io/docs/latest/"]],"docker compose up 一键启动全栈；README 能让陌生人 5 分钟跑起来。"],
+["Docker Compose 与周验收","aux",["用 Compose 编排服务+环境变量+健康检查（90分钟）","给服务加一个 Redis 做简单缓存或限流计数（可选实验：代码要做无 Redis 时降级，第 38 天 Compose 全栈默认不含 Redis，别让一键启动依赖它）（75分钟）","写 README：架构一句话、启动步骤、接口示例、演示截图（60分钟）","周验收：删掉本地进程，只用 Compose 从零启动并演示对话（45分钟）"],[["Docker Compose 文档","https://docs.docker.com/compose/"],["Redis 官方文档","https://redis.io/docs/latest/"]],"docker compose up 一键启动全栈；README 能让陌生人 5 分钟跑起来。"],
 ["RAG 全景与文档加载","main",["画出 RAG 流水线：加载→切分→Embedding→入库→检索→生成（45分钟）","用 Python 加载 txt/md/pdf 文档，清洗空白与乱码（2小时）","准备自己的知识库语料：选 5–10 篇文档（如课程笔记/技术文档）（60分钟）","记录每种格式的加载坑（表格、页眉页脚）到笔记（30分钟）"],[["LangChain 文档加载器","https://docs.langchain.com/oss/python/integrations/document_loaders"],["PyMuPDF 文档","https://pymupdf.readthedocs.io/"]],"三类格式文档都能加载成干净文本；能口头讲清 RAG 每一步的输入输出。"],
 ["文本切分策略","main",["理解 chunk 大小与重叠的取舍：太小丢上下文、太大稀释相关性（45分钟）","实现按段落/标题切分，保留来源文件与位置等元数据（2小时）","用同一文档对比 300/600/1000 字三种切分的人工观感（60分钟）","把切分参数做成配置项（30分钟）"],[["LangChain 文本切分概念","https://docs.langchain.com/oss/python/integrations/splitters"]],"切分结果带完整元数据；能解释为什么选当前 chunk 大小与重叠。"],
 ["Embedding 向量化","main",["理解 Embedding：语义相近的文本向量距离近，余弦相似度（45分钟）","选一个 Embedding 模型（API 或本地 bge 小模型，普通独显可跑），批量向量化全部 chunk（90分钟）","做小实验：5 组句子算相似度，验证语义排序符合直觉（60分钟）","记录向量维度、批量大小、耗时与成本（30分钟）"],[["Sentence Transformers 文档","https://www.sbert.net/"],["Hugging Face 文档","https://huggingface.co/docs"]],"能批量生成向量并解释相似度排序；知道换模型必须重建索引。"],
@@ -927,12 +961,12 @@ var DAYS=[
 ["体验打磨与边界处理","main",["空状态、超长输入、并发提问、重复点击发送等边界（90分钟）","回答的引用编号与原文片段对齐检查（60分钟）","页面细节：快捷键发送、自动滚动、复制回答（60分钟）","请自己当用户完整走一遍并记录 5 个别扭点逐一修掉（45分钟）"],[["MDN 无障碍基础","https://developer.mozilla.org/zh-CN/docs/Learn/Accessibility"]],"演示全程无卡死、无错位；边界输入都有合理反馈。"],
 ["项目 v1 发布与演示材料","main",["README 定稿：功能、架构图、启动步骤、评估数据、截图（2小时）","录 3 分钟演示：上传→提问→引用→多轮→工具调用（60分钟）","打 Git 标签 v1.0，写发布说明（30分钟）","列下周运维辅线清单并预习 Ollama（45分钟）"],[["Git 标签文档","https://git-scm.com/book/zh/v2/Git-%E5%9F%BA%E7%A1%80-%E6%89%93%E6%A0%87%E7%AD%BE"]],"陌生人只看 README 能跑起来并理解项目价值；演示视频可直接发面试官。"],
 ["Ollama 本地部署接入","aux",["在你的电脑上装 Ollama（有独显优先用独显），拉一个 7B 级量化模型并对话测试（75分钟）","理解量化等级与显存占用，用 nvidia-smi 观察（45分钟）","把应用的模型层抽象成可切换：云 API / 本地 Ollama 一键切换（2小时）","对比本地与云端的速度、质量、成本，写进笔记（30分钟）"],[["Ollama 官方文档","https://docs.ollama.com/"],["Ollama 模型库","https://ollama.com/library"]],"断网也能用本地模型完成问答；能说清量化与显存的关系。"],
-["vLLM 小模型部署一次","aux",["在 WSL2/Linux 里装 vLLM，起一个小模型 OpenAI 兼容服务（2小时；跑不通则云 GPU 短租替代）","curl 调通接口，观察显存与启动日志（45分钟）","简单并发测试：同时发 5/10 个请求记录延迟（60分钟）","笔记：vLLM 与 Ollama 的定位差异（吞吐 vs 易用）（30分钟）"],[["vLLM 官方文档","https://docs.vllm.ai/"]],"vLLM 服务能被应用调用；有一组并发延迟数据；能讲清两者取舍。"],
+["vLLM 小模型部署一次","aux",["在 WSL2/Linux 里装 vLLM，起一个小模型 OpenAI 兼容服务（2小时；跑不通则云 GPU 短租替代）","curl 调通接口，再把应用的 base_url 指向 vLLM 真问一次（模型层抽象在第 36 天已做），观察显存与启动日志（45分钟）","简单并发测试：同时发 5/10 个请求记录延迟（60分钟）","笔记：vLLM 与 Ollama 的定位差异（吞吐 vs 易用）（30分钟）"],[["vLLM 官方文档","https://docs.vllm.ai/"]],"vLLM 服务能被应用调用；有一组并发延迟数据；能讲清两者取舍。"],
 ["Compose 全栈与 CI 流水线","aux",["Compose 编排应用+向量库+（可选）Ollama，加数据卷与健康检查（2小时）","GitHub Actions：push 时自动跑测试与构建镜像（90分钟）","故意提交一个失败测试验证流水线会拦住（30分钟）","更新 README 的一键启动说明（30分钟）"],[["Docker Compose 文档","https://docs.docker.com/compose/"],["GitHub Actions 文档","https://docs.github.com/zh/actions"]],"新机器一条命令起全栈；每次 push 自动测试，红了能定位。"],
-["云服务器部署","aux",["租一台入门云服务器（预算内，用完释放），SSH 密钥登录、防火墙只开必要端口（60分钟）","用 Compose 部署全栈，Nginx 反向代理到域名或 IP（2小时）","配置 HTTPS 概念与证书（有域名则 Let's Encrypt，无域名记录步骤）（45分钟）","把公网演示地址写进 README，手机流量验证可访问（30分钟）"],[["Nginx 官方文档","https://nginx.org/en/docs/"],["Let's Encrypt 文档","https://letsencrypt.org/zh-cn/docs/"]],"公网能打开演示并完成问答；服务器只暴露必要端口。"],
+["云服务器部署","aux",["租一台入门云服务器（预算内，用完释放），SSH 密钥登录、防火墙只开必要端口（60分钟）","用 Compose 部署全栈（云端改用云 API，入门云服务器跑不动 Ollama；在服务器上重建 .env，Embedding 用 API 版注意计费、本地版预留下载模型的时间），Nginx 反向代理到域名或 IP（2小时）","配置 HTTPS 概念与证书（有域名则 Let's Encrypt，无域名记录步骤）（45分钟）","把公网演示地址写进 README，手机流量验证可访问（30分钟）"],[["Nginx 官方文档","https://nginx.org/en/docs/"],["Let's Encrypt 文档","https://letsencrypt.org/zh-cn/docs/"]],"公网能打开演示并完成问答；服务器只暴露必要端口。"],
 ["Prometheus + Grafana 监控","aux",["给应用暴露 /metrics：请求量、错误率、延迟分位数、token 用量（90分钟）","Compose 加 Prometheus + Grafana，导入或自建看板（90分钟）","配一条告警规则（如错误率超阈值）并触发验证（45分钟）","截图看板存入 docs/（15分钟）"],[["Prometheus 官方文档","https://prometheus.io/docs/"],["Grafana 官方文档","https://grafana.com/docs/grafana/latest/"]],"看板能实时看到请求与错误；告警能被触发并收到。"],
 ["并发压测与报告","aux",["用 Locust 或 k6 写压测脚本：问答接口混合流量（75分钟）","跑并发 1/5/10/20，记录延迟、吞吐、错误率（90分钟）","定位瓶颈：模型生成、检索、还是应用本身（60分钟）","写压测报告进 docs/，含环境与结论（45分钟）"],[["Locust 官方文档","https://docs.locust.io/"],["k6 官方文档","https://grafana.com/docs/k6/latest/"]],"有完整压测表与瓶颈结论；能回答「能扛多少并发、为什么」。"],
-["K8s 一次真实部署与故障演练","aux",["用 kind/minikube 建本地集群，写 Deployment/Service/ConfigMap 部署应用（2小时）","演练：删 Pod 看自愈、改错镜像看回滚、停模型服务看告警与日志定位（90分钟）","写第一次故障复盘（删 Pod 自愈）：现象→定位→恢复→改进（30分钟）","写第二次故障复盘（改错镜像回滚）并把 YAML 与两份复盘提交仓库（45分钟，可延后：超载时移到第 43 天与文档定稿合并做）"],[["Kubernetes 官方文档","https://kubernetes.io/zh-cn/docs/"],["kind 官方站","https://kind.sigs.k8s.io/"]],"能在 K8s 部署、回滚应用；第一次故障复盘完整，第二次复盘可延后到第 43 天与文档定稿合并补齐。"],
+["K8s 一次真实部署与故障演练","aux",["用 kind/minikube 建本地集群，写 Deployment/Service/ConfigMap 部署应用（本地镜像先 kind load docker-image 导入并设 imagePullPolicy: Never，API Key 用 Secret 不要放 ConfigMap）（2小时）","演练：删 Pod 看自愈、改错镜像看回滚、停模型服务看告警与日志定位（90分钟）","写第一次故障复盘（删 Pod 自愈）：现象→定位→恢复→改进（30分钟）","写第二次故障复盘（改错镜像回滚）并把 YAML 与两份复盘提交仓库（45分钟，可延后：超载时移到第 43 天与文档定稿合并做）"],[["Kubernetes 官方文档","https://kubernetes.io/zh-cn/docs/"],["kind 官方站","https://kind.sigs.k8s.io/"]],"能在 K8s 部署、回滚应用；第一次故障复盘完整，第二次复盘可延后到第 43 天与文档定稿合并补齐。"],
 ["文档与项目故事定稿","main",["README 终稿：问题、方案、架构、数据、部署、压测、复盘链接（2小时）","写项目讲稿：3 分钟版与 10 分钟版各一份（90分钟）","整理演示视频与截图，确保链接可访问（45分钟）","清理仓库敏感信息与无用文件（30分钟）"],[["GitHub README 指南","https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"]],"项目故事有数字有取舍；所有链接点开可用。"],
 ["两版简历","main",["应用开发版：突出 RAG、接口、评估数据、工具调用（2小时）","运维版：突出部署、监控、压测、故障复盘、K8s（90分钟）","每条经历自查：环境、个人职责、量化结果齐全（45分钟）","用目标岗位关键词逐条对照修改（30分钟，可延后：超载时移到第 45 天投递前补）"],[["超级简历 WonderCV","https://www.wondercv.com/"],["GitHub README 指南","https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"],["国家大学生就业服务平台","https://www.ncss.cn/"]],"两版简历各一页、每条能被追问三层且答得出。"],
 ["模拟面试与开始投递","main",["按下方高频题自问自答录音，重点练 RAG 归因与故障排查（2小时）","整理投递名单：远程应用开发岗优先，建投递表（60分钟）","投出第一批 5–10 家并记录 JD 高频词（60分钟）","写 45 天总结：做到了什么、下一步补什么（30分钟）"],[["牛客网面经","https://www.nowcoder.com/"],["BOSS直聘","https://www.zhipin.com/"],["智联招聘","https://www.zhaopin.com/"],["国家大学生就业服务平台","https://www.ncss.cn/"]],"完成一轮模拟面试并复盘；第一批投递已发出，投递表在运转。"]
@@ -1079,6 +1113,7 @@ renderDays({visibilityOnly:true});
 };
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function scrollBehavior(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';}catch(e){return 'smooth';}}
+function scrollToEl(el,block){if(!el)return;var dist=Math.abs(el.getBoundingClientRect().top);var beh=(scrollBehavior()==='auto'||dist>window.innerHeight*2.5)?'auto':'smooth';el.scrollIntoView({behavior:beh,block:block||'start'});}
 var VIDEOS=[{"bvid": "BV1qW4y1a7fU", "page": 4, "match": "exact", "title": "黑马程序员 Python 零基础全套教程 · Python环境安装(Windows)", "author": "黑马程序员", "note": "先看环境安装；变量在16P、循环38P起、函数51P起，学过的内容倍速跳看。"}, {"bvid": "BV1qW4y1a7fU", "page": 63, "match": "exact", "title": "黑马程序员 Python 零基础全套教程 · 列表的定义语法", "author": "黑马程序员", "note": "列表63P起、字典75P起、文件读写86P起、JSON在100P，按任务顺序跳看。"}, {"bvid": "BV1UR4y1p7s6", "page": 1, "match": "exact", "title": "Python3的requests库使用教程", "author": "程序员宝库", "note": "看 requests 发请求与解析响应；异常/模块在黑马 Python 教程91–95P。"}, {"bvid": "BV1pW411A7a5", "page": 24, "match": "exact", "title": "尚硅谷 Git与GitHub基础全套教程 · 分支概述", "author": "尚硅谷", "note": "分支24–26P（含冲突解决）、GitHub远程库30P起。"}, {"bvid": "BV1nW411L7xm", "page": 23, "match": "exact", "title": "黑马程序员 Linux入门到精通 · 指令和选项", "author": "黑马程序员", "note": "基础指令23P起、权限66P起、网络命令76P、Nginx在106P。"}, {"bvid": "BV1S7411R7kF", "page": 1, "match": "exact", "title": "90分钟搞定Web基础：网络协议，HTTP，Web服务器", "author": "麦叔编程", "note": "整集看完约1.5小时，预算已按 90 分钟计入今天总量；1.5 倍速约 60 分钟看完，省下的时间给健康检查脚本。"}, {"bvid": "BV1a14y1j7ep", "page": 1, "match": "exact", "title": "linux crontab命令 linux如何设置定时任务、计划任务？", "author": "一码界", "note": "短视频看完就动手给健康检查脚本设定时任务。"}, {"bvid": "BV1zV2QBtE39", "page": 3, "match": "exact", "title": "黑马程序员 FastAPI从入门到实战 · 第一个FastAPI程序", "author": "黑马程序员", "note": "3P起步、路由4P、路径/查询参数5–7P。"}, {"bvid": "BV1zV2QBtE39", "page": 8, "match": "exact", "title": "黑马程序员 FastAPI从入门到实战 · 请求体参数", "author": "黑马程序员", "note": "请求体8–9P、响应10P起、异常处理14P、中间件15P。"}, {"bvid": "BV1yjz5BLEoY", "page": 3, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · 代码调用云端的大模型", "author": "黑马程序员", "note": "视频以一家云模型为例；你用自己填的 API 空位替换地址/模型/Key，环境变量保护 Key 看4P。"}, {"bvid": "BV1yjz5BLEoY", "page": 9, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · OpenAI库的流式输出模式", "author": "黑马程序员", "note": "先看流式调用，再把同样的逐块返回搬进你的 FastAPI 接口。"}, {"bvid": "BV1yjz5BLEoY", "page": 11, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · 大模型prompt工程指南", "author": "黑马程序员", "note": "提示词11–12P、JSON数据格式14P、信息抽取15P，对应结构化输出。"}, {"bvid": "BV1Ls411n7mx", "page": 22, "match": "exact", "title": "尚硅谷 Docker迅速入门 · Dockerfile是什么", "author": "尚硅谷", "note": "镜像命令13P、容器命令14–15P、Dockerfile22P起。"}, {"bvid": "BV1gr4y1U7CY", "page": 78, "match": "exact", "title": "尚硅谷 Docker实战教程 · compose是什么能干嘛", "author": "尚硅谷", "note": "Compose概念78–80P、编排服务84–86P。"}, {"bvid": "BV1yjz5BLEoY", "page": 19, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · RAG介绍", "author": "黑马程序员", "note": "RAG全景19P；文档加载39–42P（CSV/JSON/Text/PDF）。"}, {"bvid": "BV1SJM16vEzB", "page": 1, "match": "exact", "title": "RAG 中的文档切分 Chunk 应该怎么做？", "author": "安逸_i", "note": "短视频讲清切分原则，看完用自己的文档对比三种 chunk 大小。"}, {"bvid": "BV1oNv8BPE2m", "page": 1, "match": "exact", "title": "15分钟弄懂Token和Embedding -- 详解LLM与RAG的数据处理机制", "author": "隔壁的程序员老王", "note": "概念先行；向量与余弦相似度也可看黑马RAG教程20–21P。"}, {"bvid": "BV1otokBpENn", "page": 33, "match": "exact", "title": "大模型RAG知识库搭建系统教程 · 向量数据库chromadb详解", "author": "AI应用开发-", "note": "Chroma 入库与检索看这一P，嵌入模型在31P。"}, {"bvid": "BV1yjz5BLEoY", "page": 44, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · 基于向量检索构建提示词", "author": "黑马程序员", "note": "检索片段拼进 Prompt 的核心一P；引用与拒答按任务自己加约束。"}, {"bvid": "BV1yjz5BLEoY", "page": 47, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · RAG项目-文本上传WEB服务", "author": "黑马程序员", "note": "上传服务47P、知识库更新49P、在线检索51–52P。"}, {"bvid": "BV1hMMuzEEVe", "page": 16, "match": "exact", "title": "零基础玩转RAG · RAG指标评估", "author": "大模型RAG教程", "note": "先懂评估指标，再手写20题测试集跑基线。"}, {"bvid": "BV1hMMuzEEVe", "page": 8, "match": "exact", "title": "零基础玩转RAG · 关键字搜索", "author": "大模型RAG教程", "note": "关键词检索原理看这一P；与向量结果融合排序按任务实现。"}, {"bvid": "BV1HANyzoESa", "page": 1, "match": "exact", "title": "ReRank与Embedding模型的区别，RAG该如何选择他们的模型？", "author": "Agent产品经理", "note": "讲清重排与向量模型分工，看完接 rerank 做前后对比。"}, {"bvid": "BV1Jz421Q7Lw", "page": 1, "match": "exact", "title": "如何利用RAGAs评估RAG系统的好坏", "author": "果粒奶优有果粒", "note": "RAGAS 实操；自己的 Recall@k/引用正确率脚本也要写。"}, {"bvid": "BV1iCG169EoH", "page": 1, "match": "exact", "title": "面试官：在多轮对话 RAG 中用户说「那它还有什么优势」系统如何准确检索？", "author": "图灵AI大模型", "note": "短视频正对多轮指代问题；查询改写按任务用模型实现并用测试集验证。"}, {"bvid": "BV1Qv42167ZU", "page": 1, "match": "exact", "title": "大模型Function calling技术详解 | 大模型自动调用外部工具API方法详解", "author": "九天Hector", "note": "整集看工具调用机制，再给应用加一个工具。"}, {"bvid": "BV14rMk69Egw", "page": 1, "match": "exact", "title": "你的Agent遭到Prompt注入攻击，工程上到底怎么防？", "author": "Agent开发入门", "note": "轻量弹性日视频：注入防御看完做恶意文档测试，余力补漏。"}, {"bvid": "BV1otokBpENn", "page": 11, "match": "sub", "title": "大模型RAG知识库搭建系统教程 · RAG检索优化上", "author": "AI应用开发-", "note": "今天是写优化报告、冻结功能，无完全对题视频；用检索优化两P（11–12P）复盘你的改动清单。"}, {"bvid": "BV1zV2QBtE39", "page": 31, "match": "sub", "title": "黑马程序员 FastAPI从入门到实战 · 头条项目-工程结构", "author": "黑马程序员", "note": "今天是自己项目架构定型；借这个真实项目的工程结构与模块化路由（31–32P）对照整理。"}, {"bvid": "BV1yjz5BLEoY", "page": 54, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · RAG项目-聊天页面开发", "author": "黑马程序员", "note": "聊天页54P；流式显示与引用展开按任务在原生 HTML/JS 里实现。"}, {"bvid": "BV1yjz5BLEoY", "page": 53, "match": "exact", "title": "黑马程序员大模型RAG与Agent项目实战 · RAG项目-历史会话记录功能的实现", "author": "黑马程序员", "note": "历史会话53P；存储用 SQLite 按任务落地。"}, {"bvid": "BV1PP4y187Wr", "page": 1, "match": "exact", "title": "你不知道的logging日志处理", "author": "武沛齐讲技术", "note": "logging 体系看这一集，再给应用加结构化日志与请求ID。"}, {"bvid": "BV14i4y1c7Jo", "page": 2, "match": "exact", "title": "Pytest自动化测试框架 · 快速上手", "author": "码尚教育软件测试官方", "note": "快速上手2P、用例规则4P、接口测试用例14P。"}, {"bvid": "BV1434y1o74Q", "page": 1, "match": "sub", "title": "Fetch API - JavaScript前端Web工程师", "author": "技术蛋老师", "note": "今天是体验打磨与边界处理，无对题视频；用 Fetch 复习前端请求与错误处理，逐项修别扭点。"}, {"bvid": "BV1Y5411W7j4", "page": 1, "match": "exact", "title": "教你写README.md——GitHub标记语言教程", "author": "大翔_Arcxiang", "note": "看完把 README 定稿、录演示、打 v1.0 标签。"}, {"bvid": "BV1qfPQzBEYR", "page": 2, "match": "exact", "title": "Ollama保姆级教程 · Ollama下载及安装", "author": "大模型观察员", "note": "安装2P、支持的模型3P；拉模型后用 nvidia-smi 看显存。"}, {"bvid": "BV1DiKHeJECw", "page": 1, "match": "exact", "title": "基于vLLM本地部署企业级DeepSeek-R1，30分钟手把手教学", "author": "AI大模型吱吱", "note": "跟着部署一次小模型；跑不通按计划换云GPU并留记录。"}, {"bvid": "BV1aT421y7Ar", "page": 1, "match": "exact", "title": "GitHub Actions工作流自动化的入门核心", "author": "技术蛋老师", "note": "看完给仓库加 push 自动测试的流水线。"}, {"bvid": "BV1F5411J7vK", "page": 1, "match": "exact", "title": "狂神说Nginx最新教程通俗易懂，40分钟搞定", "author": "遇见狂神说", "note": "Nginx 反向代理看这一集，再部署到云服务器。"}, {"bvid": "BV1HT4y1Z7vR", "page": 10, "match": "exact", "title": "尚硅谷 Prometheus+Grafana监控告警系统 · Grafana安装及配置数据源", "author": "尚硅谷", "note": "Prometheus安装5P、PromQL8P、Grafana10–12P、告警16P。"}, {"bvid": "BV11o4y1R7YL", "page": 1, "match": "exact", "title": "Locust性能测试场景设计及分布式压测", "author": "但问智能", "note": "看压测场景设计，再跑并发1/5/10/20出报告。"}, {"bvid": "BV1Qv41167ck", "page": 22, "match": "exact", "title": "黑马程序员K8S全套教程 · 实战入门-Deployment", "author": "黑马Java", "note": "Deployment22P、Service23P、版本回退51P、ConfigMap78P。"}, {"bvid": "BV1qp411f7aA", "page": 1, "match": "sub", "title": "如何写好 github 的 readme ?", "author": "服役蛋饭", "note": "今天是文档与项目故事定稿；用这集检查 README 是否讲清问题、方案与数据。"}, {"bvid": "BV1kq4y1e79W", "page": 1, "match": "exact", "title": "校招不会写简历？手把手教你怎么写简历（计算机专业）", "author": "香菜不香还很臭", "note": "看完写应用开发版与运维版两份简历。"}, {"bvid": "BV1HEXMBoESV", "page": 1, "match": "sub", "title": "25届13-24k大模型应用开发面试经历", "author": "WaVel柒柒", "note": "今天是模拟面试与投递；用真实面试经历对照下方高频题自问自答。"}];
 /* 预计观看分钟为规划估算（按必看范围计），不是视频总时长；超预算时先跳「可跳看」部分 */
 var VIDEO_WATCH=[[30, "环境安装 + 变量/循环/函数里不熟的部分", "已会的语法段落直接跳过或 2 倍速"], [35, "列表、字典、文件读写、JSON 四段", "元组/集合细节可跳看，用到再查"], [25, "requests 发请求与解析响应", "异常/模块只看不熟的部分"], [30, "分支、冲突解决、远程仓库三段", "基础命令已会可跳看"], [35, "基础指令、权限、网络命令", "Nginx 段落只看启动与配置位置"], [90, "整集约 90 分钟：协议、HTTP、Web 服务器主线（预算按原速 90 分钟计，1.5 倍速约 60 分钟看完）", "已懂的网络基础段落 2 倍速或跳过"], [15, "crontab 写法与生效验证", "无，短视频看完即动手"], [25, "第一个程序、路由、路径/查询参数", "安装段落跳看"], [30, "请求体、响应、异常处理、中间件", "其余参数类型用到再查"], [30, "代码调用云端模型 + 环境变量保护 Key", "与你所选服务商无关的段落跳看"], [20, "流式输出模式一节", "无"], [30, "提示词指南 + JSON 格式 + 信息抽取", "无"], [30, "镜像/容器命令 + Dockerfile", "仓库推送段落可跳看"], [25, "Compose 概念 + 编排服务", "无"], [30, "RAG 介绍 + 文档加载四段", "无"], [20, "切分原则整集", "无"], [20, "Token 与 Embedding 概念整集", "数学推导段落可倍速"], [25, "Chroma 入库与检索一节", "嵌入模型段落与昨天重复可跳看"], [20, "向量检索构建提示词一节", "无"], [30, "上传服务、知识库更新、在线检索", "页面样式段落跳看"], [25, "RAG 指标评估一节", "无"], [20, "关键字搜索原理一节", "无"], [20, "Rerank 与 Embedding 分工整集", "无"], [25, "RAGAS 实操主线", "指标公式细节可跳看，脚本里再查"], [15, "多轮指代处理短视频", "无"], [35, "工具调用机制主线", "与你所选模型无关的示例跳看"], [25, "Prompt 注入防御主线", "无"], [25, "检索优化两节（复盘用）", "已做过的优化段落倍速"], [25, "工程结构与模块化路由", "业务功能段落跳看"], [25, "聊天页面开发一节", "样式细节跳看"], [20, "历史会话实现一节", "无"], [30, "logging 体系主线", "冷门 Handler 段落跳看"], [25, "快速上手、用例规则、接口测试用例", "报告插件段落跳看"], [25, "Fetch 请求与错误处理", "已会部分倍速"], [20, "README 写法主线", "Markdown 语法细节跳看"], [20, "安装 + 模型选择", "无"], [35, "部署步骤主线（倍速跟做）", "原理讲解段落可跳看"], [25, "Actions 工作流核心", "无"], [30, "Nginx 反向代理主线", "负载均衡等进阶段落跳看"], [35, "Prometheus 安装、PromQL、Grafana、告警", "其余导出器段落跳看"], [25, "压测场景设计主线", "分布式压测段落可跳看"], [35, "Deployment、Service、回滚、ConfigMap", "其余资源类型跳看"], [15, "README 检查要点", "无"], [25, "简历结构与项目经历写法", "无"], [25, "真实面试经历对照高频题", "与你方向无关的段落跳看"]];
@@ -1271,7 +1306,9 @@ function showSaveAlert(html){
   if(io)io.textContent='⚠ 保存失败：进度没能写入浏览器本地存储，请立刻点「导出进度」存一份 JSON 备份。';
 }
 function hideSaveAlert(){var el=document.getElementById('saveAlert');if(el&&!el.hidden){el.hidden=true;el.innerHTML='';}
-  var bar=document.getElementById('saveBar');if(bar)bar.hidden=true;}
+  var bar=document.getElementById('saveBar');if(bar)bar.hidden=true;
+  var io=document.getElementById('ioMsg');
+  if(io&&io.textContent.indexOf('⚠ 保存失败：进度没能写入')===0)io.textContent='✓ 保存已恢复，进度正在正常写入本浏览器。';}
 var storeLoadFailed=false;
 var storeDeletedElsewhere=false;
 var lastKnownRaw=null;
@@ -1435,7 +1472,7 @@ function flushPendingSave(){
 }
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushPendingSave();else checkDayRollover();});
 window.addEventListener('focus',checkDayRollover);
-var lastSeenToday=null;
+var lastSeenToday=todayStr();
 function checkDayRollover(){
   var t=todayStr();
   if(lastSeenToday==null){lastSeenToday=t;return;}
@@ -1469,7 +1506,7 @@ window.addEventListener('storage',function(e){
     storeDeletedElsewhere=true;
     if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
     var hasLocal=false;
-    try{hasLocal=Object.keys(store.tasks).length+Object.keys(store.pass).length+Object.keys(store.notes).length>0||Object.keys(dirtyText).length>0;}catch(err){}
+    try{hasLocal=storeHasProgress(store)||store.startDateConfirmed||Object.keys(dirtyText).length>0;}catch(err){}
     if(hasLocal)unsavedChanges=true;
     showSaveAlert('<b>⚠ 本站进度已在别处被清除：</b>为避免本页把已删除的数据写回，已暂停保存。请先「导出进度」留底，再刷新页面。');
     return;
@@ -1539,9 +1576,9 @@ function safeEvidenceUrl(ev){
 
 function taskMinutes(t){var m=t.match(/（(\d+(?:\.\d+)?)(小时|分钟)/);if(!m)return 30;return m[2]==='小时'?Math.round(parseFloat(m[1])*60):parseInt(m[1],10);}
 function dayTaskMinutes(i){return DAYS[i][2].reduce(function(a,t){return a+taskMinutes(t);},0);}
-var FORCE_DELAY={'19-3':1,'29-3':1,'41-3':1,'43-3':1,'27-3':1,'44-3':1};
+var FORCE_DELAY={'19-3':1,'29-3':1,'41-3':1,'43-3':1,'27-3':1,'44-3':1,'13-1':1};
 /* 显式核心标记：关键词猜测会误标（如第45天「整理投递名单」、第28天优化报告），这些任务写死为核心 */
-var FORCE_CORE={'27-0':1,'27-1':1,'27-2':1,'34-2':1,'43-0':1,'43-1':1,'44-0':1,'44-1':1,'44-2':1};
+var FORCE_CORE={'27-0':1,'27-1':1,'27-2':1,'34-2':1,'43-0':1,'43-1':1,'44-0':1,'44-1':1,'44-2':1,'5-3':1,'11-2':1,'13-2':1,'14-2':1,'20-1':1,'26-2':1,'34-0':1,'36-2':1,'37-2':1,'40-1':1};
 var OVERLOAD_NOTES={
 19:'当天总量约 315 分钟，超出 5 小时的部分已移走：「处理重复上传、大文件、空文件等边界（30分钟）」标为<b>可延后</b>，移到第 21 天做评估前补。今天只做核心任务 + 视频约 285 分钟，在 5 小时内；可延后项没做不影响今天验收，但补之前别忘了它。',
 29:'当天总量约 310 分钟，超出 5 小时的部分已移走：「手机宽度下检查布局不溢出（30分钟）」标为<b>可延后</b>，移到第 31 天补。今天只做核心任务 + 视频约 280 分钟，在 5 小时内。',
@@ -1671,7 +1708,7 @@ function renderToday(){
   else{var dt=dayDate(diff);el.innerHTML='<b>今天是第 '+(diff+1)+' 天</b>（'+dt.m+'月'+dt.d+'日 '+dt.w+'）：'+esc(DAYS[diff][0])+(BUFFER[diff+1]?'（轻量弹性日）':'')+'。点「继续学习」或在下方逐日计划里打开今天。';}
 }
 function gotoDay(i){
-  if(i<0){document.getElementById('apply').scrollIntoView({behavior:scrollBehavior()});return;}
+  if(i<0){var ap=document.getElementById('apply');scrollToEl(ap);var ah=ap.querySelector('h2');if(ah){ah.setAttribute('tabindex','-1');try{ah.focus({preventScroll:true});}catch(e){}}return;}
   openDays[i]=1;
   /* 不改用户的搜索/阶段筛选：目标被过滤掉时只把这一天单独显示出来，下次改筛选时自动恢复 */
   forceShow[i]=1;
@@ -1682,7 +1719,7 @@ function gotoDay(i){
     if(btn){btn.setAttribute('aria-expanded','true');
       btn.setAttribute('aria-label',dayToggleLabel(i,true));}
     try{history.replaceState(null,'','#day-'+(i+1));}catch(err){}
-    el.scrollIntoView({behavior:scrollBehavior(),block:'start'});
+    scrollToEl(el,'start');
     if(btn){try{btn.focus({preventScroll:true});}catch(err){btn.focus();}}
     updateVideoBar();}
 }
@@ -1873,8 +1910,9 @@ function showExerciseFallback(i,msg,title){
 /* 练习只在 Web Worker 里运行：死循环时主线程可 terminate 掉它，页面不冻、草稿不丢；
    第三方运行环境与练习代码都接触不到页面 DOM 与 localStorage 里的 API 设置。
    Worker 不可用（极旧浏览器）时不退回主线程，改走本地运行办法。 */
-var pyWorker=null,pyWorkerReady=false,pyWorkerPromise=null,pyRunBusy=false,pyRunToken=0;
+var pyWorker=null,pyWorkerReady=false,pyWorkerPromise=null,pyRunBusy=false,pyRunToken=0,pyWorkerGen=0;
 function terminatePyWorker(){
+  pyWorkerGen++; /* 作废在途加载链：旧链完成时直接终止，不覆盖新 Worker */
   if(pyWorker){try{pyWorker.terminate();}catch(e){}}
   pyWorker=null;pyWorkerReady=false;pyWorkerPromise=null;
 }
@@ -1887,7 +1925,7 @@ function createPyWorker(src,idx,total,onStatus){
     var timer=setTimeout(function(){bad(new Error(src.name+' 超时'));},PYODIDE_SOURCE_TIMEOUT_MS);
     if(onStatus)onStatus('正在加载 Python 运行环境（首次需下载约十几 MB）：尝试第 '+(idx+1)+' / '+total+' 个下载源 '+src.name+'，最多等 '+(PYODIDE_SOURCE_TIMEOUT_MS/1000)+' 秒…');
     try{
-      worker=new Worker('py-worker.js?v=10');
+      worker=new Worker('py-worker.js?v=25');
     }catch(e){
       var ue=new Error('浏览器不支持 Worker');ue.unsupported=true;bad(ue);return;
     }
@@ -1906,19 +1944,22 @@ function ensurePyWorker(onStatus){
     if(onStatus)onStatus('Python 运行环境正在加载中（依次尝试多个下载源），请稍等，不要重复点…');
     return pyWorkerPromise;
   }
+  var myGen=pyWorkerGen;
   var chain=Promise.reject(new Error('start')),lastErr=null;
   PYODIDE_SOURCES.forEach(function(src,idx){
     chain=chain.catch(function(e){
+      if(myGen!==pyWorkerGen)throw new Error('运行环境加载已被取消');
       if(e&&(e.unsupported||e.workerLoad))throw e;
       return createPyWorker(src,idx,PYODIDE_SOURCES.length,onStatus);
     });
   });
   pyWorkerPromise=chain.then(function(worker){
+    if(myGen!==pyWorkerGen){try{worker.terminate();}catch(e){}throw new Error('运行环境加载已被取消');}
     pyWorker=worker;pyWorkerReady=true;
     if(onStatus)onStatus('Python 运行环境已就绪，正在运行并判题（超过 10 秒会自动停止）…');
     return worker;
   },function(e){
-    pyWorkerPromise=null;
+    if(myGen===pyWorkerGen)pyWorkerPromise=null;
     if(e&&(e.unsupported||e.workerLoad))throw e;
     throw new Error('4 个下载源都没能加载 Python 运行环境（多半是当前网络连不上这些 CDN，或浏览器拦截了下载）。');
   });
@@ -1926,7 +1967,7 @@ function ensurePyWorker(onStatus){
 }
 function runExercise(i){
   var res=document.getElementById('exres-'+i),out=document.getElementById('exout-'+i);
-  var fb=document.getElementById('exfb-'+i); if(fb)fb.hidden=true;
+  var fb=document.getElementById('exfb-'+i);
   var code=document.getElementById('excode-'+i).value;
   flushPendingSave();
   var wrote=code.split('\n').some(function(line){var t=line.trim();
@@ -1939,6 +1980,7 @@ function runExercise(i){
     res.textContent='已有一道练习正在运行，等它结束或超时停止后再运行。';
     res.className='exresult bad'; return;
   }
+  if(fb)fb.hidden=true;
   pyRunBusy=true;
   var token=++pyRunToken;
   var runBtn=document.querySelector('[data-run="'+i+'"]');
@@ -1946,7 +1988,7 @@ function runExercise(i){
   function restoreBtn(){if(token!==pyRunToken)return;pyRunBusy=false;if(runBtn){runBtn.disabled=false;runBtn.textContent='▶ 运行并判题';}}
   res.textContent=pyWorkerReady?'运行中（超过 10 秒会自动停止）…':'加载 Python 运行环境中（首次依次尝试 4 个下载源，最长约 80 秒）…';res.className='exresult';
   ensurePyWorker(function(t){if(token===pyRunToken){res.textContent=t;res.className='exresult';}}).then(function(worker){
-    if(token!==pyRunToken){terminatePyWorker();return;}
+    if(token!==pyRunToken){if(worker===pyWorker)terminatePyWorker();else{try{worker.terminate();}catch(e){}}return;}
     var finished=false;
     var timer=setTimeout(function(){
       if(finished||token!==pyRunToken)return;finished=true;
@@ -1974,7 +2016,7 @@ function runExercise(i){
     worker.postMessage({type:'run',code:code,test:EXERCISES[i].test});
   }).catch(function(e){
     if(token!==pyRunToken)return;
-    if(e&&e.workerLoad){res.textContent='✕ 练习线程文件没加载出来，见下方本地办法';res.className='exresult bad';restoreBtn();showExerciseFallback(i,'站内判题需要本站的 py-worker.js 文件：如果你把 index.html 单独另存到了本地，请把 py-worker.js 放到同一文件夹，或直接用在线版学习；在线打开仍出现这个提示，可能是网络或浏览器扩展拦截了该文件，换个网络/关掉拦截扩展再重试。');return;}
+    if(e&&e.workerLoad){res.textContent='✕ 练习线程文件没加载出来，见下方本地办法';res.className='exresult bad';restoreBtn();showExerciseFallback(i,location.protocol==='file:'?'你现在是用本地文件（file://）打开本页：Chrome 等浏览器会拦截本地文件启动独立线程（Worker），py-worker.js 放对了也起不来，不是文件位置的问题。请改用在线版学习，或在本文件夹起一个本地静态服务器（如 python -m http.server）后用 http://localhost 打开，或用下方办法复制到本地 Python 判题。':'站内判题需要本站的 py-worker.js 文件：如果你把 index.html 单独另存到了本地，请把 py-worker.js 放到同一文件夹并通过本地静态服务器打开，或直接用在线版学习；在线打开仍出现这个提示，可能是网络或浏览器扩展拦截了该文件，换个网络/关掉拦截扩展再重试。');return;}
     if(e&&e.unsupported){res.textContent='✕ 当前浏览器不支持独立线程运行，见下方本地办法';res.className='exresult bad';restoreBtn();showExerciseFallback(i,'为保护你保存在本页的 API 设置与学习进度，练习只在独立线程（Worker）里运行，不在页面主线程里加载第三方运行环境。当前浏览器不支持 Worker，请换新版 Chrome / Edge / Safari，或用下面的本地运行办法判题。','当前浏览器不支持站内运行。');return;}
     res.textContent='✕ 环境加载失败，见下方办法';res.className='exresult bad';restoreBtn();
     showExerciseFallback(i,e.message);
@@ -2037,6 +2079,7 @@ return '<button type="button" class="r-'+r[0]+'" data-rate="'+i+'-'+r[0]+'" aria
 '<div class="notebox"><h4>今日笔记 / 卡点（自动保存到本浏览器） <span class="charcount" data-countfor="note-'+i+'"></span></h4>'+
 '<textarea data-note="'+i+'" rows="3" aria-label="第'+(i+1)+'天今日笔记" placeholder="学完写三行：今天搞懂了什么、卡在哪、明天先补什么…">'+esc(store.notes[i]||'')+'</textarea></div>'+
 helpHTML(i)+
+'<div class="btnrow daynextrow">'+(i<44?'<button type="button" data-nextday="'+(i+1)+'">打开下一天（第 '+(i+2)+' 天）→</button>':'<button type="button" data-nextday="-1">去投递策略 →</button>')+'<button type="button" data-todayhome="1">回今日学习</button></div>'+
 '</div></div>';
 });
 document.getElementById('dayList').innerHTML=html;
@@ -2102,7 +2145,8 @@ var wk=weekOf(i);
 var buf=!!BUFFER[i+1];
 var v=VIDEOS[i];
 var ex=EXERCISES[i],cmd=COMMANDS[i];
-var hay=('第'+(i+1)+'天 day'+(i+1)+' '+day[0]+' '+LINE[day[1]]+' '+day[2].join(' ')+' '+day[3].map(function(r){return r[0];}).join(' ')+' '+day[4]+' '+(store.notes[i]||'')+' '+(store.evidence[i]||'')+' '+(store.drafts[i]||'')+' '+(v?v.title+' '+v.author+' '+v.note:'')+' '+(ex?ex.q:'')+' '+(cmd?cmd.cmd+' '+cmd.note:'')+(buf?' 轻量弹性日 缓冲日 补漏 复盘':'')+(MILESTONE[i+1]?' 里程碑 证据 '+MILESTONE[i+1]:'')).toLowerCase();
+var hay='';
+if(terms.length){var dtS=dayDate(i);hay=('第'+(i+1)+'天 day'+(i+1)+' '+day[0]+' '+LINE[day[1]]+' '+day[2].join(' ')+' '+day[3].map(function(r){return r[0];}).join(' ')+' '+day[4]+' '+(store.notes[i]||'')+' '+(store.evidence[i]||'')+' '+(store.drafts[i]||'')+' '+(v?v.title+' '+v.author+' '+v.note:'')+' '+(ex?ex.q:'')+' '+(cmd?cmd.cmd+' '+cmd.note:'')+(buf?' 轻量弹性日 缓冲日 补漏 复盘':'')+(MILESTONE[i+1]?' 里程碑 证据 '+MILESTONE[i+1]:'')+' '+(store.pass[i]?'已验收':'未验收')+' '+(store.rating[i]?('自评'+({red:'红 没过关',yellow:'黄 勉强',green:'绿 过关'}[store.rating[i]])):'未自评')+' '+dtS.full+' '+dtS.m+'月'+dtS.d+'日 '+dtS.m+'/'+dtS.d).toLowerCase();}
 var match=(curWeek<0||wk===curWeek)&&terms.every(function(t){return hay.indexOf(t)>=0;});
 var show=match||!!forceShow[i];
 if(match){count++;}
@@ -2280,6 +2324,10 @@ document.getElementById('dayList').addEventListener('keydown',function(e){
   }
 });
 document.getElementById('dayList').addEventListener('click',function(e){
+  var nb=e.target.closest?e.target.closest('[data-nextday]'):null;
+  if(nb){gotoDay(parseInt(nb.dataset.nextday,10));return;}
+  var hb=e.target.closest?e.target.closest('[data-todayhome]'):null;
+  if(hb){var ck=document.getElementById('cockpit');scrollToEl(ck);try{ck.focus({preventScroll:true});}catch(e){}return;}
   var b=e.target.closest('button'); if(!b) return;
   if(b.dataset.daytoggle!==undefined&&b.dataset.daytoggle!==''){
     var di=parseInt(b.dataset.daytoggle,10);
@@ -2374,7 +2422,7 @@ document.getElementById('dayList').addEventListener('click',function(e){
       stack.pop();
       uta.value=saved.code;
       var _pd=store.drafts[ui];
-      if(saved.hadDraft)store.drafts[ui]=saved.code;else delete store.drafts[ui];
+      if(saved.code)store.drafts[ui]=saved.code;else delete store.drafts[ui];
       markDirty('drafts',ui,_pd);
       persistStore();
       if(curIsOwn){
@@ -2397,7 +2445,7 @@ document.getElementById('dayList').addEventListener('click',function(e){
   else if(b.dataset.copycode!==undefined&&b.dataset.copycode!==''){
     var xi=parseInt(b.dataset.copycode,10);
     var xcode=document.getElementById('excode-'+xi).value;
-    var xmsg=document.getElementById('exfbmsg-'+xi)||document.getElementById('exres-'+xi);
+    var xfb=document.getElementById('exfb-'+xi);var xmsg=(xfb&&!xfb.hidden&&document.getElementById('exfbmsg-'+xi))||document.getElementById('exres-'+xi);
     copyText(xcode+'\n\n# ===== 以下为判题测试（本地运行看到「判题通过」即全部通过）=====\n'+EXERCISES[xi].test,
       xmsg,'✓ 已复制：粘贴到本地 .py 文件运行，看到「判题通过」即通过');
   }
@@ -2411,8 +2459,12 @@ document.getElementById('dayList').addEventListener('click',function(e){
   }
   else if(b.dataset.help!==undefined&&b.dataset.help!==''){
     var hi=parseInt(b.dataset.help,10),ta=document.getElementById('helptext-'+hi);
-    if(!ta.hidden&&ta.value.trim()&&ta.value!==helpTemplate(hi)&&
-       !window.confirm('提问框里已有你填写的内容，重新生成模板会覆盖它。确定覆盖吗？'))return;
+    if(!ta.hidden&&ta.value.trim()&&ta.value!==helpTemplate(hi)&&b.dataset.arm!=='1'){
+      b.dataset.arm='1';var helpOrig=b.textContent;b.textContent='提问框已有内容，再点一次确认覆盖';
+      b.classList.add('armconfirm');
+      setTimeout(function(){if(b.dataset.arm==='1'){b.dataset.arm='';b.textContent=helpOrig;b.classList.remove('armconfirm');}},30000);
+      return;}
+    b.dataset.arm='';b.classList.remove('armconfirm');
     ta.hidden=false;ta.value=helpTemplate(hi);ta.focus();
     document.getElementById('helpmsg-'+hi).textContent='把报错和已尝试的方法填进去，再点复制。';
   }
@@ -2455,15 +2507,15 @@ function renderCockpitExtras(){
         (left>0?'<b>还差 '+left+' 天未验收</b>（第一个未验收是第 '+fi.firstGap+' 天）——从这一天起按核心任务优先逐天补验收（里程碑日补证据），补完再集中投递，不要带着未验收的天去面试。':'全部验收通过，去投递策略集中投递。')+gapNote(fi);
     }else{
       box.style.display='';
-      var should=diff+1,behind=should-fi.frontier;
+      var should=diff+1,behind=Math.max(0,diff-fi.frontier);
       var remedy='';
       if(behind<=0)remedy='进度跟得上（甚至超前）。余力用来打磨里程碑证据和自评为黄/红的天，不要提前跳天赶进度。';
-      else if(behind<=2){var nextBuf=[1,8,17,27].filter(function(d){return d>fi.frontier;})[0];
-        remedy='补救：今天先用 30 分钟补最近未验收天的核心任务，再学今天的；视频只看必看范围，可延后任务往后放。'+(nextBuf?'到下一个轻量弹性日（第 '+nextBuf+' 天）把缺口清掉。':'后面没有轻量弹性日了，用每天的 30 分钟保底版和可延后项的时间把缺口逐步清掉，不要跳验收。');}
+      else if(behind<=2){var nextBuf=[1,8,17,27].filter(function(d){return d>=diff+1;})[0];
+        remedy='补救：今天先用 30 分钟补最近未验收天的核心任务，再学今天的；视频只看必看范围，可延后任务往后放。'+(nextBuf?(nextBuf===diff+1?'今天就是轻量弹性日，先用它把缺口清掉。':'到下一个轻量弹性日（第 '+nextBuf+' 天）把缺口清掉。'):'后面没有轻量弹性日了，用每天的 30 分钟保底版和可延后项的时间把缺口逐步清掉，不要跳验收。');}
       else if(behind<=5)remedy='补救：接下来每天先补 1 天的欠账核心任务 + 当天核心任务，可延后项和视频可跳看部分全部砍掉；状态差就用每张卡片的 30 分钟保底版保住不断档。验收不要省，里程碑日的证据也不要省。';
       else remedy='补救：先停下赶新课，用 2–3 天只补欠账的核心任务与验收（视频只看必看范围倍速），把落后压到 3 天以内再恢复正常节奏；实在补不完就把开始日期往后平移（下方设置），诚实重排比假装跟上强。';
       box.className='behindbox'+(behind>5?' bad':behind>0?' warn':'');
-      box.innerHTML='<b>应学到第 '+should+' 天</b>（按开始日期 '+startDateStr+'）· <b>连续验收进度到第 '+fi.frontier+' 天</b>'+(fi.firstGap?'（第一个未验收：第 '+fi.firstGap+' 天）':'')+' · 已验收总计 '+passed+' 天 · '+
+      box.innerHTML='<b>今天是第 '+should+' 天</b>（按开始日期 '+startDateStr+'，今天之前的应已验收）· <b>连续验收进度到第 '+fi.frontier+' 天</b>'+(fi.firstGap?'（第一个未验收：第 '+fi.firstGap+' 天）':'')+' · 已验收总计 '+passed+' 天 · '+
         (behind>0?'<b>落后 '+behind+' 天</b>（按连续进度算，跳着验收后面的天不抵消）。':'<b>没有落后</b>。')+gapNote(fi)+'<br>'+remedy;
     }
   }
@@ -2508,7 +2560,9 @@ function applyStartDate(v,msg){
   var startSavedOk=saveStore();
   if(startSavedOk)writeUiState({startConfirmed:1,startUnconfirmed:null,startChoiceDone:1});
   renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();
-  document.getElementById('ioMsg').textContent=startSavedOk?(msg||('✓ 已按 '+v+' 重新排 45 天（到 '+fmtDate(dateOfDay(44))+'），原有进度保留。')):('⚠ 开始日期已按 '+v+' 排好，但没能写入浏览器本地存储（见上方红色报警）：刷新后可能回到之前的日期，请立刻点「导出进度」备份，或换普通窗口重新设置。');
+  var sdDiff=Math.round((Date.parse(v+'T00:00:00Z')-Date.parse(todayStr()+'T00:00:00Z'))/86400000);
+  var sdWarn=(sdDiff<-90||sdDiff>74)?' ⚠ 这个日期距今很远，确认年份没选错（不影响使用，改对了重新选一次即可）。':'';
+  document.getElementById('ioMsg').textContent=startSavedOk?((msg||('✓ 已按 '+v+' 重新排 45 天（到 '+fmtDate(dateOfDay(44))+'），原有进度保留。'))+sdWarn):('⚠ 开始日期已按 '+v+' 排好，但没能写入浏览器本地存储（见上方红色报警）：刷新后可能回到之前的日期，请立刻点「导出进度」备份，或换普通窗口重新设置。');
 }
 document.getElementById('startDate').addEventListener('input',function(){this.dataset.dirty='1';});
 document.getElementById('startSave').onclick=function(){
@@ -2806,7 +2860,7 @@ function downloadProgressBackup(prefix){
     progressCopy.startDate=null;progressCopy.startDateConfirmed=false;progressCopy.startDateUpdatedAt=0;
   }
   progressCopy.lastExport=exportedAt;
-  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v18',exportedAt:exportedAt,progress:progressCopy};
+  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v25',exportedAt:exportedAt,progress:progressCopy};
   var _now=new Date(),_pad=function(n){return (n<10?'0':'')+n;};
   var name=(prefix||'ai45-progress-')+todayStr().replace(/-/g,'')+'-'+_pad(_now.getHours())+_pad(_now.getMinutes())+_pad(_now.getSeconds())+'.json';
   var ok=downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name);
@@ -2834,14 +2888,16 @@ function importCleanStats(p,norm){
   var dropped=0,truncated=0;
   ['tasks','pass','pre','video','checkins','review','rating'].forEach(function(k){
     if(isPlainObj(p[k]))Object.keys(p[k]).forEach(function(key){
-      if(norm[k][key]===undefined)dropped++;});});
+      var bv=p[k][key];
+      if(bv===false||bv===0||bv==='0'||bv===null||bv==='')return; /* 良性旧格式空值不算非法 */
+      if(norm[k][canonKey(key)]===undefined)dropped++;});});
   var limits={notes:20000,drafts:20000,evidence:2000};
   Object.keys(limits).forEach(function(k){
     if(isPlainObj(p[k]))Object.keys(p[k]).forEach(function(key){
       var v=p[k][key];
       /* 空笔记/空证据只是没写，不算非法内容，不计入丢弃提示 */
       if(v===''&&/^\d{1,2}$/.test(key)&&+key<=44)return;
-      if(typeof v!=='string'||norm[k][key]===undefined)dropped++;
+      if(typeof v!=='string'||norm[k][canonKey(key)]===undefined)dropped++;
       else if(v.length>limits[k])truncated++;});});
   return {dropped:dropped,truncated:truncated};
 }
@@ -2908,7 +2964,7 @@ document.getElementById('importFile').addEventListener('change',function(){
     if(myImportSeq!==importSeq)return; /* 读取期间已重置/导入，旧文件预览作废 */
     try{
       var data;
-      try{data=JSON.parse(reader.result);}
+      try{data=JSON.parse(String(reader.result).replace(/^\uFEFF/,''));}
       catch(parseErr){throw new Error('文件不是合法 JSON（可能已损坏、被截断，或选错了文件）。');}
       if(!isPlainObj(data))throw new Error('文件内容不是进度对象（可能选错了文件）。');
       if(data.app!==undefined&&data.app!=='ai45-learning')throw new Error('这个文件是给「'+String(data.app).slice(0,40)+'」的，不是本网站的进度备份。');
@@ -2977,6 +3033,8 @@ function clearTransientState(){
   exUndo={};openDays={};forceShow={};
   /* 清搜索与阶段筛选、待确认导入预览：旧状态的过滤/预览不残留到新进度上 */
   var searchEl=document.getElementById('daySearch');if(searchEl)searchEl.value='';
+  var scb=document.getElementById('searchClearBtn');if(scb)scb.hidden=true;
+  document.querySelectorAll('[data-help]').forEach(function(el){el.dataset.arm='';el.classList.remove('armconfirm');el.textContent='生成提问模板';});
   curWeek=-1;
   document.querySelectorAll('#weekFilters button').forEach(function(x){
     var on=parseInt(x.dataset.w,10)===-1;
@@ -3120,14 +3178,16 @@ function loadApi(){
     return {base:b,stripped:stripped};
   }
   function envText(withKey){
-    return 'LLM_BASE_URL='+envVal(baseEl.value)+
+    return 'LLM_BASE_URL='+envVal(normalizeBase(baseEl.value).base)+
       '\nLLM_MODEL='+envVal(modelEl.value)+
       '\nLLM_API_KEY='+(withKey?envVal(keyEl.value):'（只写在你本地 .env 里）');
   }
   function refreshSnippet(){document.getElementById('envSnippet').textContent=envText(false);}
   refreshSnippet();
+  var apiDirty=false;
   [baseEl,modelEl,keyEl].forEach(function(el){
     el.addEventListener('input',function(){
+      apiDirty=true;apiTestSeq++;
       if(typeof apiTestArmedFor!=='undefined'&&apiTestArmedFor){
         apiTestArmedFor='';
         if(apiTestArmTimer)clearTimeout(apiTestArmTimer);
@@ -3138,25 +3198,30 @@ function loadApi(){
   });
   window.addEventListener('storage',function(e){
     if(e.key!==API_KEY&&e.key!==null)return;
+    apiTestSeq++; /* 别处同步/清除后，在途测试的旧结果不得覆盖新提示 */
     if(!e.newValue){
-      baseEl.value='';modelEl.value='';keyEl.value='';keyEl.type='password';
+      if(apiDirty&&(baseEl.value||modelEl.value||keyEl.value)){
+        document.getElementById('apiMsg').textContent='API 设置已在另一个标签页清除；你本页未保存的填写已保留，点「保存到本浏览器」将重新写入，不想保留就点「清除」。';
+        return;
+      }
+      baseEl.value='';modelEl.value='';keyEl.value='';keyEl.type='password';apiDirty=false;
       var tg0=document.getElementById('apiToggleKey');tg0.textContent='显示 Key';tg0.setAttribute('aria-pressed','false');
       refreshSnippet();
       document.getElementById('apiMsg').textContent='API 设置已在另一个标签页清除，本页填写框已同步清空，避免旧 Key 被重新保存。';
       return;
     }
-    var editing=[baseEl,modelEl,keyEl].indexOf(document.activeElement)>=0;
-    if(editing){
-      document.getElementById('apiMsg').textContent='另一个标签页更新了 API 设置；你正在本页编辑，未被覆盖。你点「保存到本浏览器」后以本页填写为准。';
+    var fresh=loadApi();
+    if(apiDirty&&(baseEl.value!==(fresh.base||'')||modelEl.value!==(fresh.model||'')||keyEl.value!==(fresh.key||''))){
+      document.getElementById('apiMsg').textContent='另一个标签页更新了 API 设置；你本页有未保存的填写，未被覆盖。你点「保存到本浏览器」后以本页填写为准。';
       return;
     }
-    var fresh=loadApi();
+    apiDirty=false;
     baseEl.value=fresh.base||'';modelEl.value=fresh.model||'';keyEl.value=fresh.key||'';
     refreshSnippet();
     document.getElementById('apiMsg').textContent='已同步另一个标签页保存的 API 设置。';
   });
   if(apiLoadFailed)document.getElementById('apiMsg').textContent='⚠ 之前保存的 API 设置读取失败（浏览器限制或数据损坏），上方按空白显示。重新填写保存即可；保存也失败时先复制 .env 存到本地。';
-  document.getElementById('apiSave').onclick=function(){
+  document.getElementById('apiSave').onclick=function(){apiTestSeq++;
     var nb=normalizeBase(baseEl.value);
     var v={base:nb.base,model:cleanField(modelEl.value),key:cleanField(keyEl.value)};
     var msgEl=document.getElementById('apiMsg');
@@ -3192,17 +3257,17 @@ function loadApi(){
           httpWarn='这是本机 localhost 的 http 地址，仅适合本地调试。';
       }catch(e){}
     }
-    try{localStorage.setItem(API_KEY,JSON.stringify(v));
+    try{localStorage.setItem(API_KEY,JSON.stringify(v));apiDirty=false;
       document.getElementById('apiMsg').textContent='✓ 已保存到本浏览器。'+(nb.stripped?'检测到你把完整接口路径填进了 base_url，已自动去掉末尾的 '+nb.stripped+'，保存为 '+nb.base+'。':'')+httpWarn+'写代码时把它们放进 .env，不要提交到 GitHub。';
     }catch(e){
       document.getElementById('apiMsg').textContent='✕ 保存失败：浏览器没能写入本地存储（无痕模式或空间满）。这次填写关掉页面就没了，请先点「复制 .env 内容」存到你本地 .env，再换普通窗口重试。';
     }
     refreshSnippet();
   };
-  document.getElementById('apiClear').onclick=function(){
+  document.getElementById('apiClear').onclick=function(){apiTestSeq++;
     var cleared=true;
     try{localStorage.removeItem(API_KEY);}catch(e){cleared=false;}
-    baseEl.value='';modelEl.value='';keyEl.value='';
+    baseEl.value='';modelEl.value='';keyEl.value='';apiDirty=false;
     keyEl.type='password';
     var tg=document.getElementById('apiToggleKey');
     tg.textContent='显示 Key';tg.setAttribute('aria-pressed','false');
@@ -3230,9 +3295,19 @@ function loadApi(){
     if(document.visibilityState==='hidden')hideApiKey();
   });
   document.getElementById('apiCopyEnv').onclick=function(){
-    copyText(envText(true),document.getElementById('apiMsg'),'✓ .env 内容已复制（含 Key，只粘贴到你本地 .env，别发给别人；粘贴完请复制一段无关文字清掉剪贴板）');
+    var msgEl=document.getElementById('apiMsg');
+    var nb3=normalizeBase(baseEl.value);
+    var ck=cleanField(keyEl.value),cm=cleanField(modelEl.value);
+    if(nb3.base.length>500||cm.length>200||ck.length>1000){msgEl.textContent='✕ 没有复制：填写内容过长，多半是粘贴错了内容，请检查后再复制。';return;}
+    if(/\s/.test(ck)){msgEl.textContent='✕ 没有复制：API Key 中间含有空格或换行，多半是复制时带进了多余内容，请重新复制完整的 Key。';return;}
+    if(nb3.base){var pu3=null;try{pu3=new URL(nb3.base);}catch(e){}
+      if(!pu3||(pu3.protocol!=='https:'&&pu3.protocol!=='http:')||pu3.username||pu3.password||pu3.search||pu3.hash){
+        msgEl.textContent='✕ 没有复制：接口地址不合法或带账号密码/查询参数/# 片段，只填形如 https://api.example.com/v1 的地址。';return;}}
+    if(nb3.stripped)baseEl.value=nb3.base;
+    refreshSnippet();
+    copyText(envText(true),msgEl,'✓ .env 内容已复制（含 Key，只粘贴到你本地 .env，别发给别人；粘贴完请复制一段无关文字清掉剪贴板）'+(nb3.stripped?' 已自动去掉 base_url 末尾的 '+nb3.stripped+'。':''));
   };
-  var apiTestArmedFor='',apiTestArmTimer=null;
+  var apiTestArmedFor='',apiTestArmTimer=null,apiTestSeq=0;
   document.getElementById('apiTest').onclick=function(){
     var msg=document.getElementById('apiMsg');
     var nb2=normalizeBase(baseEl.value);
@@ -3269,6 +3344,8 @@ function loadApi(){
     }
     apiTestArmedFor='';
     if(apiTestArmTimer)clearTimeout(apiTestArmTimer);
+    var myTestSeq=++apiTestSeq;
+    var testBtn=document.getElementById('apiTest');testBtn.disabled=true;
     msg.textContent='正在向 '+url.host+' 测试连接（GET '+base+'/models）…';
     var headers={};
     if(keyEl.value.trim())headers['Authorization']='Bearer '+keyEl.value.trim();
@@ -3277,6 +3354,8 @@ function loadApi(){
     fetch(base+'/models',{method:'GET',headers:headers,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',signal:ctrl?ctrl.signal:undefined})
       .then(function(r){
         if(timer)clearTimeout(timer);
+        testBtn.disabled=false;
+        if(myTestSeq!==apiTestSeq)return;
         if(r.ok)msg.textContent='✓ 连接成功（主机 '+url.host+'，HTTP '+r.status+'）：地址与 Key 至少能通过 /models 校验。模型名是否可用还要在第 10 天的 /chat 里实测。';
         else if(r.status===401||r.status===403)msg.textContent='✕ 已连到 '+url.host+' 但鉴权失败（HTTP '+r.status+'）：检查 Key 是否填对、是否过期。';
         else if(r.status===404)msg.textContent='✕ '+url.host+' 返回 404：base_url 可能不对，确认是否以 /v1 结尾、该服务商是否支持 /models。';
@@ -3284,6 +3363,8 @@ function loadApi(){
       })
       .catch(function(e){
         if(timer)clearTimeout(timer);
+        testBtn.disabled=false;
+        if(myTestSeq!==apiTestSeq)return;
         msg.textContent='✕ 浏览器里没连通 '+url.host+'（'+(e&&e.name==='AbortError'?'超时 10 秒':'网络错误或服务商不允许浏览器跨域 CORS')+'）。这不一定是 Key 错：很多服务商只允许后端调用，第 10 天在 Python 里测才算数；也可以先检查地址拼写与网络。';
       });
   };
@@ -3293,9 +3374,12 @@ var printOpenedDetails=[];
 window.addEventListener('beforeprint',function(){
   /* 打印不带 API 设置：打印样式已隐藏整个 API 区，这里再把 Key 输入框强制恢复密文 */
   var ak=document.getElementById('apiKey');if(ak)ak.type='password';
+  var atg=document.getElementById('apiToggleKey');if(atg){atg.textContent='显示 Key';atg.setAttribute('aria-pressed','false');}
   printOpenedDetails=[];
-  document.querySelectorAll('details:not([open])').forEach(function(d){printOpenedDetails.push(d);
-    if(d.id==='guide'&&window.__setGuideOpen)window.__setGuideOpen(true);
+  document.querySelectorAll('details:not([open])').forEach(function(d){
+    if(d.id==='guide'||d.classList.contains('historyfold'))return; /* 说明与版本历史不自动展开打印，用户已展开才打 */
+    printOpenedDetails.push(d);
+    if(false){}
     else if(d.id==='precheckFold'&&typeof setPrecheckOpen==='function')setPrecheckOpen(true);
     else d.open=true;});
   var more=document.getElementById('cockpitMore');
@@ -3335,10 +3419,10 @@ window.addEventListener('afterprint',function(){
     done();
     applyStartDate(todayStr(),'✓ 已从今天（'+todayStr()+'）开始排 45 天。先做下方环境预检，然后点「继续学习」进第 1 天。');
     var cb=document.getElementById('continueBtn');
-    if(cb){try{cb.focus({preventScroll:true});}catch(e){}}
+    if(cb){cb.scrollIntoView({behavior:scrollBehavior(),block:'center'});try{cb.focus({preventScroll:true});}catch(e){}}
   };
   document.getElementById('choicePick').onclick=function(){
-    box.hidden=true;writeUiState({startUnconfirmed:1});renderToday();
+    done();writeUiState({startUnconfirmed:1});renderToday();
     var more=document.getElementById('cockpitMore');
     if(more&&!more.classList.contains('open'))document.getElementById('cockpitMoreBtn').click();
     var sd=document.getElementById('startDate');
@@ -3348,7 +3432,7 @@ window.addEventListener('afterprint',function(){
   document.getElementById('choicePreview').onclick=function(){
     done();writeUiState({startUnconfirmed:1});renderToday();renderCockpitExtras();
     document.getElementById('ioMsg').textContent='先预览没问题：开始日期未确认，暂时按滚动示例日期展示（不会被存成你的开始日期，打勾也不会自动确认），想正式开始时在「备份与设置」里改成你的日期即可，预览时打的勾也会保留。';
-    var guideEl=document.getElementById('guide');
+    var guideEl=document.getElementById('daily')||document.getElementById('guide');
     guideEl.scrollIntoView({behavior:scrollBehavior()});
     var sum=guideEl.querySelector('summary');
     if(sum){try{sum.focus({preventScroll:true});}catch(e){}}
@@ -3360,9 +3444,9 @@ renderDays();
 openFromHash();
 
 var ROLES=[
-["AI 应用开发 / 大模型应用开发实习","RAG 知识库、智能客服、Agent、AI 工具。主线目标，远程机会相对多，发挥人工智能专业背景。","本计划主线（第 8–35 天）","★★★ 主攻","good"],
-["AI 运维 / 模型部署实施实习","部署模型与 AI 服务、监控、排障。辅线目标，线下机会更多。","本计划辅线（第 36–42 天）","★★★ 辅攻","good"],
-["AI 运维（泛称，中小/集成商）","部署 Dify/RAGFlow/Ollama/vLLM、Linux+Docker、巡检排障、POC 交付。","国安信息、费米宇宙、苏州三环","★★★ 最现实（1–3 年岗）","good"],
+["AI 应用开发 / 大模型应用开发实习","RAG 知识库、智能客服、Agent、AI 工具。主线目标（远程优先为示例前提，主线岗位未做样本调研），发挥人工智能专业背景。","本计划主线（第 8–35 天 + 43–45 天收尾投递）","★★★ 主攻","good"],
+["AI 运维 / 模型部署实施实习","部署模型与 AI 服务、监控、排障。辅线目标，线下机会更多。","本计划辅线共 10 天（集中在第 36–42 天）","★★★ 辅攻","good"],
+["AI 运维（泛称，中小/集成商）","部署 Dify/RAGFlow/Ollama/vLLM、Linux+Docker、巡检排障、POC 交付。","国安信息（1–3 年）及实习/助理岗样本","★★★ 最现实（1–3 年/实习岗）","good"],
 ["大模型运维 / 推理 SRE","vLLM/SGLang 生产运维、TTFT/TPOT、GPU 调度、CUDA OOM/NCCL/Xid。","腾讯大模型推理 SRE、北方华创","★ 需生产经验","no"],
 ["AI 平台运维 / AI Infra SRE","K8s/GPU 集群、模型网关、容量成本、SLO、oncall。","阿里云 AI Infra、字节 AML/Seed、金风、传音","★~★★","mid"],
 ["MLOps / LLMOps","模型全生命周期或大模型 API 延迟/Token/限流/成本/质量监控。","Michael Page 金融科技、腾讯混元","★★ 懂 API+RAG 可切助理","mid"],
@@ -3464,6 +3548,10 @@ b.classList.add('on');b.setAttribute('aria-pressed','true');renderJD(b.dataset.f
 })();
 
 var QA=[
+["用一分钟介绍你的项目（开场第一问）","按第 43 天定稿的故事讲：<b>问题</b>（知识库问答要带引用、可评估）→<b>方案</b>（文档切分、混合检索+重排、流式回答标注引用、一个工具调用功能）→<b>数据</b>（30 题测试集优化前后命中率/引用正确率）→<b>部署</b>（Docker Compose 一键启动、云部署、监控与压测报告）。最后落一句你投这个方向的原因，数字只报自己测过的。"],
+["工具调用 / Agent 你是怎么做的？","第 26 天的功能：模型按工具描述决定调哪个工具、传什么参数，服务端校验参数后执行、把结果回喂模型再生成回答。讲清三点：<b>工具描述怎么写</b>、<b>参数校验与超时</b>、<b>失败时怎么兜底</b>（重试/降级/明确告知）。不夸大成复杂 Agent 框架。"],
+["FastAPI 接口怎么设计？参数校验怎么做？","第 8–9 天的接口：Pydantic 模型定义请求/响应体，类型错误自动 422；统一错误响应格式 + 全局异常处理；流式接口用 StreamingResponse。讲一个具体接口的入参、出参、错误码，比背概念有力。"],
+["为什么投 AI 应用开发 / 运维方向？","用双线产出回答：主线有可演示的 RAG 应用与评估数据，辅线有部署、监控、压测、故障复盘证据；45 天每天有 GitHub 提交记录。落点是「能把模型做成可用服务并稳定跑起来」，正对应岗位的日常。"],
 ["RAG 回答不准，你怎么定位是检索还是生成的问题？","先看召回片段：<b>片段里没有答案</b>是检索问题（查切分、Embedding、top-k、混合检索权重）；<b>片段有答案但回答错</b>是生成问题（查 Prompt 约束、引用要求、模型能力）。用 30 题测试集量化：Recall@k 看检索，引用正确率与人工评分看生成——这是第 21、24 天你亲手做过的事，直接讲数据。"],
 ["chunk 大小怎么选？Embedding 模型换了要注意什么？","chunk 太小丢上下文、太大稀释相关性并浪费 token；用测试集对比不同大小的命中率再定，并保留重叠与元数据。<b>换 Embedding 模型必须重建全部索引</b>，新旧向量不在同一空间，不能混用。"],
 ["为什么要混合检索和重排序？代价是什么？","向量检索擅长语义、弱于专有名词与编号的精确匹配，BM25 正好互补，RRF 融合排序。重排序用 cross-encoder 对粗召回精排，精度更高但<b>增加延迟与算力</b>——讲你第 22–23 天测出的命中率与延迟变化。"],

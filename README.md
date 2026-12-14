@@ -8,7 +8,7 @@
 
 - 进度、笔记、练习草稿和 API 设置只保存在访问者自己浏览器的 localStorage 中，本页不上传、不需要注册。
 - 导出的进度 JSON 不含 API Key。换浏览器或设备前，先导出进度，再在新环境导入。
-- 站内视频来自 Bilibili 嵌入；Python 练习首次运行会从公共 CDN 下载 Pyodide，并在独立 Worker 中运行。单独下载 `index.html` 到本地打开时，判题需要 `py-worker.js` 与它放在同一文件夹。
+- 站内视频来自 Bilibili 嵌入；Python 练习首次运行会从公共 CDN 下载 Pyodide，并在独立 Worker 中运行。单独下载到本地时需 `py-worker.js` 与 `index.html` 同文件夹，并通过本地静态服务器（如 `python -m http.server`）打开；直接双击以 file:// 打开时 Chrome 等浏览器会拦截 Worker，站内判题起不来。
 - API 设置由使用者自行填写；请只填写自己信任的服务商地址，不要把 Key 提交到 GitHub 或发给他人。
 
 ## 维护方式
