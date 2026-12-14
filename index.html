@@ -363,7 +363,12 @@ section,.day,.cockpit,.apibox,.precheck{scroll-margin-top:72px}
 .passconfirm[hidden]{display:none}
 .passconfirm .btnrow{margin-top:8px}
 button.armconfirm{background:var(--warn);color:var(--warn-ink);border-color:var(--warn);font-weight:700}
-#precheckFold>summary{cursor:pointer;list-style:none}
+#precheckFold>summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center}
+.videohelp a,.notesum a,footer a{display:inline-flex;align-items:center;min-height:44px}
+input[type=text],input[type=url],input[type=password],input[type=search],input[type=date],textarea,select{border:1px solid color-mix(in srgb,var(--muted) 65%,transparent)}
+::placeholder{color:var(--muted);opacity:1}
+.day>button:focus-visible,.qa>button:focus-visible{outline-offset:-3px}
+@media (forced-colors:active){.calcell{border:1px solid CanvasText}.calcell.pass{outline:2px solid Highlight}.calcell.today{outline:3px double Highlight}nav a.active,.filters button.on{outline:2px solid Highlight}.progtrack{border:1px solid CanvasText}#progBar{background:Highlight}}
 #precheckFold>summary::-webkit-details-marker{display:none}
 #precheckFold>summary h2{display:inline}
 #precheckStatus{color:var(--accent-text);font-weight:700;font-size:14px;margin-left:10px}
@@ -492,10 +497,10 @@ body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-ins
 
 <div class="cockpit" id="cockpit" tabindex="-1">
 <h1>AI 应用开发与运维 45 天计划<span class="h1sub">今日学习</span></h1>
-<p class="versionline" title="版本 2026-12-14（第 11 版）">版本 2026-12-14（第 11 版）</p>
+<p class="versionline" title="版本 2026-12-14（第 12 版）">版本 2026-12-14（第 12 版）</p>
 <div class="savealert" id="saveAlert" role="alert" hidden></div>
 <div class="startchoice" id="startChoice" hidden>
-<p><b>第一次来？先选你的开始方式</b>（之后随时能在下方「备份与设置」里改开始日期，进度不丢）：</p>
+<p><b>第一次来？先选你的开始方式</b>（之后随时能在下方「备份与设置」里改开始日期，进度不丢）：</p><p class="minibadge">前提：需要一台能用终端的电脑（Windows 装 WSL2）、GitHub 与 B 站账号、每天约 4–5 小时。还没备齐就先「自选开始日期」或「先预览计划」，按下方「开始前环境预检」备好再开始。</p>
 <div class="btnrow">
 <button type="button" class="primary" id="choiceToday">从今天开始学</button>
 <button type="button" id="choicePick">自选开始日期</button>
@@ -512,6 +517,8 @@ body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-ins
 <button type="button" id="shareBtn">分享本站</button>
 </div>
 <div class="behindbox" id="behindBox"></div>
+<div class="importbox" id="importBox" hidden></div>
+<p id="ioMsg" aria-live="polite" tabindex="-1"></p>
 <div class="cockpitmore" id="cockpitMore">
 <button type="button" class="cockpitmorebtn" id="cockpitMoreBtn" aria-expanded="false" aria-controls="cockpitMoreBody"><span>备份与设置（导出 / 导入 / 日历提醒 / 开始日期 / 打卡日历）</span><span aria-hidden="true">▾</span></button>
 <div class="cockpitmorebody" id="cockpitMoreBody">
@@ -529,14 +536,12 @@ body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-ins
 <div class="calgrid" id="calGrid" role="group" aria-label="45天打卡日历"></div>
 <p class="callegend">绿色底 = 已验收；底部绿线 = 那个日历日期有学习打卡（勾任务/验收/视频/复盘/预检，或点「今日打卡」都会记在实际日期上；取消打勾不会删掉已记的打卡；提前学或补学时绿线落在实际学习日，未必与计划日对齐）；黄框 = 今天。点任意格子打开那一天。</p>
 </div></div>
-<div class="importbox" id="importBox" hidden></div>
-<p id="ioMsg" aria-live="polite" tabindex="-1"></p>
 <p class="ionote" id="ioNote"><b>进度保存在哪里：</b>打勾、笔记、草稿和 API 设置只保存在当前浏览器、当前打开方式下（localStorage），本页不会把它们上传，也不需要注册。<b>换浏览器、换设备、无痕窗口，或从本地文件改用公开链接（反之亦然），进度都不会自动跟随</b>——迁移前先「导出进度」，到新环境再「导入进度」。清浏览器数据也会清掉进度，重要节点记得导出备份。导出文件不含 API Key。第三方网络请求见使用说明「隐私与第三方网络请求」与页脚。</p>
 </div>
 
 <button type="button" id="backTop" aria-label="回到页面顶部" title="回到顶部">↑</button>
 <div id="saveBar" hidden><span id="saveBarText">⚠ 进度没能保存到浏览器，关掉页面会丢。</span><button type="button" id="saveBarExport">立即导出进度</button></div>
-<div id="videoBar" hidden><span id="videoBarText"></span><button type="button" class="primary" id="videoBarReturn">回到视频</button><button type="button" id="videoBarStop">停止播放</button></div>
+<div id="videoBar" hidden><span id="videoBarText" role="status"></span><button type="button" class="primary" id="videoBarReturn">回到视频</button><button type="button" id="videoBarStop">停止播放</button></div>
 <details class="guide" id="guide" open>
 <summary><h2>使用说明：每个按钮、每个界面干什么用</h2>（第一次用先看这里，点标题可折叠，折叠状态会被记住）</summary>
 <p class="gintro">一句话总览：这页就是学习网站本身。每天打开先看最上面的「今日学习」，点「继续学习」进当天卡片，看视频 → 做任务打勾 → 做练习 → 勾验收、点自评、写笔记（证据链接只在 14 个里程碑日填，日常不用）。所有打勾、笔记、草稿只存在当前浏览器、当前打开方式里，别人打开同一链接各存各的；换浏览器/设备/无痕窗口，或本地文件与公开链接之间切换，进度不会自动跟随，要靠导出/导入迁移。下面逐项说明每个能点的东西。</p>
@@ -561,9 +566,9 @@ body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-ins
 <li><b>今日打卡：</b>手动记一次今天学过。平时勾任务/验收/视频/复盘/预检都会自动打卡（记在实际日历日期上，取消打勾不会删打卡），这个按钮是给「今天只看了视频没打勾」这类情况补记的。写笔记、做自评、填证据、写代码草稿不会触发打卡。</li>
 <li><b>分享本站：</b>把本站链接发给想一起学的人。手机上优先唤起系统分享面板，不支持或分享失败的浏览器会自动复制链接。对方打开后是他们自己的空白进度，与你的互不影响；分享的只是网址，不含你的进度、笔记或 API 设置。</li>
 <li><b>回到顶部按钮（页面右下角 ↑，向下滚动一段后出现）：</b>点它平滑滚回首屏「今日学习」。顶部导航还会高亮你当前正在看的分区；不在输入框里打字时按键盘 <code>/</code> 可直接跳到逐日计划搜索框。</li>
-<li><b>重置进度：</b>清空全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评和打卡记录，从零开始（API 设置、开始日期、界面折叠偏好和上次导出记录保留）；第一次点击时还会显示上次导出备份的时间。防误触：要点两次，第一次点变成「再点一次确认清空」，4 秒不点自动失效；确认清空前会自动下载一份备份，并出现「撤销重置」可恢复（刷新页面后撤销失效，用自动下载的备份导入）；重置同时会清掉练习输出、提问模板、展开状态、搜索/阶段筛选、待确认的导入预览和正在播的视频；开始日期的确认状态保留（未确认仍是未确认，不会因重置被示例日期冒充）。重置后若已产生新进度再点撤销，会先二次确认并自动备份新进度，不会悄悄覆盖。</li>
+<li><b>重置进度：</b>清空全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评和打卡记录，从零开始（API 设置、开始日期、界面折叠偏好和上次导出记录保留）；第一次点击时还会显示上次导出备份的时间。防误触：要点两次，第一次点变成「再点一次确认清空」，30 秒不点自动失效；确认清空前会自动下载一份备份，并出现「撤销重置」可恢复（刷新页面后撤销失效，用自动下载的备份导入）；重置同时会清掉练习输出、提问模板、展开状态、搜索/阶段筛选、待确认的导入预览和正在播的视频；开始日期的确认状态保留（未确认仍是未确认，不会因重置被示例日期冒充）。重置后若已产生新进度再点撤销，会先二次确认并自动备份新进度，不会悄悄覆盖。</li>
 <li><b>我的开始日期 + 按这个日期排 45 天：</b>选你真正开始学的那天，点按钮后 45 天的日期、阶段范围、打卡日历全部平移，已有进度不丢。没确认开始日期前，页面按滚动示例日期（打开页面约一周后）排期预览，不算落后、也不会显示「已结束」，示例日期只展示、不保存为开始日期、导出时记为未确认；确认后就按你自己的日期算，之后日期不会随打开时间平移。</li>
-<li><b>从今天开始：</b>快捷按钮，把开始日期直接设成今天并重排 45 天。防误触同样要点两次确认，4 秒不点自动失效。</li>
+<li><b>从今天开始：</b>快捷按钮，把开始日期直接设成今天并重排 45 天。防误触同样要点两次确认，30 秒不点自动失效。</li>
 <li><b>打卡日历（45 个小格子）：</b>一格一天，点任意格子直接打开那一天。绿色底=已验收，底部绿线=那个日历日期有学习记录（提前学/补学时绿线落在实际学习日，可能和计划日错位），黄框=今天。标题旁显示连续打卡和累计打卡天数（按实际日期算）。</li>
 <li><b>红色保存报警（出现时）：</b>说明浏览器没能存下进度（无痕模式或空间满），这时页面底部会出现红色横幅，立刻点横幅里的「立即导出进度」（或上方「导出进度」）把文件存好，再换普通窗口导入恢复；保存恢复后横幅会自动消失；报警未消除时关闭页面会先弹确认，防止进度悄悄丢失。有进度后本页会向浏览器申请持久化存储（减少长期不用被自动回收的概率），个别浏览器可能弹一次授权询问，拒绝也不影响学习，只是更要勤导出备份。</li>
 <li><b>同时开两个标签页：</b>进度、开始日期（按最后修改时间）、API 设置和使用说明的折叠状态都会自动同步到另一个标签页；你正在某个输入框里打字时，同步不会覆盖你正在写的内容。但两边同时改同一处时，打勾类以同步到的状态为准，笔记/草稿/证据这类文本保留更长的一份（在一边删减变短，另一边的旧长文本可能把删掉的内容带回来），删除也可能被另一边的旧状态带回来。稳妥做法是只在一个标签页里学习，另一个只看不动。</li>
@@ -684,9 +689,9 @@ body:has(#saveBar:not([hidden])) #videoBar{bottom:calc(104px + env(safe-area-ins
 <h2>大模型 API 空位（自己填）</h2>
 <p>这里不预设任何一家。把你选的服务商接口地址、模型名和 Key 填进来，只保存在本浏览器，保存本身不发网络请求；写代码时复制到项目 <code>.env</code>，绝不提交 GitHub。别人打开这个网站，填的是他们自己的。<b>注意：Key 以明文保存在本浏览器 localStorage，同一浏览器资料的使用者、扩展和开发者工具都能读到；共享电脑不要保存，用完点「清除」。</b>点「测试连接」并二次确认后，浏览器会向你填写的主机发送请求（填了 Key 会带上 Key），只填你信任的服务商地址；非本机的明文 http 地址保存时会警告、测试时会拒绝发送 Key。</p>
 <div class="apigrid">
-<label>接口地址 base_url<input id="apiBase" type="url" inputmode="url" placeholder="https://…/v1" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-<label>模型名 model<input id="apiModel" type="text" placeholder="模型名" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-<label>API Key<input id="apiKey" type="password" placeholder="只存本浏览器" autocomplete="new-password" autocapitalize="off" spellcheck="false"></label>
+<label>接口地址 base_url<input id="apiBase" type="url" enterkeyhint="next" inputmode="url" placeholder="https://…/v1" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>模型名 model<input id="apiModel" type="text" enterkeyhint="next" placeholder="模型名" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>API Key<input id="apiKey" type="password" enterkeyhint="done" placeholder="只存本浏览器" autocomplete="new-password" autocapitalize="off" spellcheck="false"></label>
 </div>
 <div class="btnrow">
 <button type="button" id="apiSave">保存到本浏览器</button>
@@ -834,6 +839,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </section>
 
 <footer>
+<p style="margin:0 0 10px">版本 2026-12-14（第 12 版，定时检查第 4 轮，分支整改第二版，与第 11 版一起合并发布）：手机与无障碍优化——所有二次确认（重置、从今天开始、覆盖草稿、撤销重置、API 测试确认）的有效期从 4–10 秒统一延长到 30 秒，读屏和行动不便的用户来得及读完说明再确认；键盘焦点不再丢失：加载站内视频、阶段卡跳转、回到顶部、悬浮条停播、导入预览过期后焦点都落到合理位置；导出/导入等操作反馈移到「备份与设置」上方，手机上点完就能看见；首次开始方式下补前提说明（电脑终端、账号、每天 4–5 小时）；视频悬浮条与练习反馈加读屏播报；预检折叠标题与多处链接触控高度补到 44px 以上；输入框边框与占位文字对比增强，日卡/问答焦点框不再被裁；手机搜索/证据/API 输入框按回车收键盘或跳下一框；适配 Windows 高对比模式。不改变学习流程、进度格式与任何打勾数据。第 11 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 11 版，定时检查第 3 轮，分支整改第一版）：保存失败时页面底部出现红色横幅并带「立即导出进度」按钮，在逐日卡片里操作也能看见，不用回顶部找导出；导入预览打开后若当前进度又被改动（本页或另一个标签页），点合并/覆盖会先作废过期预览、要求重新选文件确认，不再按旧对比数字导入；补齐全部清除本地数据时的删除保护，旧标签页不会把已清除的进度与 API 设置写回；手机写 Python 代码框关闭自动大写与自动纠正；顶部导航高亮项自动滚入可见区；站内播放器加载成功后右上角浮层自动隐藏，不再全程遮挡画面；页脚学习资源链接数量与实际对齐（78 条、73 个唯一链接）。不改变学习流程、进度格式与任何打勾数据。第 10 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 10 版，定时检查第 2 轮，与第 9 版一起合并发布）：新增内容安全策略（CSP）：页面只允许本站内联脚本与样式、B 站播放器框架和你填写的 API 地址连接，外部脚本、插件对象、表单外发、页面基址劫持一律拦截；为此 Python 练习的独立线程拆为本站同源文件 py-worker.js（运行环境仍从公共 CDN 下载、仍在隔离线程里跑，接触不到进度与 API 设置）。注意：若你把 index.html 单独另存到本地打开，站内判题需要 py-worker.js 与它放在同一文件夹，否则会提示改用本地运行办法或在线版。保存失败（无痕/空间满）时关页面会先拦截确认，避免进度悄悄丢失；有进度后会向浏览器申请持久化存储，降低长期不用被自动回收的概率（浏览器不保证授予，重要进度仍请导出备份）。分享图改为 PNG 优先、本站 SVG 兜底，微信等平台分享更稳。另修：多标签文本合并说明与实际一致（笔记/草稿/证据保留更长的一份）、练习与提问框读屏标签带天数、API Key 框防密码管理器误填、视频悬浮条不再遮住页脚、404 页加安全策略与不收录标记。不改变学习流程、进度格式与任何打勾数据。第 9 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 9 版，定时检查第 1 轮，分支整改第一版，与第 10 版一起合并发布）：修复 7 张阶段卡片点击无反应（监听注册位置错误）；多标签清除进度后在本页导入/重置恢复，保存不再被误暂停；导入、重置、撤销重置、改开始日期、今日打卡在本地存储写入失败时不再误报成功，会明确提示先导出备份；打印/存 PDF 不再带出 API 设置区，Key 输入框打印前强制恢复密文；修复 45 个笔记框引导文字不显示；导入预览焦点落在预览框而非合并按钮，防误按回车；回到顶部按钮不可见时不再被键盘聚焦，跳过导航链接真正移交焦点；系统分享失败自动回退复制链接，中文输入法组词时按 / 不再误跳搜索；证据框与接口地址框补移动键盘优化；B 站播放器去掉 autoplay 权限。不改变学习流程、进度格式与任何打勾数据。第 8 版及更早的全部功能保留。</p>
@@ -999,8 +1005,20 @@ curWeek=k;forceShow={};
 wf.querySelectorAll('button').forEach(function(x){var on=parseInt(x.dataset.w,10)===k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');});
 renderDays();
 }
-function jumpWeek(k){document.getElementById('daySearch').value='';setWeek(k);document.getElementById('daily').scrollIntoView({behavior:scrollBehavior()});}
+function jumpWeek(k){document.getElementById('daySearch').value='';setWeek(k);var d=document.getElementById('daily');d.scrollIntoView({behavior:scrollBehavior()});
+  var h=d.querySelector('h2');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true});}catch(e){h.focus();}}}
 var searchTimer=null;
+document.getElementById('daySearch').addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();this.blur();}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'||e.isComposing)return;
+  var t=e.target;
+  if(t&&t.dataset&&t.dataset.evidence!==undefined&&t.dataset.evidence!==''){e.preventDefault();t.blur();}
+  else if(t&&t.id==='apiBase'){e.preventDefault();document.getElementById('apiModel').focus();}
+  else if(t&&t.id==='apiModel'){e.preventDefault();document.getElementById('apiKey').focus();}
+  else if(t&&t.id==='apiKey'){e.preventDefault();t.blur();}
+});
 document.getElementById('daySearch').addEventListener('input',function(){
   var clearBtn=document.getElementById('searchClearBtn');
   if(clearBtn)clearBtn.hidden=!this.value;
@@ -1578,7 +1596,9 @@ function scheduleVideoBar(){
 window.addEventListener('scroll',scheduleVideoBar,{passive:true});
 window.addEventListener('resize',scheduleVideoBar);
 document.getElementById('videoBarStop').onclick=function(){
-  if(activeVideoDay!==null)stopVideo(activeVideoDay);
+  if(activeVideoDay!==null){var d=activeVideoDay;stopVideo(d);
+    var t=document.querySelector('[data-daytoggle="'+d+'"]')||document.getElementById('day-'+d);
+    if(t){if(t.tagName!=='BUTTON')t.setAttribute('tabindex','-1');try{t.focus({preventScroll:true});}catch(e){t.focus();}}}
 };
 document.getElementById('videoBarReturn').onclick=function(){
   if(activeVideoDay===null)return;
@@ -1598,6 +1618,7 @@ function loadVideo(i){
   var link='https://www.bilibili.com/video/'+v.bvid+'?p='+page;
   if(box) box.classList.add('video-attempted');
   frame.classList.add('playing');
+  var focusWasInFrame=frame.contains(document.activeElement);
   frame.innerHTML='';
   var oldHelp=document.getElementById('vh-'+i); if(oldHelp) oldHelp.remove();
   var iframe=document.createElement('iframe');
@@ -1631,6 +1652,7 @@ function loadVideo(i){
   help.innerHTML='<span>播放器若一直空白、转圈或提示无法播放（手机常见）：</span><a href="'+link+'" target="_blank" rel="noopener noreferrer">在B站打开观看 ↗</a>'+
     '<button type="button" class="reloadbtn" data-videostop="'+i+'">停止站内播放</button>';
   frame.parentNode.insertBefore(help,frame.nextSibling);
+  if(focusWasInFrame){var stopB=help.querySelector('[data-videostop]');if(stopB)try{stopB.focus({preventScroll:true});}catch(e){stopB.focus();}}
   updateVideoBar();
   /* 不自动聚焦播放器，避免抢走键盘/读屏用户在加载按钮上的焦点 */
 }
@@ -1677,7 +1699,7 @@ function showExerciseFallback(i,msg,title){
   fb.innerHTML='<p><b>'+esc(title||'站内运行环境没加载出来。')+'</b>'+esc(msg)+'你的代码草稿已保存，不会丢。两个办法，任选其一：</p>'+
   '<div class="exrow" style="margin:6px 0"><button type="button" data-retryrun="'+i+'">↻ 重新加载环境并运行</button>'+
   '<button type="button" data-copycode="'+i+'">复制代码+判题测试（本地运行）</button>'+
-  '<span class="draftmsg" id="exfbmsg-'+i+'"></span></div>'+
+  '<span class="draftmsg" id="exfbmsg-'+i+'" aria-live="polite"></span></div>'+
   '<p><b>本地手动判题（最稳，不依赖网络）：</b></p><ol>'+
   '<li>点上面「复制代码+判题测试」，在你电脑上新建一个文件（如 day'+(i+1)+'.py），把复制的内容粘贴进去保存。</li>'+
   '<li>在终端运行 <code>python3 day'+(i+1)+'.py</code>（Windows 可能是 <code>python day'+(i+1)+'.py</code>）。</li>'+
@@ -2130,7 +2152,7 @@ document.getElementById('dayList').addEventListener('click',function(e){
     }
     var hasOwnWork=ta.value!==EXERCISES[j].starter&&ta.value!==EXERCISES[j].answer;
     if(hasOwnWork&&b.dataset.arm!=='1'){
-      /* 二次确认：第一次点只武装按钮，4 秒内再点才覆盖 */
+      /* 二次确认：第一次点只武装按钮，30 秒内再点才覆盖（给读屏/行动不便用户留足时间） */
       b.dataset.arm='1';
       var origText=b.textContent;
       b.textContent='再点一次确认覆盖我的草稿';
@@ -2138,7 +2160,7 @@ document.getElementById('dayList').addEventListener('click',function(e){
       resEl.textContent='⚠ 代码框里有你写的内容，'+(isAns?'看参考答案':'恢复模板')+'会覆盖它。再点一次按钮确认覆盖；覆盖后可用「撤销，恢复我的草稿」找回。';
       setTimeout(function(){
         if(b.dataset.arm==='1'){b.dataset.arm='';b.textContent=origText;b.classList.remove('armconfirm');}
-      },4000);
+      },30000);
       return;
     }
     b.dataset.arm='';b.classList.remove('armconfirm');
@@ -2318,11 +2340,11 @@ document.getElementById('startToday').onclick=function(){
   if(btn.dataset.arm!=='1'){
     btn.dataset.arm='1';btn.textContent='再点一次确认从今天开始';
     btn.classList.add('armconfirm');
-    msg.textContent='确认要把开始日期改成今天（'+todayStr()+'）吗？45 天日期会整体平移，应学/落后和打卡日历按新日期算，进度保留。4 秒内再点一次确认，不点自动取消。';
+    msg.textContent='确认要把开始日期改成今天（'+todayStr()+'）吗？45 天日期会整体平移，应学/落后和打卡日历按新日期算，进度保留。30 秒内再点一次确认，不点自动取消。';
     if(startTodayTimer)clearTimeout(startTodayTimer);
     startTodayTimer=setTimeout(function(){
       btn.dataset.arm='';btn.textContent='从今天开始';btn.classList.remove('armconfirm');
-    },4000);
+    },30000);
     return;
   }
   if(startTodayTimer)clearTimeout(startTodayTimer);
@@ -2570,7 +2592,7 @@ function downloadProgressBackup(prefix){
     progressCopy.startDate=null;progressCopy.startDateConfirmed=false;progressCopy.startDateUpdatedAt=0;
   }
   progressCopy.lastExport=exportedAt;
-  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v11',exportedAt:exportedAt,progress:progressCopy};
+  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v12',exportedAt:exportedAt,progress:progressCopy};
   var name=(prefix||'ai45-progress-')+todayStr().replace(/-/g,'')+'.json';
   var ok=downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name);
   var savedLocal=true;
@@ -2700,7 +2722,7 @@ document.getElementById('importFile').addEventListener('change',function(){
         '<button type="button" id="importCancel">取消</button></div>';
       document.getElementById('importCancel').onclick=function(){pendingImport=null;box.hidden=true;box.innerHTML='';document.getElementById('importBtn').focus();};
       document.getElementById('importOverwrite').onclick=function(){
-        if(storeFingerprint()!==pendingImportFingerprint){pendingImport=null;box.hidden=true;box.innerHTML='';document.getElementById('ioMsg').textContent='⚠ 预览打开后当前进度又变了（本页或另一个标签页改过），上面的对比数字已过期，这次没有导入。请重新选择备份文件看新的预览再确认。';return;}
+        if(storeFingerprint()!==pendingImportFingerprint){pendingImport=null;box.hidden=true;box.innerHTML='';var _iom=document.getElementById('ioMsg');_iom.textContent='⚠ 预览打开后当前进度又变了（本页或另一个标签页改过），上面的对比数字已过期，这次没有导入。请重新选择备份文件看新的预览再确认。';try{_iom.focus({preventScroll:true});}catch(e){}return;}
         var wasLoadFailed=storeLoadFailed;
         /* 读取失败时不下载空状态冒充备份 */
         var bk=wasLoadFailed?null:downloadProgressBackup('ai45-progress-before-import-');
@@ -2709,7 +2731,7 @@ document.getElementById('importFile').addEventListener('change',function(){
           (bk.ok?'覆盖前的当前进度已自动备份为 '+bk.name+'（请到下载列表确认），导错了可用它恢复。'+downloadEnvHint():'⚠ 覆盖前的自动备份下载被浏览器拒绝，旧进度已无法恢复。')));
       };
       document.getElementById('importMerge').onclick=function(){
-        if(storeFingerprint()!==pendingImportFingerprint){pendingImport=null;box.hidden=true;box.innerHTML='';document.getElementById('ioMsg').textContent='⚠ 预览打开后当前进度又变了（本页或另一个标签页改过），上面的对比数字已过期，这次没有导入。请重新选择备份文件看新的预览再确认。';return;}
+        if(storeFingerprint()!==pendingImportFingerprint){pendingImport=null;box.hidden=true;box.innerHTML='';var _iom=document.getElementById('ioMsg');_iom.textContent='⚠ 预览打开后当前进度又变了（本页或另一个标签页改过），上面的对比数字已过期，这次没有导入。请重新选择备份文件看新的预览再确认。';try{_iom.focus({preventScroll:true});}catch(e){}return;}
         var wasLoadFailed=storeLoadFailed;
         var bk=wasLoadFailed?null:downloadProgressBackup('ai45-progress-before-merge-');
         mergeStoreInto(store,pendingImport,true);
@@ -2776,12 +2798,12 @@ document.getElementById('resetBtn').onclick=function(){
     btn.dataset.arm='1';btn.textContent='再点一次确认清空全部进度';
     btn.classList.add('armconfirm');
     msg.textContent=storeLoadFailed?
-      '⚠ 特别警告：当前进度之前读取失败，页面显示的是空状态，浏览器里可能还存着读不出来的旧进度。现在重置会把那份旧数据一并覆盖、且无法自动备份（读不出来就备份不了），撤销也恢复不了它。建议先换普通窗口重新打开确认，或用已有备份导入；确认旧数据不要了，再在 4 秒内点一次清空。':
-      '清空范围：全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评、打卡记录都会删除；保留：API 设置、开始日期、界面折叠偏好、上次导出记录。上次触发导出：'+(store.lastExport?formatExportTime(store.lastExport):'从未导出')+'。确认清空前会自动下载一份备份，并可点「撤销重置」恢复。4 秒内再点一次确认，不点自动取消。';
+      '⚠ 特别警告：当前进度之前读取失败，页面显示的是空状态，浏览器里可能还存着读不出来的旧进度。现在重置会把那份旧数据一并覆盖、且无法自动备份（读不出来就备份不了），撤销也恢复不了它。建议先换普通窗口重新打开确认，或用已有备份导入；确认旧数据不要了，再在 30 秒内点一次清空。':
+      '清空范围：全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评、打卡记录都会删除；保留：API 设置、开始日期、界面折叠偏好、上次导出记录。上次触发导出：'+(store.lastExport?formatExportTime(store.lastExport):'从未导出')+'。确认清空前会自动下载一份备份，并可点「撤销重置」恢复。30 秒内再点一次确认，不点自动取消。';
     if(resetArmTimer)clearTimeout(resetArmTimer);
     resetArmTimer=setTimeout(function(){
       btn.dataset.arm='';btn.textContent='重置进度';btn.classList.remove('armconfirm');
-    },4000);
+    },30000);
     return;
   }
   if(resetArmTimer)clearTimeout(resetArmTimer);
@@ -2816,7 +2838,7 @@ document.getElementById('resetUndoBtn').onclick=function(){
     this.classList.add('armconfirm');
     document.getElementById('ioMsg').textContent='⚠ 重置之后你已经产生了新进度（打勾/笔记等）。撤销重置会用清空前的旧进度覆盖这些新进度；再点一次确认，覆盖前会先自动下载一份当前进度的备份。';
     var self=this;
-    setTimeout(function(){if(self.dataset.arm==='1'){self.dataset.arm='';self.textContent='撤销重置';self.classList.remove('armconfirm');}},6000);
+    setTimeout(function(){if(self.dataset.arm==='1'){self.dataset.arm='';self.textContent='撤销重置';self.classList.remove('armconfirm');}},30000);
     return;
   }
   var undoBackup=null;
@@ -3010,7 +3032,7 @@ function loadApi(){
       apiTestArmedFor=armKey;
       msg.textContent=(nb2.stripped?'检测到 base_url 末尾带 '+nb2.stripped+'，已自动去掉并回写输入框为 '+base+'。':'')+'将向主机 '+url.host+' 发送测试请求'+(keyEl.value.trim()?'，并把你填的 API Key 发往该主机':'（未填 Key，只测地址通不通）')+'。确认这是你的服务商地址后，再点一次「测试连接」真正发送（10 秒内有效，改了地址或 Key 要重新确认）。';
       if(apiTestArmTimer)clearTimeout(apiTestArmTimer);
-      apiTestArmTimer=setTimeout(function(){apiTestArmedFor='';},10000);
+      apiTestArmTimer=setTimeout(function(){apiTestArmedFor='';},30000);
       return;
     }
     apiTestArmedFor='';
@@ -3174,7 +3196,8 @@ b.classList.add('on');b.setAttribute('aria-pressed','true');renderJD(b.dataset.f
   if(backTop){
     var onScroll=function(){backTop.classList.toggle('show',window.scrollY>900);};
     window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-    backTop.onclick=function(){window.scrollTo({top:0,behavior:scrollBehavior()});};
+    backTop.onclick=function(){window.scrollTo({top:0,behavior:scrollBehavior()});
+      var ck=document.getElementById('cockpit');if(ck)try{ck.focus({preventScroll:true});}catch(e){ck.focus();}};
   }
   var navLinks=Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
   if('IntersectionObserver' in window&&navLinks.length){
