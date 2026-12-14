@@ -23,7 +23,8 @@
 <meta name="twitter:description" content="主线 AI 应用开发 + 辅线 AI 运维/模型部署，每天 4–5 小时，45 天做出一个可演示的 RAG 应用并完成部署、监控、压测。">
 <meta name="twitter:image" content="https://muse.ai/s/aiyun-wei-45tian-xue-xi-gui-hua-fxg6xvs20fw0t/LrbJSZ6yoHvP4dmzb6eQSpcCxW61_Wry88vahzIDxP0/assets/og-cover.png">
 <meta name="twitter:image:alt" content="AI 应用开发与运维 45 天计划">
-<meta name="theme-color" content="#0e7a4d">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e7a4d">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b120e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310241a'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%23b8f0cd' text-anchor='middle'%3E45%3C/text%3E%3C/svg%3E">
 <title>AI应用开发与运维45天计划</title>
 <style>
@@ -462,6 +463,8 @@ nav a.active{background:var(--accent);color:var(--accent-ink)}
 #backTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:19px;font-weight:900;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
 #backTop.show{opacity:1;pointer-events:auto;transform:none}
 @media (hover:hover){.wcard,.btnrow button,.apibox button,.filters button,.daytools button,.exrow button{transition:transform .15s,border-color .15s,box-shadow .15s}.wcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.btnrow button:hover,.apibox button:hover,.filters button:hover,.daytools button:hover,.exrow button:hover{transform:translateY(-1px)}}
+body:has(#videoBar:not([hidden])) #backTop{display:none}
+@media (max-width:720px){#continueBtn{flex:1 1 100%;min-height:52px;font-size:16px}}
 @media print{#backTop,.skiplink,#shareBtn{display:none!important}}
 </style>
 </head>
@@ -470,7 +473,7 @@ nav a.active{background:var(--accent);color:var(--accent-ink)}
 <nav aria-label="页面导航"><div class="navin">
 <a href="#cockpit">今日学习</a><a href="#guide">使用说明</a><a href="#verdict">计划总览</a><a href="#api">API 设置</a><a href="#precheck">环境预检</a><a href="#weeks">7个阶段</a><a href="#review">每周复盘</a><a href="#daily">45天逐日计划</a><a href="#notes">笔记汇总</a><a href="#interview">面试</a>
 </div></nav>
-<div class="wrap">
+<main class="wrap">
 <noscript><div class="noscriptbox" role="alert"><b>需要开启 JavaScript：</b>本页的 45 天逐日计划、站内视频、练习判题与打勾进度都由 JavaScript 在你的浏览器里运行和保存，当前浏览器禁用了它，所以这些内容无法显示。请在浏览器设置里允许本站点运行 JavaScript 后刷新，或换一个浏览器打开；下方的使用说明与计划总览文字仍可阅读。</div></noscript>
 
 <div class="cockpit" id="cockpit">
@@ -664,7 +667,7 @@ nav a.active{background:var(--accent);color:var(--accent-ink)}
 </details></header>
 <div class="apibox" id="api">
 <h2>大模型 API 空位（自己填）</h2>
-<p>这里不预设任何一家。把你选的服务商接口地址、模型名和 Key 填进来，只保存在本浏览器，保存本身不发网络请求；写代码时复制到项目 <code>.env</code>，绝不提交 GitHub。别人打开这个网站，填的是他们自己的。点「测试连接」并二次确认后，浏览器会向你填写的主机发送请求（填了 Key 会带上 Key），只填你信任的服务商地址；非本机的明文 http 地址保存时会警告、测试时会拒绝发送 Key。</p>
+<p>这里不预设任何一家。把你选的服务商接口地址、模型名和 Key 填进来，只保存在本浏览器，保存本身不发网络请求；写代码时复制到项目 <code>.env</code>，绝不提交 GitHub。别人打开这个网站，填的是他们自己的。<b>注意：Key 以明文保存在本浏览器 localStorage，同一浏览器资料的使用者、扩展和开发者工具都能读到；共享电脑不要保存，用完点「清除」。</b>点「测试连接」并二次确认后，浏览器会向你填写的主机发送请求（填了 Key 会带上 Key），只填你信任的服务商地址；非本机的明文 http 地址保存时会警告、测试时会拒绝发送 Key。</p>
 <div class="apigrid">
 <label>接口地址 base_url<input id="apiBase" type="url" placeholder="https://…/v1" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <label>模型名 model<input id="apiModel" type="text" placeholder="模型名" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
@@ -719,7 +722,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 <div class="daytools">
 <input id="daySearch" type="search" placeholder="搜索第几天、主题、任务、资源、笔记、证据、草稿、练习或命令，多词空格隔开…" aria-label="搜索逐日计划" title="快捷键：按 / 快速聚焦搜索框">
 <button id="expandBtn" type="button" aria-expanded="false">全部展开</button>
-<span id="dayCount"></span>
+<button id="searchClearBtn" type="button" hidden>清除搜索</button><span id="dayCount" aria-live="polite"></span>
 </div>
 <div id="dayList"></div>
 </section>
@@ -816,7 +819,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </section>
 
 <footer>
-<p style="margin:0 0 10px">版本 2026-12-14（第 8 版，分支整改第二版，与第 7 版一起合并发布）：面向多人使用的便利与界面优化——首屏新增「分享本站」按钮（手机优先唤起系统分享，不支持时复制链接）；长页面新增回到顶部按钮与导航当前位置高亮；键盘用户可用跳过导航链接直达今日学习，搜索框可用 / 快捷键聚焦；去掉仅剩的两处内联点击处理，按钮类型统一补齐，为后续内容安全策略留路；链接失效与问题反馈改为 GitHub Issues 入口，不再无处反馈；分享图改为本站自托管并保留原图兜底；新增友好的 404 页面、robots 与站点地图；界面做克制的视觉升级（驾驶舱渐变、进度条渐变、卡片悬停与展开状态强调），不改变学习流程、进度格式与任何打勾数据。第 7 版的安全修复与第 6 版的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 8 版，分支整改第二版，与第 7 版一起合并发布）：面向多人使用的便利与界面优化——首屏新增「分享本站」按钮（手机优先唤起系统分享，不支持时复制链接）；长页面新增回到顶部按钮与导航当前位置高亮；键盘用户可用跳过导航链接直达今日学习，搜索框可用 / 快捷键聚焦；去掉仅剩的两处内联点击处理，按钮类型统一补齐，为后续内容安全策略留路；链接失效与问题反馈改为 GitHub Issues 入口，不再无处反馈；分享图改为本站自托管并保留原图兜底；新增友好的 404 页面、robots 与站点地图；界面做克制的视觉升级（驾驶舱渐变、进度条渐变、卡片悬停与展开状态强调），不改变学习流程、进度格式与任何打勾数据。独立复查后又补齐：超长文本不再拖垮全部保存、导出笔记按纯文本转义、API Key 明文风险提示与 30 秒自动隐藏、多标签清除后旧页不再把数据写回、搜索防抖与清除按钮、跨午夜自动刷新今日状态、提问模板覆盖确认。 第 7 版的安全修复与第 6 版的全部功能保留。</p>
 <b>未核实 / 局限</b>
 <ul>
 <li>岗位调研为 2026-12-11 的索引检索样本，JD 与薪资以投递时官方页面为准（JD 链接为历史样本，未做逐个存活核查）。逐日计划的 70 个唯一学习资源链接已于 2026-12-12 逐个核查（状态码、跳转落点与页面标题），其中 6 个已替换：Requests 中文文档（404）改英文官方文档、3 个 LangChain 旧概念页（跳转总览）改新文档对应页、Uvicorn 改新站 uvicorn.dev、Ubuntu 文档改直达 docs.ubuntu.com；其余 64 个当时均可正常打开且内容对题。文档版本仍以打开时为准。</li>
@@ -830,7 +833,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 <p style="margin:6px 0"><b>第三方内容与版权：</b>站内视频为 B 站第三方公开教学内容的官方嵌入，版权归原作者（UP 主）所有，本页不下载、不转存视频；文档与岗位链接版权归各自站点。Python 练习运行环境为 Pyodide（开源）。如你是权利方且认为嵌入或链接不当，请通过你获得本页的渠道联系发布者处理。</p>
 <p style="margin:6px 0"><b>链接失效反馈：</b>发现视频或资源链接失效、页面有问题，可到 <a href="https://github.com/Asdom-on/ai45-learning/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 反馈（写清第几天、哪个链接；不要在 Issue 里贴 API Key、密码或个人进度文件）。也可以先用卡片里的「在B站打开观看」或按资源名搜索官方文档替代。复查节奏：学习资源链接上次逐个核查于 2026-12-12、站内视频于 2026-12-13、岗位 JD 样本为 2026-12-11（日期保留在上方调研区，投递前以官方页为准）；建议维护者至少每季度复查一次链接与视频存活，失效的及时替换或标注。</p>
 </footer>
-</div>
+</main>
 
 <script type="text/plain" id="pyWorkerSrc">
 var pyodideRef=null;
@@ -1020,7 +1023,17 @@ wf.querySelectorAll('button').forEach(function(x){var on=parseInt(x.dataset.w,10
 renderDays();
 }
 function jumpWeek(k){document.getElementById('daySearch').value='';setWeek(k);document.getElementById('daily').scrollIntoView({behavior:scrollBehavior()});}
-document.getElementById('daySearch').addEventListener('input',function(){forceShow={};renderDays();});
+var searchTimer=null;
+document.getElementById('daySearch').addEventListener('input',function(){
+  var clearBtn=document.getElementById('searchClearBtn');
+  if(clearBtn)clearBtn.hidden=!this.value;
+  if(searchTimer)clearTimeout(searchTimer);
+  searchTimer=setTimeout(function(){searchTimer=null;forceShow={};renderDays();},120);
+});
+document.getElementById('searchClearBtn').onclick=function(){
+  var input=document.getElementById('daySearch');input.value='';this.hidden=true;
+  forceShow={};renderDays();input.focus();
+};
 function syncExpandBtn(){
   var btn=document.getElementById('expandBtn');if(!btn)return;
   var visible=0,open=0;
@@ -1186,6 +1199,7 @@ function showSaveAlert(html){
 }
 function hideSaveAlert(){var el=document.getElementById('saveAlert');if(el&&!el.hidden){el.hidden=true;el.innerHTML='';}}
 var storeLoadFailed=false;
+var storeDeletedElsewhere=false;
 var lastKnownRaw=null;
 function mergeStoreInto(dst,src,keepStartDate){
   /* 开始日期合并：keepStartDate（导入合并）时当前状态原样保留；
@@ -1203,9 +1217,14 @@ function mergeStoreInto(dst,src,keepStartDate){
       var cur=dst[k][key]||'',inc=src[k][key]||'';
       if(inc.length>cur.length)dst[k][key]=inc;});});
   Object.keys(src.rating||{}).forEach(function(key){if(!dst.rating[key])dst.rating[key]=src.rating[key];});
+  if(typeof capCheckins==='function')capCheckins(dst.checkins);
   return dst;
 }
 function persistStore(force){
+  if(storeDeletedElsewhere&&!force){
+    showSaveAlert('<b>⚠ 已暂停保存：</b>本站进度刚在另一个标签页或浏览器设置里被清除。为避免旧标签页把已删除的数据写回，新的改动暂时不会保存。请先「导出进度」留底，再刷新页面确认；刷新后按清除后的状态继续。');
+    return false;
+  }
   if(storeLoadFailed){
     showSaveAlert('<b>⚠ 已暂停保存，防止覆盖旧进度：</b>本地存储里的进度刚才没读出来，为避免把可能还在的旧数据覆盖掉，新的打勾暂时不会写入。请先用「导入进度」恢复备份，或换普通窗口（非无痕）重新打开本页确认；确认旧进度不要了，再点「重置进度」清空后重新开始。');
     return false;
@@ -1245,7 +1264,8 @@ function loadStore(){try{var raw0=localStorage.getItem(STORE_KEY);lastKnownRaw=r
   showSaveAlert('<b>⚠ 进度读取失败：</b>浏览器本地存储里的进度读不出来（可能被浏览器限制或数据损坏），页面暂时按空进度显示。<b>先不要点「重置进度」</b>；如果你有之前导出的 JSON，用「导入进度」恢复；没有的话，换普通窗口（非无痕）重新打开本页再确认。');
   return normalizeStore({});}}
 function todayStr(){var n=new Date();return fmtDate(new Date(n.getFullYear(),n.getMonth(),n.getDate()));}
-function touchCheckin(){store.checkins[todayStr()]=1;}
+function capCheckins(map){var keys=Object.keys(map).sort();while(keys.length>1000){delete map[keys.shift()];}return map;}
+function touchCheckin(){store.checkins[todayStr()]=1;capCheckins(store.checkins);}
 var store=loadStore();
 refreshDisplayStartDate();
 renderWeekCards(); /* 首次渲染时还不知道已确认日期，载入后按真实排期重排阶段卡 */
@@ -1265,12 +1285,22 @@ function flushPendingSave(){
   if(saveTimer){clearTimeout(saveTimer);saveTimer=null;persistStore();}
   if(notesTimer){clearTimeout(notesTimer);notesTimer=null;renderNotesSummary();}
 }
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushPendingSave();});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushPendingSave();else checkDayRollover();});
+window.addEventListener('focus',checkDayRollover);
+var lastSeenToday=null;
+function checkDayRollover(){
+  var t=todayStr();
+  if(lastSeenToday==null){lastSeenToday=t;return;}
+  if(t!==lastSeenToday){lastSeenToday=t;renderToday();renderCockpitExtras();updateProgress();}
+}
+setInterval(checkDayRollover,60000);
 window.addEventListener('pagehide',flushPendingSave);
 /* 多标签页同步：另一个标签页保存后，本页自动跟上，不再互相覆盖。
    正在输入的框内容优先保留，并重新排队保存。 */
 window.addEventListener('storage',function(e){
-  if(e.key!==STORE_KEY||!e.newValue)return;
+  if(e.key!==STORE_KEY)return;
+  if(!e.newValue){storeDeletedElsewhere=true;showSaveAlert('<b>⚠ 本站进度已在别处被清除：</b>为避免本页把已删除的数据写回，已暂停保存。请先「导出进度」留底，再刷新页面。');return;}
+  storeDeletedElsewhere=false;
   var incoming,rawIncoming=null;
   try{rawIncoming=JSON.parse(e.newValue);incoming=normalizeStore(rawIncoming);}catch(err){return;}
   /* 旧版标签页写入的数据没有确认标记：它保存打勾时会把示例/默认日期一起写进来，
@@ -1587,7 +1617,7 @@ function loadVideo(i){
     '<button type="button" class="reloadbtn" data-videostop="'+i+'">停止站内播放</button>';
   frame.parentNode.insertBefore(help,frame.nextSibling);
   updateVideoBar();
-  try{iframe.focus({preventScroll:true});}catch(e){}
+  /* 不自动聚焦播放器，避免抢走键盘/读屏用户在加载按钮上的焦点 */
 }
 function exerciseHTML(i){
   var ex=EXERCISES[i]; if(!ex) return '';
@@ -1780,12 +1810,12 @@ var isOpen=!!openDays[i];
 var ev=(store.evidence[i]||'').trim();
 var rate=store.rating[i]||'';
 html+='<div class="day'+(day[1]==='aux'?' aux':'')+(buf?' buffer':'')+(isOpen?' open':'')+'" data-day="'+i+'" id="day-'+(i+1)+'">'+
-'<button type="button" data-daytoggle="'+i+'" aria-expanded="'+(isOpen?'true':'false')+'" aria-label="'+(isOpen?'收起':'展开')+'第'+(i+1)+'天：'+escAttr(day[0])+(buf?'（轻量弹性日）':'')+(MILESTONE[i+1]?'（里程碑日）':'')+'">'+
+'<button type="button" data-daytoggle="'+i+'" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="daybody-'+(i+1)+'" aria-label="'+(isOpen?'收起':'展开')+'第'+(i+1)+'天：'+escAttr(day[0])+(buf?'（轻量弹性日）':'')+(MILESTONE[i+1]?'（里程碑日）':'')+'">'+
 '<span class="dnum"><span>DAY</span><b>'+(i+1)+'</b></span>'+
 '<span><span class="daytitle">'+esc(day[0])+(buf?'<span class="buftag">轻量弹性日 · 补漏协议</span>':'')+(MILESTONE[i+1]?'<span class="miletag">★ 里程碑日 · 填证据</span>':'')+'</span>'+
 '<span class="dmeta" data-dmeta="'+i+'">'+dayMetaHTML(i)+'</span> <span class="statusbadge"></span></span>'+
 '<span class="linetag">'+LINE[day[1]]+'</span><span class="chev" aria-hidden="true">▾</span></button>'+
-'<div class="dbody">'+(OVERLOAD_NOTES[i]?'<div class="overnote"><b>超载安排（不用硬撑）：</b>'+OVERLOAD_NOTES[i]+'</div>':'')+(buf?'<div class="bufnote"><b>轻量弹性日（原缓冲日改名）：</b>这一天本身仍有下面的新任务，不再假装「不加新任务」。补漏协议——<b>落后时</b>：先补前面未验收天的核心任务与验收，今天的新任务只做核心项、视频只看必看范围，可延后项全部往后放；<b>跟得上时</b>：正常做完今天，余力复盘前面自评为黄/红的天，不要提前跳天。</div>':'')+
+'<div class="dbody" id="daybody-'+(i+1)+'">'+(OVERLOAD_NOTES[i]?'<div class="overnote"><b>超载安排（不用硬撑）：</b>'+OVERLOAD_NOTES[i]+'</div>':'')+(buf?'<div class="bufnote"><b>轻量弹性日（原缓冲日改名）：</b>这一天本身仍有下面的新任务，不再假装「不加新任务」。补漏协议——<b>落后时</b>：先补前面未验收天的核心任务与验收，今天的新任务只做核心项、视频只看必看范围，可延后项全部往后放；<b>跟得上时</b>：正常做完今天，余力复盘前面自评为黄/红的天，不要提前跳天。</div>':'')+
 videoHTML(i)+
 '<div class="dgrid">'+
 '<div class="dbox"><h4>当天任务（核心先做，可延后项状态差时往后放；打勾自动保存）</h4>'+day[2].map(function(t,ti){
@@ -1805,7 +1835,7 @@ return '<button type="button" class="r-'+r[0]+'" data-rate="'+i+'-'+r[0]+'" aria
 '</span></div>'+
 '<div class="passwarn" data-warn="'+i+'" hidden></div></div>'+
 '<div class="notebox"><h4>今日笔记 / 卡点（自动保存到本浏览器） <span class="charcount" data-countfor="note-'+i+'"></span></h4>'+
-'<textarea data-note="'+i+'" rows="3" placeholder="学完写三行：今天搞懂了什么、卡在哪、明天先补什么…">'+esc(store.notes[i]||'')+'</textarea></div>'+
+'<textarea data-note="'+i+'" rows="3" aria-label="第'+(i+1)+'天今日笔记" placeholder=""学完写三行：今天搞懂了什么、卡在哪、明天先补什么…">'+esc(store.notes[i]||'')+'</textarea></div>'+
 helpHTML(i)+
 '</div></div>';
 });
@@ -1925,11 +1955,11 @@ document.getElementById('dayList').addEventListener('change',function(e){
 });
 document.getElementById('dayList').addEventListener('input',function(e){
   var t=e.target;
-  if(t.dataset.note!==undefined&&t.dataset.note!==''){store.notes[t.dataset.note]=t.value;
+  if(t.dataset.note!==undefined&&t.dataset.note!==''){store.notes[t.dataset.note]=t.value.slice(0,20000);
     schedulePersist();scheduleNotesRender();updateTextCounters();}
-  else if(t.dataset.draft!==undefined&&t.dataset.draft!==''){store.drafts[t.dataset.draft]=t.value;
+  else if(t.dataset.draft!==undefined&&t.dataset.draft!==''){store.drafts[t.dataset.draft]=t.value.slice(0,20000);
     schedulePersist();updateTextCounters();}
-  else if(t.dataset.evidence!==undefined&&t.dataset.evidence!==''){store.evidence[t.dataset.evidence]=t.value;
+  else if(t.dataset.evidence!==undefined&&t.dataset.evidence!==''){store.evidence[t.dataset.evidence]=t.value.slice(0,2000);
     var evv=t.value.trim(),linkEl=document.querySelector('[data-evlink="'+t.dataset.evidence+'"]');
     if(linkEl)linkEl.innerHTML=safeEvidenceUrl(evv)?'<a href="'+escAttr(safeEvidenceUrl(evv))+'" target="_blank" rel="noopener noreferrer">打开证据 ↗</a>':'';
     schedulePersist();refreshPassWarns();scheduleNotesRender();updateTextCounters();}
@@ -1969,12 +1999,14 @@ function copyText(text,msgEl,okMsg){
     navigator.clipboard.writeText(text).then(done,function(){fallbackCopy();});
   }else fallbackCopy();
   function fallbackCopy(){
+    var prevFocus=document.activeElement;
     var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
     document.body.appendChild(ta);ta.focus();ta.select();
     var ok=false;
     try{ok=document.execCommand('copy');}catch(e){ok=false;}
     if(ok)done();else if(msgEl)msgEl.textContent='✕ 复制失败（浏览器拒绝了自动复制），请长按或全选手动复制。';
     ta.remove();
+    if(prevFocus&&prevFocus.focus){try{prevFocus.focus({preventScroll:true});}catch(e){}}
   }
 }
 /* 代码框：Tab 插入 4 空格（多行选中则整段缩进，Shift+Tab 反缩进），回车自动缩进。
@@ -2102,7 +2134,8 @@ document.getElementById('dayList').addEventListener('click',function(e){
       if(!exUndo[j])exUndo[j]=[];
       var topSnap=exUndo[j][exUndo[j].length-1];
       if(!topSnap||topSnap.code!==ta.value)
-        exUndo[j].push({code:ta.value,hadDraft:store.drafts[j]!==undefined});
+        exUndo[j].push({code:ta.value.slice(0,20000),hadDraft:store.drafts[j]!==undefined});
+      while(exUndo[j].length>5)exUndo[j].shift();
     }
     ta.value=target;
     if(isAns)store.drafts[j]=target;else delete store.drafts[j];
@@ -2159,6 +2192,8 @@ document.getElementById('dayList').addEventListener('click',function(e){
   }
   else if(b.dataset.help!==undefined&&b.dataset.help!==''){
     var hi=parseInt(b.dataset.help,10),ta=document.getElementById('helptext-'+hi);
+    if(!ta.hidden&&ta.value.trim()&&ta.value!==helpTemplate(hi)&&
+       !window.confirm('提问框里已有你填写的内容，重新生成模板会覆盖它。确定覆盖吗？'))return;
     ta.hidden=false;ta.value=helpTemplate(hi);ta.focus();
     document.getElementById('helpmsg-'+hi).textContent='把报错和已尝试的方法填进去，再点复制。';
   }
@@ -2240,7 +2275,7 @@ function renderCockpitExtras(){
     '尚未确认：输入框里是滚动示例日期（打开页面约一周后），只用于展示、不会自动保存；选好你的开始日点「按这个日期排 45 天」才算确认，确认后每天日期、阶段范围和打卡日历按它排，进度不丢。':
     '已确认开始日期 '+startDateStr+'，不会随打开时间平移；改日期后每天的日期、阶段范围和打卡日历会平移，进度不丢。';
   var le=document.getElementById('lastExportInfo');
-  if(le)le.textContent=store.lastExport?('上次导出备份：'+formatExportTime(store.lastExport)):'上次导出备份：从未导出（建议现在点「导出进度」存一份）';
+  if(le)le.textContent=store.lastExport?('上次触发导出：'+formatExportTime(store.lastExport)):'上次触发导出：从未导出（建议现在点「导出进度」存一份）';
 }
 document.getElementById('calGrid').addEventListener('click',function(e){
   var b=e.target.closest('[data-calday]');if(!b)return;
@@ -2359,8 +2394,12 @@ document.getElementById('reviewGrid').addEventListener('change',function(e){
 /* ===== 笔记汇总 + Markdown 导出 ===== */
 function mdEscape(t){return String(t).replace(/\\/g,'\\\\').replace(/([`*_\[\]#])/g,'\\$1');}
 function mdNote(t){
-  return String(t).split('\n').map(function(line){
-    return /^(#{1,6}\s|---|===)/.test(line)?'\\'+line:line;}).join('\n');
+  /* 笔记按纯文本导出：转义 HTML 与图片/链接语法，避免导出文件在支持 HTML 的
+     Markdown 渲染器里变成原始 HTML、远程图片或伪装链接。 */
+  return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/!\[/g,'!\\[').replace(/\]\(/g,'\\](')
+    .split('\n').map(function(line){
+      return /^(#{1,6}\s|---|===)/.test(line)?'\\'+line:line;}).join('\n');
 }
 function notesMarkdown(){
   refreshDisplayStartDate();
@@ -2501,7 +2540,7 @@ function backupReminder(){
   if(!has)return;
   if(!store.lastExport){msg.textContent='提醒：你已有学习进度但从没导出备份。清浏览器数据会丢进度，建议现在点「导出进度」存一份。';return;}
   var days=Math.floor((Date.now()-new Date(store.lastExport).getTime())/86400000);
-  if(days>=7)msg.textContent='提醒：上次导出备份是 '+days+' 天前，建议再导出一份最新的。';
+  if(days>=7)msg.textContent='提醒：上次触发导出是 '+days+' 天前，建议再导出一份最新的。';
 }
 function downloadProgressBackup(prefix){
   flushPendingSave();
@@ -2715,7 +2754,7 @@ document.getElementById('resetBtn').onclick=function(){
     btn.classList.add('armconfirm');
     msg.textContent=storeLoadFailed?
       '⚠ 特别警告：当前进度之前读取失败，页面显示的是空状态，浏览器里可能还存着读不出来的旧进度。现在重置会把那份旧数据一并覆盖、且无法自动备份（读不出来就备份不了），撤销也恢复不了它。建议先换普通窗口重新打开确认，或用已有备份导入；确认旧数据不要了，再在 4 秒内点一次清空。':
-      '清空范围：全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评、打卡记录都会删除；保留：API 设置、开始日期、界面折叠偏好、上次导出记录。上次导出备份：'+(store.lastExport?formatExportTime(store.lastExport):'从未导出')+'。确认清空前会自动下载一份备份，并可点「撤销重置」恢复。4 秒内再点一次确认，不点自动取消。';
+      '清空范围：全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评、打卡记录都会删除；保留：API 设置、开始日期、界面折叠偏好、上次导出记录。上次触发导出：'+(store.lastExport?formatExportTime(store.lastExport):'从未导出')+'。确认清空前会自动下载一份备份，并可点「撤销重置」恢复。4 秒内再点一次确认，不点自动取消。';
     if(resetArmTimer)clearTimeout(resetArmTimer);
     resetArmTimer=setTimeout(function(){
       btn.dataset.arm='';btn.textContent='重置进度';btn.classList.remove('armconfirm');
@@ -2826,6 +2865,13 @@ function loadApi(){
   });
   window.addEventListener('storage',function(e){
     if(e.key!==API_KEY)return;
+    if(!e.newValue){
+      baseEl.value='';modelEl.value='';keyEl.value='';keyEl.type='password';
+      var tg0=document.getElementById('apiToggleKey');tg0.textContent='显示 Key';tg0.setAttribute('aria-pressed','false');
+      refreshSnippet();
+      document.getElementById('apiMsg').textContent='API 设置已在另一个标签页清除，本页填写框已同步清空，避免旧 Key 被重新保存。';
+      return;
+    }
     var editing=[baseEl,modelEl,keyEl].indexOf(document.activeElement)>=0;
     if(editing){
       document.getElementById('apiMsg').textContent='另一个标签页更新了 API 设置；你正在本页编辑，未被覆盖。你点「保存到本浏览器」后以本页填写为准。';
@@ -2891,14 +2937,27 @@ function loadApi(){
     refreshSnippet();
     document.getElementById('apiMsg').textContent=cleared?'✓ 已清除本浏览器里保存的 API 设置。':'✕ 清除失败：浏览器本地存储操作被拒绝，旧设置可能还在。换普通窗口打开本页再点一次清除。';
   };
+  var apiKeyHideTimer=null;
+  function hideApiKey(){
+    if(apiKeyHideTimer){clearTimeout(apiKeyHideTimer);apiKeyHideTimer=null;}
+    keyEl.type='password';
+    var tg=document.getElementById('apiToggleKey');
+    tg.textContent='显示 Key';tg.setAttribute('aria-pressed','false');
+  }
   document.getElementById('apiToggleKey').onclick=function(){
     var show=keyEl.type==='password';
-    keyEl.type=show?'text':'password';
-    this.textContent=show?'隐藏 Key':'显示 Key';
-    this.setAttribute('aria-pressed',show?'true':'false');
+    if(!show){hideApiKey();return;}
+    keyEl.type='text';
+    this.textContent='隐藏 Key';
+    this.setAttribute('aria-pressed','true');
+    if(apiKeyHideTimer)clearTimeout(apiKeyHideTimer);
+    apiKeyHideTimer=setTimeout(hideApiKey,30000);
   };
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden')hideApiKey();
+  });
   document.getElementById('apiCopyEnv').onclick=function(){
-    copyText(envText(true),document.getElementById('apiMsg'),'✓ .env 内容已复制（含 Key，只粘贴到你本地 .env，别发给别人）');
+    copyText(envText(true),document.getElementById('apiMsg'),'✓ .env 内容已复制（含 Key，只粘贴到你本地 .env，别发给别人；粘贴完请复制一段无关文字清掉剪贴板）');
   };
   var apiTestArmedFor='',apiTestArmTimer=null;
   document.getElementById('apiTest').onclick=function(){
@@ -2994,7 +3053,7 @@ window.addEventListener('afterprint',function(){
     if(cb){try{cb.focus({preventScroll:true});}catch(e){}}
   };
   document.getElementById('choicePick').onclick=function(){
-    done();writeUiState({startUnconfirmed:1});renderToday();
+    box.hidden=true;writeUiState({startUnconfirmed:1});renderToday();
     var more=document.getElementById('cockpitMore');
     if(more&&!more.classList.contains('open'))document.getElementById('cockpitMoreBtn').click();
     var sd=document.getElementById('startDate');
@@ -3098,7 +3157,7 @@ b.classList.add('on');b.setAttribute('aria-pressed','true');renderJD(b.dataset.f
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if(en.isIntersecting&&byId[en.target.id]){
-          navLinks.forEach(function(a){a.classList.toggle('active',a===byId[en.target.id]);});
+          navLinks.forEach(function(a){var on=a===byId[en.target.id];a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
         }
       });
     },{rootMargin:'-30% 0px -60% 0px'});
@@ -3126,8 +3185,8 @@ var QA=[
 ["K8s Pod 起不来怎么办？怎么回滚？","<code>kubectl describe pod</code> 看 Events：ImagePullBackOff 查镜像与权限，CrashLoopBackOff 查 <code>logs --previous</code>。回滚用 <code>rollout undo</code>，先恢复再定位——第 42 天演练过，直接讲复盘。"],
 ["你的项目能扛多少并发？瓶颈在哪？","用第 41 天压测报告回答：并发 1/5/10/20 的延迟、吞吐、错误率，瓶颈通常在模型生成而非检索；优化方向是流式、缓存、限流、换推理引擎。没有数据就不要报数字。"]
 ];
-document.getElementById('qaList').innerHTML=QA.map(function(q){
-return '<div class="qa"><button type="button" aria-expanded="false">'+q[0]+'<span class="chev" aria-hidden="true">▾</span></button><div class="ab">'+q[1]+'</div></div>';
+document.getElementById('qaList').innerHTML=QA.map(function(q,qi){
+return '<div class="qa"><button type="button" aria-expanded="false" aria-controls="qa-ab-'+qi+'">'+q[0]+'<span class="chev" aria-hidden="true">▾</span></button><div class="ab" id="qa-ab-'+qi+'">'+q[1]+'</div></div>';
 }).join('');
 document.getElementById('qaList').addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('.qa>button'):null;if(!b)return;
