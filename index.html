@@ -29,9 +29,9 @@
 <meta name="twitter:image" content="https://muse.ai/s/aiyun-wei-45tian-xue-xi-gui-hua-fxg6xvs20fw0t/LrbJSZ6yoHvP4dmzb6eQSpcCxW61_Wry88vahzIDxP0/assets/og-cover.png">
 <meta name="twitter:image:alt" content="AI 应用开发与运维 45 天计划">
 <meta name="apple-mobile-web-app-title" content="AI45天计划">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e7a4d">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b120e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310241a'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%23b8f0cd' text-anchor='middle'%3E45%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171512">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7f5f0'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%231f1d1a' text-anchor='middle'%3E45%3C/text%3E%3C/svg%3E">
 <title>AI应用开发与运维45天计划</title>
 <style>
 :root{--bg:#eef2ee;--panel:#fbfdfb;--panel2:#e3eae2;--ink:#14201a;--muted:#43544a;--line:#c9d4c9;--accent:#0e7a4d;--accent-text:#0b6b43;--accent-ink:#fff;--warn:#8a3d06;--warn-ink:#fff;--bad-ink:#fff;--warnbg:#fdf3e3;--bad:#b3261e;--badbg:#fdecea;--code:#10241a;--codeink:#b8f0cd;--chip:#dce8dc;--aux:#7c4a03;--auxbg:#f7ead2;--shadow:0 10px 30px rgba(20,40,28,.10)}
@@ -513,6 +513,136 @@ textarea{field-sizing:content}
 .jd,.qa,.role,.wcard,.notecard{break-inside:avoid}
 .cockpit,.precheck{break-inside:auto}
 }
+
+/* ===== UI 去 AI 化 v26：纸面学习手册（暖纸底/墨色/单一深绿/细线分隔） ===== */
+:root{--bg:#f7f5f0;--panel:#fffdf9;--panel2:#f1ede3;--ink:#1f1d1a;--muted:#5c574e;--line:#ddd6c7;--accent:#1d6b4f;--accent-text:#1d6b4f;--accent-ink:#fff;--warn:#8a5a12;--warnbg:#faf1de;--bad:#a63a2e;--badbg:#f9ece8;--code:#23201c;--codeink:#cfe3d4;--chip:#ece7da;--aux:#8a5a12;--auxbg:#f3ead6;--shadow:none}
+@media (prefers-color-scheme:dark){:root{--bg:#171512;--panel:#1f1c18;--panel2:#28241f;--ink:#e8e4da;--muted:#b3aa9c;--line:#3a352d;--accent:#7fc8a9;--accent-text:#7fc8a9;--accent-ink:#10231a;--warn:#e0b26a;--warnbg:#2c2415;--bad:#e8a09a;--badbg:#2e1d1a;--code:#100e0c;--codeink:#cfe3d4;--chip:#2c2822;--aux:#e0b26a;--auxbg:#2c2415;--shadow:none}}
+body{background-image:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+h1,h2,.herotitle,.guide>summary,.herofold>summary{font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;font-weight:700;letter-spacing:.01em}
+h2{font-size:clamp(22px,3.2vw,28px)}
+.wrap{max-width:1080px}
+nav{background:var(--bg);backdrop-filter:none}
+nav .navin{max-width:1080px;gap:2px}
+nav a{border-radius:0;padding:8px 10px;font-size:14px}
+nav a:hover{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+nav a.active{background:none;color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+.cockpit{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:4px;box-shadow:none;padding:26px 28px}
+.cockpit h1{font-size:26px;line-height:1.35}
+.cockpit h1 .h1sub{color:var(--muted);font-family:inherit}
+.versionline{font-size:12.5px;letter-spacing:.04em}
+.progtrack{height:6px;border-radius:0;background:var(--panel2)}
+#progBar{background:var(--accent);border-radius:0}
+.btnrow button,.apibox button,.filters button,.daytools button,.exrow button,.startrow button,.ratebtns button,.notegoto{border-radius:6px;font-weight:600;box-shadow:none}
+.btnrow button.primary{font-weight:700}
+@media (hover:hover){.wcard:hover,.btnrow button:hover,.apibox button:hover,.filters button:hover,.daytools button:hover,.exrow button:hover{transform:none;box-shadow:none}}
+#backTop{border-radius:6px;box-shadow:none}
+.tag,.miletag,.buftag,.linetag,.corebadge,.delaybadge,.jd .meta span{border-radius:3px}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.daytools input{border-radius:6px}
+
+
+/* ===== UI v27：列表而非卡片堆叠；深色块只留给视频与代码 ===== */
+.day,.qa{border-radius:4px;margin-bottom:0;border-bottom:0}
+.day:last-of-type,.qa:last-of-type{border-bottom:1px solid var(--line)}
+.day.open{border-color:var(--line);box-shadow:inset 3px 0 0 var(--accent)}
+.day.passed{border-color:var(--line)}
+.day.passed .dnum{color:var(--accent-text)}
+.dnum{background:none;color:var(--muted);border-right:1px solid var(--line);border-radius:0;width:52px;padding:2px 10px 2px 0;align-items:flex-end}
+.dnum b{font-size:20px;color:var(--ink);font-family:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif}
+.day.aux .dnum{background:none;color:var(--muted)}
+.day>button{padding:16px 18px}
+.dbody{padding:2px 18px 20px 84px}
+.dbox,.exbox,.cmdbox,.notebox,.helpbox{background:none;border-top:1px solid var(--line);border-radius:0;padding:12px 0 4px}
+.pass{border:0;border-top:2px solid var(--accent);border-radius:0;padding:12px 0 4px}
+.day.aux .pass{border-top-color:var(--aux)}
+.fallbackbox,.bufnote,.overnote,.behindbox,.passconfirm,.exfallback{border-radius:4px}
+.videobox{background:var(--code);border-radius:4px}
+.videoframe,.codearea,.exout,.cmdbox pre,#envSnippet{border-radius:4px}
+.videoplay,.videobox a.hdlink,.reloadbtn,.mobile-open,.videofallback a.fallback-open,.framehelp{border-radius:6px}
+.verdict{background:none;color:var(--ink);border-top:3px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:22px 0}
+.verdict .vt{color:var(--accent-text)}
+.verdict p span{color:var(--accent-text)}
+.verdict small{color:var(--muted)}
+.ratio{border-radius:0;height:28px}
+.proj{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.proj .pn{color:var(--accent-text)}
+.proj p{color:var(--muted)}
+.proj .show{border-top-color:var(--line)}
+.proj .show b{color:var(--ink)}
+.card,.wcard,.role,.jd,.reviewcard,.notecard,.stat,.precheck,.apibox,.guide,.herofold,.startchoice,.importbox,.savealert,.warnnote,.caveat,.empty{border-radius:4px;box-shadow:none}
+.guide{border-color:var(--line);border-top:3px solid var(--ink)}
+.guide h3{color:var(--ink)}
+.wcard:hover{border-color:var(--ink)}
+.stat b{color:var(--ink);font-family:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif}
+.calcell{border-radius:3px}
+.calcell.passed{background:var(--chip)}
+section{padding-top:64px}
+.weekhead{border-bottom:1px solid var(--line);padding-bottom:8px}
+.weekhead h3{font-family:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif}
+#videoBar,#saveBar{border-radius:6px;box-shadow:none}
+.skiplink{border-radius:6px}
+input,textarea,select{border-radius:6px}
+.apigrid input,.evrow input,.notebox textarea,.helpbox textarea,.startrow input[type=date]{border-radius:6px}
+code{border-radius:3px}
+@media (max-width:720px){.dbody{padding-left:16px}.cockpit{padding:20px 16px}.day>button{grid-template-columns:44px 1fr auto;padding:14px 14px}.day>button .dnum{width:44px}}
+
+
+/* ===== UI v28：收尾统一 ===== */
+#videoBar button,.videofallback .fallback-close,#saveBar button{border-radius:6px}
+::selection{background:var(--chip)}
+.kicker{color:var(--muted);font-weight:600;letter-spacing:.06em}
+.herotitle{font-weight:700}
+.herotitle .hl{color:var(--accent-text)}
+.herotitle .hl2{color:var(--aux)}
+.lede{line-height:1.75}
+.sub{line-height:1.7}
+.guide li,.card li{line-height:1.7}
+.checkline input{accent-color:var(--accent)}
+a{text-underline-offset:3px}
+.res a{border-bottom:1px solid var(--line)}
+.res a:last-child{border-bottom:0}
+footer{border-top:2px solid var(--ink)}
+@media print{.cockpit,.guide{border-top:0}.day{border-bottom:1px solid #999}.dbody{padding-left:0}}
+
+
+/* ===== UI v29：独立复查修复（打印/手机/列表边框/残留） ===== */
+:root{--line:#c9bda3;--warn-ink:#fff;--bad-ink:#fff;--aux:#7d5210}
+@media (prefers-color-scheme:dark){:root{--line:#524a3e;--warn-ink:#1a1200;--bad-ink:#2c0f0d}}
+h2{line-height:1.3}
+.day,.qa{border-radius:0;border-bottom:1px solid var(--line)}
+.day+.day,.qa+.qa{border-top:0}
+.day.buffer{border-style:solid;border-left:3px solid var(--warn)}
+.noscriptbox,.cockpitmorebtn{border-radius:4px}
+.verdict .vt{font-family:inherit;letter-spacing:.06em}
+.videobox a.hdlink,.mobile-open,.videofallback a.fallback-open{background:var(--panel);color:var(--ink);font-weight:700}
+.framehelp{color:#e8f5ec}
+.videobox h4{color:#e8f5ec}
+.herotitle .hl2{color:var(--ink)}
+.startchoice{border:0;border-left:3px solid var(--accent);border-radius:0}
+.precheck{border:1px solid var(--line);border-left:3px solid var(--warn)}
+.apibox,.caveat{border-style:solid}
+.stat{border:0;border-top:2px solid var(--ink);border-radius:0;padding:12px 4px 4px}
+.jd .co{font-weight:700}
+#backTop{font-weight:700}
+.videobox :focus-visible,#videoBar :focus-visible{outline-color:var(--codeink)}
+.reloadbtn,#videoBar button,.videofallback .fallback-close{border-color:#5d7f6a}
+.weekhead{margin-top:36px}
+nav a.active{font-weight:500}
+.guide h3{font-family:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;font-size:16px}
+@media (max-width:720px){.cockpit h1{font-size:21px}.ratio{height:auto}section{padding-top:44px}}
+@media (forced-colors:active){.day.open{border-left:3px solid Highlight}.calcell.checked{border-bottom:3px solid Highlight}.tag,.linetag,.miletag,.buftag,.corebadge,.delaybadge{border:1px solid CanvasText}}
+@media print{
+:root{--bg:#fff;--panel:#fff;--panel2:#f2f2f2;--ink:#000;--muted:#333;--line:#999;--chip:#eee;--code:#fff;--codeink:#000;--accent:#000;--accent-text:#000;--aux:#000;--auxbg:#eee;--warn:#000;--warnbg:#fff;--bad:#000;--badbg:#fff;--shadow:none}
+body{background:#fff!important;background-image:none!important}
+section{padding-top:24px}
+.videobox{background:#fff;color:#000}
+.day,.qa{border-radius:0;border-bottom:1px solid #999}
+.day.open,.day.passed{border-color:#999}
+.verdict{border-left:0;border-right:0}
+.dbody{padding-right:0;padding-bottom:8px}
+.stat{border-top:1px solid #999}
+}
+
 </style>
 </head>
 <body>
@@ -525,7 +655,7 @@ textarea{field-sizing:content}
 
 <div class="cockpit" id="cockpit" tabindex="-1">
 <h1>AI 应用开发与运维 45 天计划<span class="h1sub">今日学习</span></h1>
-<p class="versionline" title="版本 2026-12-14（第 25 版）">版本 2026-12-14（第 25 版）</p>
+<p class="versionline" title="版本 2026-12-14（第 29 版）">版本 2026-12-14（第 29 版）</p>
 <div class="savealert" id="saveAlert" role="alert" hidden></div>
 <div class="startchoice" id="startChoice" hidden>
 <p><b>第一次来？先选你的开始方式</b>（之后随时能在下方「备份与设置」里改开始日期，进度不丢）：</p><p class="minibadge">前提：需要一台能用终端的电脑（Windows 装 WSL2）、GitHub 与 B 站账号、每天约 4–5 小时。还没备齐就先「自选开始日期」或「先预览计划」，按下方「开始前环境预检」备好再开始。</p>
@@ -711,7 +841,7 @@ else if(_ui.guideOpen===undefined){
 <div class="aux">辅线 AI 运维 / 部署 · 10 天 ≈ 22%</div>
 </div>
 <div class="verdict">
-<div class="vt">$ plan --45days --hours 4-5/day</div>
+<div class="vt">计划总览 · 45 天 · 每天 4–5 小时</div>
 <p>先用 1 周补共同底座、1 周进应用开发入门，再用 3 周把 <span>RAG 应用</span>做扎实，最后 1 周补 <span>本地部署、监控、压测、K8s</span>，3 天收尾投递。</p>
 <small>硬件与预算按常见个人电脑设计（示例：一张 8GB 显存的消费级显卡如 RTX 4060，足够本地跑 Ollama 小模型与 Embedding；没有独显也能用云端 API 完成主线，本地部署环节改用云 GPU 短租）。云服务器 / API 只做短时练习，示例预算控制在每月 100 元以内，按你自己的情况调整。投递分层以「远程优先、线下也可以」为示例前提（见「投递策略」），按你的城市与安排改。</small>
 </div>
@@ -878,7 +1008,11 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </section>
 
 <footer>
-<p style="margin:0 0 10px">版本 2026-12-14（第 25 版，继续检查第 17 轮收尾微修，本地整改，待一次性合并发布）：API 测试在途时清除/保存/别处同步后旧结果不再覆盖新提示；保存恢复后旧的保存失败提示同步更新；只有开始日期时别处清除也会触发关页警告；去掉无实际作用的独立容器 meta。继续检查至此收尾：剩余为真机验证与分享图自托管（待维护者上传 og-cover.png）。不改变学习流程、进度格式与任何打勾数据。第 24 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 29 版，界面优化，本地整改，待一次性合并发布）：独立复查修复：打印样式最终校正（深色模式打印不再白字白纸）、手机端比例条与标题不再裁切折行、日卡列表边框逻辑修正、分隔线加深、视频区焦点环对比补足，残留的终端式眉标与薄荷色按钮一并去除。不改变学习流程、进度格式与任何打勾数据。第 28 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 28 版，界面优化，本地整改，已随第 29 版合并发布）：收尾统一：浮动条按钮圆角、浏览器主题色与分享图同步纸面风格，资源链接改细线分隔，页脚改粗线收束，打印样式与新版式对齐。不改变学习流程、进度格式与任何打勾数据。第 27 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 27 版，界面优化，本地整改，已随第 28 版合并发布）：逐日计划改为列表式细线分隔，天数改衬线数字加竖线；计划总览与项目卡去掉深色大块，深色只保留给视频与代码；卡片圆角统一收小、阴影去除，章节间距拉开。不改变学习流程、进度格式与任何打勾数据。第 26 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 26 版，界面优化，本地整改，已随第 27 版合并发布）：界面去 AI 化第一步：暖纸底与墨色字、单一深绿、衬线标题、细线分隔；去掉背景光晕、渐变与毛玻璃，按钮与标签由胶囊改为小圆角，导航改为下划线指示，进度条改细线。不改变学习流程、进度格式与任何打勾数据。第 25 版及更早的全部功能保留。</p>
+<p style="margin:0 0 10px">版本 2026-12-14（第 25 版，继续检查第 17 轮收尾微修，本地整改，已随第 26 版合并发布）：API 测试在途时清除/保存/别处同步后旧结果不再覆盖新提示；保存恢复后旧的保存失败提示同步更新；只有开始日期时别处清除也会触发关页警告；去掉无实际作用的独立容器 meta。继续检查至此收尾：剩余为真机验证与分享图自托管（待维护者上传 og-cover.png）。不改变学习流程、进度格式与任何打勾数据。第 24 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 24 版，继续检查第 16 轮，本地整改，已随第 25 版合并发布）：API 多标签同步以未保存标记为准，已清除的 Key 不再可能被旧页写回；练习旧加载链失效后立即中止、不再清掉新链；午夜前打开页面跨天也能正确刷新今日状态；API 测试在途禁用按钮、改内容后旧结果不再覆盖；多标签说明与实际机制对齐；别处清除进度时关页警告覆盖全部进度类型。不改变学习流程、进度格式与任何打勾数据。第 23 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 23 版，继续检查第 15 轮，本地整改，已随第 25 版合并发布）：练习环境加载中导入/重置后重跑不再被旧加载链误杀；复制 .env 与保存/测试同一套规范化校验（完整接口地址自动去后缀、Key 空格拦截）；别处清除 API 设置不再清空本页正在填写的内容；带 BOM 的备份文件可正常导入；复制代码提示不再写进隐藏框；撤销恢复的草稿保证落盘；导入预览不再把良性空值误报非法；打印后 Key 按钮标签、搜索清除按钮等状态残留修正。不改变学习流程、进度格式与任何打勾数据。第 22 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 22 版，继续检查第 14 轮，本地整改，已随第 25 版合并发布）：手机日卡标题行改两行布局，标题不再被标签挤压、里程碑/弹性日标签不再溢出裁切；打印全面修正——深色模式与关背景图形时文字不再白字白纸、面试答案打印自动展开、历史版本与按钮不再印出、长笔记/草稿打印不截断；面试题补项目介绍、工具调用、FastAPI 接口、方向动机 4 道开场题；角色卡样本口径与天数标注对齐。不改变学习流程、进度格式与任何打勾数据。第 21 版及更早的全部功能保留。</p>
@@ -2860,7 +2994,7 @@ function downloadProgressBackup(prefix){
     progressCopy.startDate=null;progressCopy.startDateConfirmed=false;progressCopy.startDateUpdatedAt=0;
   }
   progressCopy.lastExport=exportedAt;
-  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v25',exportedAt:exportedAt,progress:progressCopy};
+  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v29',exportedAt:exportedAt,progress:progressCopy};
   var _now=new Date(),_pad=function(n){return (n<10?'0':'')+n;};
   var name=(prefix||'ai45-progress-')+todayStr().replace(/-/g,'')+'-'+_pad(_now.getHours())+_pad(_now.getMinutes())+_pad(_now.getSeconds())+'.json';
   var ok=downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name);
