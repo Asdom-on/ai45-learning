@@ -59,7 +59,7 @@ input,textarea,select{font-size:16px}
 .evwrap{display:contents}
 .evwrap[hidden]{display:none}
 .framehelp{position:absolute;right:10px;top:10px;z-index:3;background:rgba(7,19,12,.88);color:#b8f0cd;font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-@media print{nav,#videoBar,.btnrow,.daytools,.filters,.videoactions,.videohelp,.framehelp,.cockpitmorebtn,.startchoice,#importBox,.exrow,.helpbox,.passconfirm,.exfallback,.ratebtns,.charcount,.draftmsg,.startrow,.savealert,.chev,.foldhint,#precheckStatus{display:none!important}.evrow a{display:none!important}.checkline input{accent-color:#000}body{background:#fff;color:#000;font-size:13px}.wrap{max-width:none;padding:0}.card,.cockpit,.apibox,.precheck{break-inside:avoid;border-color:#999;box-shadow:none}.day{break-inside:auto;border-color:#999;box-shadow:none}.dbody{display:block!important}.cockpitmorebody{display:block!important}a{color:#000;text-decoration:underline}.videoframe{display:none}.videobox{background:#fff;color:#000;border:1px solid #999}.videobox h4,.videometa,.watchline{color:#000}.videometa b,.watchline b{color:#000}.res a::after,.jd .src a::after,footer a::after{content:" (" attr(href) ")";font-size:11px;word-break:break-all}.codearea,.notebox textarea,.helpbox textarea{height:auto;overflow:visible}section{padding-top:24px}h2,.weekhead,.day>button{break-after:avoid}}
+@media print{nav,#videoBar,.apibox,#api,.btnrow,.daytools,.filters,.videoactions,.videohelp,.framehelp,.cockpitmorebtn,.startchoice,#importBox,.exrow,.helpbox,.passconfirm,.exfallback,.ratebtns,.charcount,.draftmsg,.startrow,.savealert,.chev,.foldhint,#precheckStatus{display:none!important}.evrow a{display:none!important}.checkline input{accent-color:#000}body{background:#fff;color:#000;font-size:13px}.wrap{max-width:none;padding:0}.card,.cockpit,.apibox,.precheck{break-inside:avoid;border-color:#999;box-shadow:none}.day{break-inside:auto;border-color:#999;box-shadow:none}.dbody{display:block!important}.cockpitmorebody{display:block!important}a{color:#000;text-decoration:underline}.videoframe{display:none}.videobox{background:#fff;color:#000;border:1px solid #999}.videobox h4,.videometa,.watchline{color:#000}.videometa b,.watchline b{color:#000}.res a::after,.jd .src a::after,footer a::after{content:" (" attr(href) ")";font-size:11px;word-break:break-all}.codearea,.notebox textarea,.helpbox textarea{height:auto;overflow:visible}section{padding-top:24px}h2,.weekhead,.day>button{break-after:avoid}}
 .lede{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:840px;margin:0}
 .verdict{margin-top:26px;background:var(--code);color:#e8f5ec;border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
 .verdict .vt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color:var(--codeink);font-size:13px;margin-bottom:8px}
@@ -460,8 +460,8 @@ body{background-image:radial-gradient(900px 420px at 85% -80px,color-mix(in srgb
 #progBar{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--aux)))}
 nav a.active{background:var(--accent);color:var(--accent-ink)}
 .day.open{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 6px 20px rgba(20,40,28,.08)}
-#backTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:19px;font-weight:900;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
-#backTop.show{opacity:1;pointer-events:auto;transform:none}
+#backTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:19px;font-weight:900;cursor:pointer;box-shadow:var(--shadow);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+#backTop.show{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .2s,transform .2s}
 @media (hover:hover){.wcard,.btnrow button,.apibox button,.filters button,.daytools button,.exrow button{transition:transform .15s,border-color .15s,box-shadow .15s}.wcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.btnrow button:hover,.apibox button:hover,.filters button:hover,.daytools button:hover,.exrow button:hover{transform:translateY(-1px)}}
 body:has(#videoBar:not([hidden])) #backTop{display:none}
 @media (max-width:720px){#continueBtn{flex:1 1 100%;min-height:52px;font-size:16px}}
@@ -476,9 +476,9 @@ body:has(#videoBar:not([hidden])) #backTop{display:none}
 <main class="wrap">
 <noscript><div class="noscriptbox" role="alert"><b>需要开启 JavaScript：</b>本页的 45 天逐日计划、站内视频、练习判题与打勾进度都由 JavaScript 在你的浏览器里运行和保存，当前浏览器禁用了它，所以这些内容无法显示。请在浏览器设置里允许本站点运行 JavaScript 后刷新，或换一个浏览器打开；下方的使用说明与计划总览文字仍可阅读。</div></noscript>
 
-<div class="cockpit" id="cockpit">
+<div class="cockpit" id="cockpit" tabindex="-1">
 <h1>AI 应用开发与运维 45 天计划<span class="h1sub">今日学习</span></h1>
-<p class="versionline" title="版本 2026-12-14（第 8 版）">版本 2026-12-14（第 8 版）</p>
+<p class="versionline" title="版本 2026-12-14（第 9 版）">版本 2026-12-14（第 9 版）</p>
 <div class="savealert" id="saveAlert" role="alert" hidden></div>
 <div class="startchoice" id="startChoice" hidden>
 <p><b>第一次来？先选你的开始方式</b>（之后随时能在下方「备份与设置」里改开始日期，进度不丢）：</p>
@@ -544,7 +544,7 @@ body:has(#videoBar:not([hidden])) #backTop{display:none}
 <li><b>导入进度：</b>选之前导出的 JSON 文件恢复进度。选完不会立刻写入，先弹出<b>导入预览</b>对比文件和当前进度，你再选：<b>合并导入（推荐）</b>=两边打勾取并集、笔记/草稿/证据保留更长的一份、开始日期保持当前；注意合并不会同步删除——一边删掉的笔记或取消的打勾，合并后可能被另一边「复活」，想让删除生效请用覆盖导入。<b>覆盖导入</b>=用文件完全替换当前进度（合并与覆盖前都会先自动下载一份当前进度的备份）；<b>取消</b>=什么都不改。预览会列清文件与当前浏览器各自的任务、验收、笔记、草稿、证据、自评、复盘、预检数量，并具体算出合并会新增多少、覆盖会删掉当前多少，并提示有多少条非法/超长内容会被丢弃或截断。合并时自评以当前浏览器为准、开始日期保持当前设置（已确认或未确认状态都不变）；覆盖时全部以文件为准（包括开始日期的确认状态）。文件里开始日期缺失、为 null 或不是真实日期时，预览会统一标注为「未确认」，覆盖后按滚动示例展示、需要你重新确认，不会拿当前日期冒充文件日期；旧版备份没有确认标记时，预览会说明推断方式。导入完成后旧的练习输出、提问模板、展开状态、搜索/阶段筛选、待确认预览和正在播的视频会被清理，不残留到新进度上。</li>
 <li><b>导出日历提醒 .ics：</b>按当前开始日期生成 45 条每天当地时间 9:00（提前 10 分钟提醒）的日历文件；时间是浮动的、不绑定时区，换时区旅行后仍按当地 9:00 提醒。每条提醒里都带回本页公开链接，点开即可回到学习页。<b>本地文件用户注意：</b>提醒里的链接打开的是公开链接版，它的进度与你本地文件里的进度互不相通、不会自动跟随（两边是两份独立进度）；想点提醒就在公开链接继续学，先在本地文件里「导出进度」、再到公开链接「导入进度」迁移一次，之后统一只在一处学，或继续用本地文件、只把提醒当闹钟。开始日期未确认时不能导出日历（示例日期只用于展示，不能拿来生成提醒），先确认开始日期再导出。导入手机/电脑日历后每天到点提醒你学习。改了开始日期重新导出再导入即可：每条提醒的编号固定不变、版本号每次导出递增，多数日历会把旧提醒更新到新日期而不是重复添加（从旧版文件第一次换新版时若出现重复，删掉旧的那组一次即可）。编号对所有人相同：发给别人导入各自的日历互不影响，但导入同一个共享日历时后导入的会覆盖先导入的那组。</li>
 <li><b>今日打卡：</b>手动记一次今天学过。平时勾任务/验收/视频/复盘/预检都会自动打卡（记在实际日历日期上，取消打勾不会删打卡），这个按钮是给「今天只看了视频没打勾」这类情况补记的。写笔记、做自评、填证据、写代码草稿不会触发打卡。</li>
-<li><b>分享本站：</b>把本站链接发给想一起学的人。手机上优先唤起系统分享面板，不支持的浏览器会自动复制链接。对方打开后是他们自己的空白进度，与你的互不影响；分享的只是网址，不含你的进度、笔记或 API 设置。</li>
+<li><b>分享本站：</b>把本站链接发给想一起学的人。手机上优先唤起系统分享面板，不支持或分享失败的浏览器会自动复制链接。对方打开后是他们自己的空白进度，与你的互不影响；分享的只是网址，不含你的进度、笔记或 API 设置。</li>
 <li><b>回到顶部按钮（页面右下角 ↑，向下滚动一段后出现）：</b>点它平滑滚回首屏「今日学习」。顶部导航还会高亮你当前正在看的分区；不在输入框里打字时按键盘 <code>/</code> 可直接跳到逐日计划搜索框。</li>
 <li><b>重置进度：</b>清空全部任务/验收/视频/预检/复盘打勾、笔记、练习草稿、证据、自评和打卡记录，从零开始（API 设置、开始日期、界面折叠偏好和上次导出记录保留）；第一次点击时还会显示上次导出备份的时间。防误触：要点两次，第一次点变成「再点一次确认清空」，4 秒不点自动失效；确认清空前会自动下载一份备份，并出现「撤销重置」可恢复（刷新页面后撤销失效，用自动下载的备份导入）；重置同时会清掉练习输出、提问模板、展开状态、搜索/阶段筛选、待确认的导入预览和正在播的视频；开始日期的确认状态保留（未确认仍是未确认，不会因重置被示例日期冒充）。重置后若已产生新进度再点撤销，会先二次确认并自动备份新进度，不会悄悄覆盖。</li>
 <li><b>我的开始日期 + 按这个日期排 45 天：</b>选你真正开始学的那天，点按钮后 45 天的日期、阶段范围、打卡日历全部平移，已有进度不丢。没确认开始日期前，页面按滚动示例日期（打开页面约一周后）排期预览，不算落后、也不会显示「已结束」，示例日期只展示、不保存为开始日期、导出时记为未确认；确认后就按你自己的日期算，之后日期不会随打开时间平移。</li>
@@ -669,7 +669,7 @@ body:has(#videoBar:not([hidden])) #backTop{display:none}
 <h2>大模型 API 空位（自己填）</h2>
 <p>这里不预设任何一家。把你选的服务商接口地址、模型名和 Key 填进来，只保存在本浏览器，保存本身不发网络请求；写代码时复制到项目 <code>.env</code>，绝不提交 GitHub。别人打开这个网站，填的是他们自己的。<b>注意：Key 以明文保存在本浏览器 localStorage，同一浏览器资料的使用者、扩展和开发者工具都能读到；共享电脑不要保存，用完点「清除」。</b>点「测试连接」并二次确认后，浏览器会向你填写的主机发送请求（填了 Key 会带上 Key），只填你信任的服务商地址；非本机的明文 http 地址保存时会警告、测试时会拒绝发送 Key。</p>
 <div class="apigrid">
-<label>接口地址 base_url<input id="apiBase" type="url" placeholder="https://…/v1" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>接口地址 base_url<input id="apiBase" type="url" inputmode="url" placeholder="https://…/v1" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <label>模型名 model<input id="apiModel" type="text" placeholder="模型名" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <label>API Key<input id="apiKey" type="password" placeholder="只存本浏览器" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 </div>
@@ -720,7 +720,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 <p class="sub">每一天都写清主题、站内视频、具体任务、学习资源（官方文档优先，商业平台已标注可能收费）和验收标准，45 天可自由点开、不锁进度。视频为 B 站公开教学视频的官方嵌入，点击才加载、弹幕已关闭；<b>手机上站内播放器常被 B 站限制，请点每个视频里的「在B站打开观看」去 B 站看（可能唤起 App，也可能打开移动网页，取决于设备设置）</b>，看完回来打勾即可，「尝试站内播放」只是备选；电脑上站内播放，清晰度由 B 站按你的登录状态决定，若模糊，用每个视频旁的「在B站原站高清观看」去原站看，或在播放器里手动切清晰度 / 登录B站；站内播放器加载超时会出现兜底提示（提示消失只代表播放器框架加载出来，不保证能播，黑屏/转圈/报错就点「在B站打开观看」）；其中 40 天为对题视频，第 28、29、34、43、45 天当天无完全对题视频，用最接近的阶段视频替代并已在卡片里标注。任务里的分钟数是参考配比，加上视频预计观看后总量尽量控制在 4–5 小时；做得快就把多余时间投入当天的「验收」打磨，不要提前跳天——后面的天数默认前一天已过关。其中<b>第 1、8、17、27 天是轻量弹性日</b>（卡片上有黄色标识）：这四天本身仍有当天任务（不再假装「不加新任务」），但任务量偏轻、且内置补漏协议——落后时先用这天补前面的核心任务与验收，跟得上就正常推进。每天卡片标注了任务分钟 + 视频预计观看分钟与必看范围，第 6 天视频按整集 90 分钟计入预算（1.5 倍速约 60 分钟）；第 20、30、42、44 天总量超 5 小时，超出的部分已明确标为可延后并写清移到哪天补，只做核心任务加视频都在 5 小时内，不要硬撑全做；任务分「核心 / 可延后」，状态差时照卡片里的 30 分钟保底版做，不要整天放弃。</p>
 <div class="filters" id="weekFilters"></div>
 <div class="daytools">
-<input id="daySearch" type="search" placeholder="搜索第几天、主题、任务、资源、笔记、证据、草稿、练习或命令，多词空格隔开…" aria-label="搜索逐日计划" title="快捷键：按 / 快速聚焦搜索框">
+<input id="daySearch" type="search" enterkeyhint="search" placeholder="搜索第几天、主题、任务、资源、笔记、证据、草稿、练习或命令，多词空格隔开…" aria-label="搜索逐日计划" title="快捷键：按 / 快速聚焦搜索框">
 <button id="expandBtn" type="button" aria-expanded="false">全部展开</button>
 <button id="searchClearBtn" type="button" hidden>清除搜索</button><span id="dayCount" aria-live="polite"></span>
 </div>
@@ -819,6 +819,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </section>
 
 <footer>
+<p style="margin:0 0 10px">版本 2026-12-14（第 9 版，定时检查第 1 轮，分支整改第一版，待与下一版一起合并发布）：修复 7 张阶段卡片点击无反应（监听注册位置错误）；多标签清除进度后在本页导入/重置恢复，保存不再被误暂停；导入、重置、撤销重置、改开始日期、今日打卡在本地存储写入失败时不再误报成功，会明确提示先导出备份；打印/存 PDF 不再带出 API 设置区，Key 输入框打印前强制恢复密文；修复 45 个笔记框引导文字不显示；导入预览焦点落在预览框而非合并按钮，防误按回车；回到顶部按钮不可见时不再被键盘聚焦，跳过导航链接真正移交焦点；系统分享失败自动回退复制链接，中文输入法组词时按 / 不再误跳搜索；证据框与接口地址框补移动键盘优化；B 站播放器去掉 autoplay 权限。不改变学习流程、进度格式与任何打勾数据。第 8 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 8 版，分支整改第二版，与第 7 版一起合并发布）：面向多人使用的便利与界面优化——首屏新增「分享本站」按钮（手机优先唤起系统分享，不支持时复制链接）；长页面新增回到顶部按钮与导航当前位置高亮；键盘用户可用跳过导航链接直达今日学习，搜索框可用 / 快捷键聚焦；去掉仅剩的两处内联点击处理，按钮类型统一补齐，为后续内容安全策略留路；链接失效与问题反馈改为 GitHub Issues 入口，不再无处反馈；分享图改为本站自托管并保留原图兜底；新增友好的 404 页面、robots 与站点地图；界面做克制的视觉升级（驾驶舱渐变、进度条渐变、卡片悬停与展开状态强调），不改变学习流程、进度格式与任何打勾数据。独立复查后又补齐：超长文本不再拖垮全部保存、导出笔记按纯文本转义、API Key 明文风险提示与 30 秒自动隐藏、多标签清除后旧页不再把数据写回、搜索防抖与清除按钮、跨午夜自动刷新今日状态、提问模板覆盖确认。 第 7 版的安全修复与第 6 版的全部功能保留。</p>
 <b>未核实 / 局限</b>
 <ul>
@@ -959,11 +960,7 @@ function refreshDisplayStartDate(){
     displayRerenderQueued=true;
     setTimeout(function(){
       displayRerenderQueued=false;
-      renderToday();renderWeekCards();
-document.getElementById('weekCards').addEventListener('click',function(e){
-  var b=e.target.closest?e.target.closest('[data-weekcard]'):null;
-  if(b)jumpWeek(parseInt(b.dataset.weekcard,10));
-});renderDays();renderReview();renderNotesSummary();renderCockpitExtras();
+      renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();renderCockpitExtras();
     },0);
   }
   return startDateStr;
@@ -1269,7 +1266,12 @@ function touchCheckin(){store.checkins[todayStr()]=1;capCheckins(store.checkins)
 var store=loadStore();
 refreshDisplayStartDate();
 renderWeekCards(); /* 首次渲染时还不知道已确认日期，载入后按真实排期重排阶段卡 */
-function saveStore(force){persistStore(force);updateProgress();renderCockpitExtras();refreshPassWarns();}
+/* 阶段卡点击只注册一次（委托到容器，重渲染不丢）：点卡筛选到该阶段并滚动到逐日计划 */
+document.getElementById('weekCards').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-weekcard]'):null;
+  if(b)jumpWeek(parseInt(b.dataset.weekcard,10));
+});
+function saveStore(force){var ok=persistStore(force);updateProgress();renderCockpitExtras();refreshPassWarns();return ok;}
 /* 笔记/草稿/证据输入防抖落盘：打字时先存内存，停 400ms 再写 localStorage，
    切后台/关页面时强制落盘，避免最后一句没存上。 */
 var saveTimer=null,notesTimer=null;
@@ -1441,7 +1443,7 @@ function todayIndex(){
   var startUTC=Date.UTC(+p[0],+p[1]-1,+p[2]);
   return Math.round((todayUTC-startUTC)/86400000);
 }
-function readUiState(){try{return JSON.parse(localStorage.getItem('ai45-ui-v1')||'{}');}catch(e){return {};}}
+function readUiState(){try{var u=JSON.parse(localStorage.getItem('ai45-ui-v1')||'{}');return isPlainObj(u)?u:{};}catch(e){return {};}}
 function writeUiState(patch){
   try{var u=readUiState();Object.keys(patch).forEach(function(k){
     if(patch[k]===null)delete u[k];else u[k]=patch[k];});
@@ -1591,7 +1593,7 @@ function loadVideo(i){
   iframe.setAttribute('allowfullscreen','true');
   iframe.setAttribute('webkitallowfullscreen','true');
   iframe.setAttribute('mozallowfullscreen','true');
-  iframe.setAttribute('allow','fullscreen; encrypted-media; picture-in-picture; autoplay');
+  iframe.setAttribute('allow','fullscreen; encrypted-media; picture-in-picture');
   iframe.setAttribute('scrolling','no');
   iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
   iframe.setAttribute('frameborder','0');
@@ -1795,7 +1797,7 @@ return dt.m+'月'+dt.d+'日 '+dt.w+' · 任务约'+taskMin+'分钟 + 视频约'+
 function evidenceWrapInnerHTML(i,ev){
   return (MILESTONE[i+1]?'<span class="evhint"><b>★ 里程碑日证据：</b>这天有真产出，填'+esc(MILESTONE[i+1])+'。45 天只有 14 个里程碑日要填，日常日子不用。</span>'
     :'<span class="evhint"><b>旧证据（非里程碑日）：</b>这是以前填的证据，可继续编辑，清空即删除。</span>')+
-  '<input type="text" data-evidence="'+i+'" value="'+escAttr(ev)+'" placeholder="验收证据链接'+(MILESTONE[i+1]?'：'+escAttr(MILESTONE[i+1]):'')+'（自动保存）" aria-label="第'+(i+1)+'天验收证据链接">'+
+  '<input type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" data-evidence="'+i+'" value="'+escAttr(ev)+'" placeholder="验收证据链接'+(MILESTONE[i+1]?'：'+escAttr(MILESTONE[i+1]):'')+'（自动保存）" aria-label="第'+(i+1)+'天验收证据链接">'+
   '<span class="charcount" data-countfor="evidence-'+i+'"></span>'+
   '<span data-evlink="'+i+'">'+(safeEvidenceUrl(ev)?'<a href="'+escAttr(safeEvidenceUrl(ev))+'" target="_blank" rel="noopener noreferrer">打开证据 ↗</a>':'')+'</span>';
 }
@@ -1835,7 +1837,7 @@ return '<button type="button" class="r-'+r[0]+'" data-rate="'+i+'-'+r[0]+'" aria
 '</span></div>'+
 '<div class="passwarn" data-warn="'+i+'" hidden></div></div>'+
 '<div class="notebox"><h4>今日笔记 / 卡点（自动保存到本浏览器） <span class="charcount" data-countfor="note-'+i+'"></span></h4>'+
-'<textarea data-note="'+i+'" rows="3" aria-label="第'+(i+1)+'天今日笔记" placeholder=""学完写三行：今天搞懂了什么、卡在哪、明天先补什么…">'+esc(store.notes[i]||'')+'</textarea></div>'+
+'<textarea data-note="'+i+'" rows="3" aria-label="第'+(i+1)+'天今日笔记" placeholder="学完写三行：今天搞懂了什么、卡在哪、明天先补什么…">'+esc(store.notes[i]||'')+'</textarea></div>'+
 helpHTML(i)+
 '</div></div>';
 });
@@ -2284,11 +2286,12 @@ document.getElementById('calGrid').addEventListener('click',function(e){
 function applyStartDate(v,msg){
   if(!isValidDateStr(v)){document.getElementById('ioMsg').textContent='✕ 开始日期「'+(v||'空')+'」不是一个真实存在的日期（比如 2 月 30 日不存在），没有改动。请用日期选择器重新选一天。';return;}
   store.startDate=v;store.startDateConfirmed=true;store.startDateUpdatedAt=Date.now();startDateStr=v;
-  writeUiState({startConfirmed:1,startUnconfirmed:null,startChoiceDone:1});
   var sdDirty=document.getElementById('startDate');if(sdDirty)sdDirty.dataset.dirty='';
   var sc=document.getElementById('startChoice');if(sc)sc.hidden=true;
-  saveStore();renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();
-  document.getElementById('ioMsg').textContent=msg||('✓ 已按 '+v+' 重新排 45 天（到 '+fmtDate(dateOfDay(44))+'），原有进度保留。');
+  var startSavedOk=saveStore();
+  if(startSavedOk)writeUiState({startConfirmed:1,startUnconfirmed:null,startChoiceDone:1});
+  renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();
+  document.getElementById('ioMsg').textContent=startSavedOk?(msg||('✓ 已按 '+v+' 重新排 45 天（到 '+fmtDate(dateOfDay(44))+'），原有进度保留。')):('⚠ 开始日期已按 '+v+' 排好，但没能写入浏览器本地存储（见上方红色报警）：刷新后可能回到之前的日期，请立刻点「导出进度」备份，或换普通窗口重新设置。');
 }
 document.getElementById('startDate').addEventListener('input',function(){this.dataset.dirty='1';});
 document.getElementById('startSave').onclick=function(){
@@ -2366,8 +2369,8 @@ document.getElementById('icsBtn').onclick=function(){
   document.getElementById('ioMsg').textContent=icsOk?('✓ 已触发下载 '+icsName+'（请到浏览器下载列表确认）：按开始日期 '+startDateStr+' 生成 45 条提醒，每天当地时间 9:00 开始、提前 10 分钟提醒（浮动时间，不绑定时区，换时区旅行后仍按当地 9:00 提醒）。每条提醒都带回本页公开链接——注意：若你平时用本地文件版学习，点提醒打开的是公开链接版，那里的进度与本地文件互不相通、不会自动跟随；想在公开链接继续学，先在本地文件里「导出进度」再到公开链接「导入进度」，或统一只在一处学习。把文件导入手机/电脑日历即可；想换时间，在日历里改这一组事件的开始时间。改了开始日期重新导出再导入即可：每条提醒编号固定且版本号递增，多数日历会更新旧提醒而不是重复添加（第一次从旧版文件换过来若重复，删旧组一次）。注意：编号对所有人相同——把文件发给别人导入各自的日历互不影响，但若导入同一个共享日历，后导入的会覆盖先导入的那组；想在同一日历保留两组，请先删旧组或导入不同日历。'+downloadEnvHint()):'✕ 日历文件下载被浏览器拒绝，请换普通窗口或电脑浏览器重试。';
 };
 document.getElementById('checkinBtn').onclick=function(){
-  touchCheckin();saveStore();
-  document.getElementById('ioMsg').textContent='✓ 今日已打卡。勾任务/验收/视频/复盘/预检也会自动打卡（记在实际日期上）。';
+  touchCheckin();var checkinOk=saveStore();
+  document.getElementById('ioMsg').textContent=checkinOk?'✓ 今日已打卡。勾任务/验收/视频/复盘/预检也会自动打卡（记在实际日期上）。':'⚠ 打卡没能写入浏览器本地存储（见上方红色报警），关掉页面就会丢；请先点「导出进度」备份，或换普通窗口再打卡。';
 };
 
 /* ===== 每周复盘 ===== */
@@ -2553,7 +2556,7 @@ function downloadProgressBackup(prefix){
     progressCopy.startDate=null;progressCopy.startDateConfirmed=false;progressCopy.startDateUpdatedAt=0;
   }
   progressCopy.lastExport=exportedAt;
-  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v8',exportedAt:exportedAt,progress:progressCopy};
+  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-14-v9',exportedAt:exportedAt,progress:progressCopy};
   var name=(prefix||'ai45-progress-')+todayStr().replace(/-/g,'')+'.json';
   var ok=downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name);
   var savedLocal=true;
@@ -2697,8 +2700,9 @@ document.getElementById('importFile').addEventListener('change',function(){
           (bk.ok?'合并前的当前进度已自动备份为 '+bk.name+'（请到下载列表确认）。'+downloadEnvHint():'⚠ 合并前的自动备份下载被浏览器拒绝；合并本身不删当前内容，但若导错文件，新增内容需手动取消。')));
       };
       box.scrollIntoView({behavior:scrollBehavior(),block:'center'});
-      var mergeBtn=document.getElementById('importMerge');
-      if(mergeBtn){try{mergeBtn.focus({preventScroll:true});}catch(err){mergeBtn.focus();}}
+      /* 焦点落在预览框本身（不是合并按钮）：先读完对比再选，防误按回车直接导入 */
+      box.setAttribute('tabindex','-1');box.setAttribute('role','group');box.setAttribute('aria-label','导入预览，确认后再选择合并导入、覆盖导入或取消');
+      try{box.focus({preventScroll:true});}catch(err){box.focus();}
     }catch(e){document.getElementById('ioMsg').textContent='✕ 导入失败：'+(e&&e.message?e.message:'文件不是本网站导出的进度 JSON。')+'当前进度没有改动。';}
   };
   reader.readAsText(f);this.value='';
@@ -2734,16 +2738,16 @@ function clearTransientState(){
   document.querySelectorAll('.exbox .draftmsg').forEach(function(el){el.textContent='写一半离开也没关系，草稿会自动保存';});
 }
 function afterImport(msg){
-  storeLoadFailed=false;
+  storeLoadFailed=false;storeDeletedElsewhere=false;
   refreshDisplayStartDate();
   var sc=document.getElementById('startChoice');if(sc)sc.hidden=true;
   if(store.startDateConfirmed)writeUiState({startConfirmed:1,startUnconfirmed:null,startChoiceDone:1});
   else writeUiState({startConfirmed:null,startUnconfirmed:1,startChoiceDone:1});
   clearTransientState();
-  saveStore(true);renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();
+  var savedOk=saveStore(true);renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();
   document.querySelectorAll('#precheck input[type=checkbox]').forEach(function(c,idx){c.checked=!!store.pre[idx];});
   updatePrecheckFold();
-  var io=document.getElementById('ioMsg');io.textContent=msg;
+  var io=document.getElementById('ioMsg');io.textContent=savedOk?msg:(msg+' ⚠ 但没能写入浏览器本地存储（见上方红色报警）：当前页面里是导入后的进度，关掉页面就会丢，请立刻点「导出进度」存一份 JSON，再换普通窗口导入。');
   try{io.focus({preventScroll:true});}catch(err){}
 }
 var resetArmTimer=null,resetUndoSnapshot=null,resetBaseline=null;
@@ -2769,20 +2773,20 @@ document.getElementById('resetBtn').onclick=function(){
   var backup=wasLoadFailed?null:downloadProgressBackup('ai45-progress-before-reset-');
   var keepStart=store.startDate,keepConfirmed=store.startDateConfirmed,
       keepStartUpd=store.startDateUpdatedAt,keepExport=store.lastExport;
-  storeLoadFailed=false;
+  storeLoadFailed=false;storeDeletedElsewhere=false;
   store=normalizeStore({startDate:keepStart,startDateConfirmed:keepConfirmed,
     startDateUpdatedAt:keepStartUpd,lastExport:keepExport});
   refreshDisplayStartDate();
   btn.dataset.arm='';btn.textContent='重置进度';btn.classList.remove('armconfirm');
   clearTransientState();
-  saveStore(true);renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();
+  var resetSavedOk=saveStore(true);renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();
   resetBaseline=JSON.stringify(store);
   document.querySelectorAll('#precheck input[type=checkbox]').forEach(function(c){c.checked=false;});
   updatePrecheckFold();
   document.getElementById('resetUndoBtn').hidden=wasLoadFailed;
-  msg.textContent=wasLoadFailed?
+  msg.textContent=(resetSavedOk?'':'⚠ 清空后的状态没能写入浏览器本地存储（见上方红色报警），刷新后旧进度可能还在；请换普通窗口重新打开确认。 ')+(wasLoadFailed?
     '✓ 已清空并重新开始。提醒：重置前进度读取失败，没有生成自动备份（空状态备份没有意义），浏览器里原有旧数据已被覆盖；如果你手里有以前导出的备份，仍可用「导入进度」恢复。':
-    ('✓ 进度已清空。'+(backup&&backup.ok?'清空前的备份已触发下载 '+backup.name+'（不含 API Key，请到下载列表确认）；后悔了点「撤销重置」恢复（刷新页面后撤销失效，改用导入那份备份）。'+downloadEnvHint():'⚠ 清空前的自动备份下载被浏览器拒绝，但仍可点「撤销重置」恢复（刷新后失效）。'));
+    ('✓ 进度已清空。'+(backup&&backup.ok?'清空前的备份已触发下载 '+backup.name+'（不含 API Key，请到下载列表确认）；后悔了点「撤销重置」恢复（刷新页面后撤销失效，改用导入那份备份）。'+downloadEnvHint():'⚠ 清空前的自动备份下载被浏览器拒绝，但仍可点「撤销重置」恢复（刷新后失效）。')));
 };
 document.getElementById('resetUndoBtn').onclick=function(){
   if(!resetUndoSnapshot)return;
@@ -2804,12 +2808,12 @@ document.getElementById('resetUndoBtn').onclick=function(){
     store=normalizeStore(snap.store);
     refreshDisplayStartDate();
   }catch(e){document.getElementById('ioMsg').textContent='✕ 撤销失败：暂存快照损坏，请用重置前自动下载的备份文件导入恢复。';return;}
-  resetUndoSnapshot=null;resetBaseline=null;this.hidden=true;storeLoadFailed=false;
+  resetUndoSnapshot=null;resetBaseline=null;this.hidden=true;storeLoadFailed=false;storeDeletedElsewhere=false;
   clearTransientState();
-  saveStore(true);renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();
+  var undoSavedOk=saveStore(true);renderToday();renderWeekCards();renderDays();renderReview();renderNotesSummary();
   document.querySelectorAll('#precheck input[type=checkbox]').forEach(function(c,idx){c.checked=!!store.pre[idx];});
   updatePrecheckFold();
-  document.getElementById('ioMsg').textContent='✓ 已撤销重置，进度恢复到清空前。'+(undoBackup?(undoBackup.ok?'覆盖掉的重置后新进度已自动备份为 '+undoBackup.name+'（请到下载列表确认），需要时可用「导入进度」找回。':'⚠ 重置后新进度的自动备份下载被浏览器拒绝，那部分新进度已无法恢复。'):'');
+  document.getElementById('ioMsg').textContent=(undoSavedOk?'✓ 已撤销重置，进度恢复到清空前。':'⚠ 已撤销重置，但恢复的进度没能写入浏览器本地存储（见上方红色报警）：关掉页面就会丢，请立刻点「导出进度」存一份 JSON。')+(undoBackup?(undoBackup.ok?'覆盖掉的重置后新进度已自动备份为 '+undoBackup.name+'（请到下载列表确认），需要时可用「导入进度」找回。':'⚠ 重置后新进度的自动备份下载被浏览器拒绝，那部分新进度已无法恢复。'):'');
   var rb=document.getElementById('resetBtn');
   if(rb){try{rb.focus({preventScroll:true});}catch(err){}}
 };
@@ -3014,6 +3018,8 @@ function loadApi(){
 
 var printOpenedDetails=[];
 window.addEventListener('beforeprint',function(){
+  /* 打印不带 API 设置：打印样式已隐藏整个 API 区，这里再把 Key 输入框强制恢复密文 */
+  var ak=document.getElementById('apiKey');if(ak)ak.type='password';
   printOpenedDetails=[];
   document.querySelectorAll('details:not([open])').forEach(function(d){printOpenedDetails.push(d);d.open=true;});
   var more=document.getElementById('cockpitMore');
@@ -3142,7 +3148,7 @@ b.classList.add('on');b.setAttribute('aria-pressed','true');renderJD(b.dataset.f
   if(shareBtn)shareBtn.onclick=function(){
     var url='https://asdom-on.github.io/ai45-learning/';
     var data={title:'AI 应用开发与运维 45 天计划',text:'45 天双线学习计划：主线 AI 应用开发，辅线 AI 运维/模型部署，每天 4–5 小时，进度各自保存在自己浏览器。',url:url};
-    if(navigator.share){navigator.share(data).catch(function(){});return;}
+    if(navigator.share){navigator.share(data).catch(function(err){if(err&&err.name==='AbortError')return;copyText(url,document.getElementById('ioMsg'),'✓ 系统分享没成功，本站链接已复制，发给想一起学的人即可（各自进度互不影响）');});return;}
     copyText(url,document.getElementById('ioMsg'),'✓ 本站链接已复制，发给想一起学的人即可（各自进度互不影响）');
   };
   var backTop=document.getElementById('backTop');
@@ -3164,7 +3170,7 @@ b.classList.add('on');b.setAttribute('aria-pressed','true');renderJD(b.dataset.f
     Object.keys(byId).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
   }
   document.addEventListener('keydown',function(e){
-    if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
     var t=e.target,tag=t&&t.tagName;
     if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;
     var search=document.getElementById('daySearch');
