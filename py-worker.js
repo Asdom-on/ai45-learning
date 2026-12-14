@@ -6,6 +6,8 @@ var pyodideRef=null;
 self.onmessage=function(e){
   var d=e.data||{};
   if(d.type==='init'){
+    var ALLOWED_BASES=['https://cdn.jsdelivr.net/pyodide/v0.26.4/full/','https://unpkg.com/pyodide@0.26.4/','https://fastly.jsdelivr.net/pyodide/v0.26.4/full/','https://gcore.jsdelivr.net/pyodide/v0.26.4/full/'];
+    if(ALLOWED_BASES.indexOf(d.base)<0){self.postMessage({type:'init-error',message:'运行环境来源不在允许列表'});return;}
     try{
       importScripts(d.base+'pyodide.js');
       if(!self.loadPyodide)throw new Error('初始化函数缺失');
@@ -19,6 +21,7 @@ self.onmessage=function(e){
       self.postMessage({type:'init-error',message:String(err&&err.message||err)});
     }
   }else if(d.type==='run'){
+    if(!pyodideRef){self.postMessage({type:'result',ok:false,output:'运行环境尚未就绪，请重试。'});return;}
     var buf=[],bufLen=0,bufTruncated=false;
     function pushOut(t){t=String(t);if(bufLen>=20000){bufTruncated=true;return;}
       var room=20000-bufLen;
