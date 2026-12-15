@@ -643,19 +643,33 @@ section{padding-top:24px}
 .stat{border-top:1px solid #999}
 }
 
+
+/* ===== v31 模拟面试官问答 ===== */
+.mockbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.mockbar button{border-radius:6px;font-weight:700;min-height:44px;padding:10px 18px;cursor:pointer;font:inherit;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
+.mockdraw{border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--panel);border-radius:4px;padding:16px 18px;margin:0 0 16px}
+.mockdraw .mockgroup{color:var(--muted);font-size:13px;margin:0 0 6px}
+.mockdraw .mockq{font-size:18px;font-weight:700;margin:0;line-height:1.6}
+.mockfold{border-top:1px solid var(--line)}
+.mockfold:last-of-type{border-bottom:1px solid var(--line)}
+.mockfold>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font-weight:700;padding:6px 2px;list-style:none}.mockfold>summary::-webkit-details-marker{display:none}.mockfold>summary::after{content:'▸';margin-left:auto;color:var(--muted)}.mockfold[open]>summary::after{content:'▾'}
+.mockfold>summary .mockwhen{color:var(--muted);font-weight:400;font-size:13px}
+.mockfold ol{margin:4px 0 16px;padding-left:26px}
+.mockfold li{margin:8px 0;line-height:1.7}
+@media print{.mockbar button{display:none!important}.mockfold>ol{display:block!important}}
 </style>
 </head>
 <body>
 <a class="skiplink" href="#cockpit">跳到今日学习</a>
 <nav aria-label="页面导航"><div class="navin">
-<a href="#cockpit">今日学习</a><a href="#guide">使用说明</a><a href="#verdict">计划总览</a><a href="#api">API 设置</a><a href="#precheck">环境预检</a><a href="#weeks">7个阶段</a><a href="#review">每周复盘</a><a href="#daily">45天逐日计划</a><a href="#notes">笔记汇总</a><a href="#interview">面试</a>
+<a href="#cockpit">今日学习</a><a href="#guide">使用说明</a><a href="#verdict">计划总览</a><a href="#api">API 设置</a><a href="#precheck">环境预检</a><a href="#weeks">7个阶段</a><a href="#review">每周复盘</a><a href="#daily">45天逐日计划</a><a href="#notes">笔记汇总</a><a href="#interview">面试</a><a href="#mock">模拟面试</a>
 </div></nav>
 <main class="wrap">
 <noscript><div class="noscriptbox" role="alert"><b>需要开启 JavaScript：</b>本页的 45 天逐日计划、站内视频、练习判题与打勾进度都由 JavaScript 在你的浏览器里运行和保存，当前浏览器禁用了它，所以这些内容无法显示。请在浏览器设置里允许本站点运行 JavaScript 后刷新，或换一个浏览器打开；下方的使用说明与计划总览文字仍可阅读。</div></noscript>
 
 <div class="cockpit" id="cockpit" tabindex="-1">
 <h1>AI 应用开发与运维 45 天计划<span class="h1sub">今日学习</span></h1>
-<p class="versionline" title="版本 2026-12-15（第 30 版）">版本 2026-12-15（第 30 版）</p>
+<p class="versionline" title="版本 2026-12-15（第 31 版）">版本 2026-12-15（第 31 版）</p>
 <div class="savealert" id="saveAlert" role="alert" hidden></div>
 <div class="startchoice" id="startChoice" hidden>
 <p><b>第一次来？先选你的开始方式</b>（之后随时能在下方「备份与设置」里改开始日期，进度不丢）：</p><p class="minibadge">前提：需要一台能用终端的电脑（Windows 装 WSL2）、GitHub 与 B 站账号、每天约 4–5 小时。还没备齐就先「自选开始日期」或「先预览计划」，按下方「开始前环境预检」备好再开始。</p>
@@ -708,7 +722,7 @@ section{padding-top:24px}
 <div>
 <h3 id="guide-0">顶部导航条（页面最上方一排）</h3>
 <ul>
-<li><b>今日学习 / 使用说明 / 计划总览 / API 设置 / 环境预检 / 7个阶段 / 每周复盘 / 45天逐日计划 / 笔记汇总 / 面试：</b>都是跳转链接，顺序与页面从上到下一致，点哪个就滚动到对应部分，不会打开新页面。手机上这排可以左右滑动。最终项目、投递策略、岗位调研背景、避坑取舍不在导航里，往下滚动就能看到。</li>
+<li><b>今日学习 / 使用说明 / 计划总览 / API 设置 / 环境预检 / 7个阶段 / 每周复盘 / 45天逐日计划 / 笔记汇总 / 面试 / 模拟面试：</b>都是跳转链接，顺序与页面从上到下一致，点哪个就滚动到对应部分，不会打开新页面。手机上这排可以左右滑动。最终项目、投递策略、岗位调研背景、避坑取舍不在导航里，往下滚动就能看到。</li>
 </ul>
 <h3 id="guide-1">今日学习驾驶舱（首屏，第一眼看到的框）</h3>
 <ul>
@@ -816,6 +830,7 @@ section{padding-top:24px}
 <li><b>笔记卡片里的证据链接：</b>点开跳到你填的证据地址。</li>
 <li><b>岗位调研背景（折叠条）：</b>点开看 27 个 JD 样本和结论；里面的<b>全部/可切入/中小集成外包/大厂平台</b>按钮是按梯队筛选岗位卡片，卡片上的来源链接跳到原始 JD（历史样本，投递前以官方页为准）。</li>
 <li><b>面试高频题（每道题一行）：</b>点题目展开参考答法，再点收起。</li>
+<li><b>模拟面试官问答：</b>97 道题只给问题、不给答案，按项目和基础分组折叠，点组名展开看题；点「随机抽一题」会从全部题目里抽一道显示，像面试官随机提问。先自己口头答完，再找 AI 或同学陪练点评，不要先偷看答案。</li>
 <li><b>最终项目 / 投递策略 / 避坑取舍：</b>纯说明区，没有按钮，收尾投递前看。</li>
 </ul>
 </div>
@@ -984,6 +999,14 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 <div id="qaList"></div>
 </section>
 
+<section id="mock">
+<h2>模拟面试官问答</h2>
+<p class="sub">这里只有问题，没有答案。先自己口头答完（建议录音），再找 AI 或同学陪练点评；答不上来的，记下题号，回到对应天的学习内容补。标注「学完再练」的组，等学完对应周再打开。</p>
+<div class="mockbar"><button type="button" id="mockDrawBtn">随机抽一题</button><span class="sub" style="margin:0">从全部 97 题里随机抽一道，像面试官突然提问。</span></div>
+<div class="mockdraw" id="mockDraw" hidden aria-live="polite"><p class="mockgroup" id="mockDrawGroup"></p><p class="mockq" id="mockDrawQ"></p></div>
+<div id="mockList"></div>
+</section>
+
 <section id="pitfalls">
 <h2>避坑与取舍</h2>
 <div class="cols">
@@ -1008,6 +1031,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </section>
 
 <footer>
+<p style="margin:0 0 10px">版本 2026-12-15（第 31 版，模拟面试）：计划后面新增「模拟面试官问答」区，97 道题按项目与基础分组，只给问题不给答案，可随机抽题模拟面试官提问；先自己口头答完，再找 AI 或同学陪练点评。不改变学习流程、进度格式与任何打勾数据。第 30 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-15（第 30 版，计划调整）：第 11 天 90 分钟「最小 HTML 页面用 fetch 读取流」等时替换为 Streamlit 流式聊天工具（chat_input/chat_message/write_stream 包一层第 10 天 /chat），资源链接换 Streamlit 官方文档；总时长、FastAPI/SSE 后端学习与第 30 天原生演示页不变。不改变学习流程、进度格式与任何打勾数据。第 29 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 29 版，界面优化，已随第 30 版合并发布）：独立复查修复：打印样式最终校正（深色模式打印不再白字白纸）、手机端比例条与标题不再裁切折行、日卡列表边框逻辑修正、分隔线加深、视频区焦点环对比补足，残留的终端式眉标与薄荷色按钮一并去除。不改变学习流程、进度格式与任何打勾数据。第 28 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 28 版，界面优化，本地整改，已随第 29 版合并发布）：收尾统一：浮动条按钮圆角、浏览器主题色与分享图同步纸面风格，资源链接改细线分隔，页脚改粗线收束，打印样式与新版式对齐。不改变学习流程、进度格式与任何打勾数据。第 27 版及更早的全部功能保留。</p>
@@ -2995,7 +3019,7 @@ function downloadProgressBackup(prefix){
     progressCopy.startDate=null;progressCopy.startDateConfirmed=false;progressCopy.startDateUpdatedAt=0;
   }
   progressCopy.lastExport=exportedAt;
-  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-15-v30',exportedAt:exportedAt,progress:progressCopy};
+  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-15-v31',exportedAt:exportedAt,progress:progressCopy};
   var _now=new Date(),_pad=function(n){return (n<10?'0':'')+n;};
   var name=(prefix||'ai45-progress-')+todayStr().replace(/-/g,'')+'-'+_pad(_now.getHours())+_pad(_now.getMinutes())+_pad(_now.getSeconds())+'.json';
   var ok=downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name);
@@ -3682,6 +3706,22 @@ b.classList.add('on');b.setAttribute('aria-pressed','true');renderJD(b.dataset.f
   });
 })();
 
+var MOCK_QA=[{"name": "学习网站项目", "when": "现在就能练", "qs": ["介绍一下这个项目。", "为什么不用 React/Vue 框架？", "没有后端，进度存哪？有什么局限？", "API Key 存在浏览器里安全吗？", "CSP 是什么，你为什么加？", "Python 判题怎么在浏览器跑？为什么用 Worker？", "多标签页同时打开会出什么问题，你怎么解决？", "导入进度文件有什么安全风险？", "17 轮整改都改了什么？举几个真问题。", "部署流程是怎样的？", "UI 改版为什么做、参考了什么？", "视频为什么手机和电脑不一样？", "这个网站最大的技术难点是什么？", "如果让你重做/继续做，下一步做什么？", "这个项目里 AI 帮了多少，你自己的贡献是什么？"]}, {"name": "Nebula 比赛项目", "when": "现在就能练", "qs": ["介绍这个项目和你的角色。", "你具体提交了什么？", "渲染循环（Render Loop）是什么？", "悬臂同步转动的问题是怎么回事、怎么修的？", "对数螺旋悬臂是什么，为什么星系用它？", "差速自转是什么意思？", "团队怎么协作？Git 流程是怎样的？", "音频引擎是你做的吗？", "这个项目学到了什么？", "性能怎么保证？粒子很多会不会卡？", "为什么用浏览器做而不是 Unity 等引擎？", "如果重做，你会改什么？"]}, {"name": "《人格置换机》获奖作品", "when": "现在就能练", "qs": ["介绍这个作品。", "创意是怎么来的？", "你负责什么？", "用了什么工具和技术？", "制作流程是怎样的？", "和队友意见不一致怎么办？", "指导老师给了什么帮助？", "这个奖项的含金量/赛道竞争如何？", "这个经历对你找 AI 开发实习有什么帮助？", "如果重做会改什么？"]}, {"name": "Streamlit 工具与 RAG 项目", "when": "学完对应周再练（第 11 天起 / 第 15 天起）", "qs": ["Streamlit 是什么，为什么用它不用 Vue？", "你的聊天工具数据流是怎样的？", "SSE 和普通 HTTP 响应有什么区别？", "流式中途断网/模型报错怎么处理？", "RAG 是什么，为什么不用模型直接答？", "文档切分怎么切，切太大太小有什么问题？", "Embedding 是什么？", "向量检索和关键词检索（BM25）区别，为什么混合？", "重排序 Rerank 做什么？", "怎么评估 RAG 做得好不好？", "引用来源怎么实现？", "工具调用小功能是怎么做的？", "成本怎么控制？", "部署形态是怎样的？", "这个项目最大的难点/坑是什么？"]}, {"name": "Python 基础", "when": "第 1 周学完再练", "qs": ["函数参数 *args 和 **kwargs 是什么？", "列表和元组、字典和集合区别？", "文件读写要注意什么？", "异常处理怎么写才不掩盖问题？", "虚拟环境 venv 是干什么的？", "requests 发请求的基本写法？", "JSON 和 Python 字典怎么互转？", "生成器 yield 有什么用？"]}, {"name": "HTTP / API", "when": "第 1 周学完再练", "qs": ["GET 和 POST 区别？", "常见状态码？", "Header 里常放什么？", "什么是 RESTful 接口？", "HTTPS 比 HTTP 多了什么？", "SSE 和 WebSocket 区别？", "接口超时和重试怎么设计？"]}, {"name": "大模型 API 与提示词", "when": "第 2 周学完再练", "qs": ["token 是什么？", "上下文窗口是什么，超了怎么办？", "温度 temperature 是什么？", "system/user/assistant 三种消息区别？", "提示词优化的基本方法？", "结构化输出怎么保证可解析？", "模型幻觉是什么，怎么缓解？", "调用大模型 API 的费用与限流意识？"]}, {"name": "FastAPI", "when": "第 2 周学完再练", "qs": ["FastAPI 一个接口怎么写？", "Pydantic 做什么？", "同步和异步接口区别？", "统一错误处理怎么做？", "CORS 是什么？"]}, {"name": "RAG 全链路", "when": "第 3–4 周学完再练", "qs": ["RAG 五步是什么？", "向量数据库存什么、怎么查？", "切分重叠 overlap 为什么需要？", "检索不准先查什么？", "BM25 是什么？", "评估指标有哪些？", "RAG 和微调怎么选？"]}, {"name": "Docker / Linux / 监控压测", "when": "第 2、6 周学完再练", "qs": ["镜像和容器区别？", "Dockerfile 常见指令？", "数据卷 volume 干什么？", "Compose 解决什么？", "Linux 排障常用命令？", "服务打不开怎么定位？", "Nginx 反向代理做什么？", "Ollama 和 vLLM 区别？", "压测看哪些指标？", "Prometheus+Grafana 分工？"]}];
+(function(){
+var list=document.getElementById('mockList');if(!list)return;
+function escT(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+list.innerHTML=MOCK_QA.map(function(g){
+return '<details class="mockfold"><summary>'+escT(g.name)+'（'+g.qs.length+' 题）<span class="mockwhen">'+escT(g.when)+'</span></summary><ol>'+g.qs.map(function(q){return '<li>'+escT(q)+'</li>';}).join('')+'</ol></details>';
+}).join('');
+var flat=[];MOCK_QA.forEach(function(g){g.qs.forEach(function(q,qi){flat.push([g.name,q,qi+1]);});});
+var last=-1;
+document.getElementById('mockDrawBtn').addEventListener('click',function(){
+var i;do{i=Math.floor(Math.random()*flat.length);}while(flat.length>1&&i===last);last=i;
+var box=document.getElementById('mockDraw');box.hidden=false;
+document.getElementById('mockDrawGroup').textContent='面试官提问 · '+flat[i][0]+' · 第 '+flat[i][2]+' 题';
+document.getElementById('mockDrawQ').textContent=flat[i][1];
+});
+})();
 var QA=[
 ["用一分钟介绍你的项目（开场第一问）","按第 43 天定稿的故事讲：<b>问题</b>（知识库问答要带引用、可评估）→<b>方案</b>（文档切分、混合检索+重排、流式回答标注引用、一个工具调用功能）→<b>数据</b>（30 题测试集优化前后命中率/引用正确率）→<b>部署</b>（Docker Compose 一键启动、云部署、监控与压测报告）。最后落一句你投这个方向的原因，数字只报自己测过的。"],
 ["工具调用 / Agent 你是怎么做的？","第 26 天的功能：模型按工具描述决定调哪个工具、传什么参数，服务端校验参数后执行、把结果回喂模型再生成回答。讲清三点：<b>工具描述怎么写</b>、<b>参数校验与超时</b>、<b>失败时怎么兜底</b>（重试/降级/明确告知）。不夸大成复杂 Agent 框架。"],
