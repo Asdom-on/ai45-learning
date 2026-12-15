@@ -646,6 +646,7 @@ section{padding-top:24px}
 
 /* ===== v31 模拟面试官问答 ===== */
 .mockbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.mockbar select{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit;padding:8px 10px}
 .mockbar button{border-radius:6px;font-weight:700;min-height:44px;padding:10px 18px;cursor:pointer;font:inherit;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
 .mockdraw{border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--panel);border-radius:4px;padding:16px 18px;margin:0 0 16px}
 .mockdraw .mockgroup{color:var(--muted);font-size:13px;margin:0 0 6px}
@@ -656,7 +657,7 @@ section{padding-top:24px}
 .mockfold>summary .mockwhen{color:var(--muted);font-weight:400;font-size:13px}
 .mockfold ol{margin:4px 0 16px;padding-left:26px}
 .mockfold li{margin:8px 0;line-height:1.7}
-@media print{.mockbar button{display:none!important}.mockfold>ol{display:block!important}}
+@media print{.mockbar{display:none!important}.mockfold:not([open])>ol{display:none!important}}
 </style>
 </head>
 <body>
@@ -669,7 +670,7 @@ section{padding-top:24px}
 
 <div class="cockpit" id="cockpit" tabindex="-1">
 <h1>AI 应用开发与运维 45 天计划<span class="h1sub">今日学习</span></h1>
-<p class="versionline" title="版本 2026-12-15（第 31 版）">版本 2026-12-15（第 31 版）</p>
+<p class="versionline" title="版本 2026-12-15（第 32 版）">版本 2026-12-15（第 32 版）</p>
 <div class="savealert" id="saveAlert" role="alert" hidden></div>
 <div class="startchoice" id="startChoice" hidden>
 <p><b>第一次来？先选你的开始方式</b>（之后随时能在下方「备份与设置」里改开始日期，进度不丢）：</p><p class="minibadge">前提：需要一台能用终端的电脑（Windows 装 WSL2）、GitHub 与 B 站账号、每天约 4–5 小时。还没备齐就先「自选开始日期」或「先预览计划」，按下方「开始前环境预检」备好再开始。</p>
@@ -726,7 +727,7 @@ section{padding-top:24px}
 </ul>
 <h3 id="guide-1">今日学习驾驶舱（首屏，第一眼看到的框）</h3>
 <ul>
-<li><b>打印 / 存 PDF：</b>用浏览器打印即可，打印版会自动展开全部 45 天并隐藏 API 设置区与按钮，适合打纸质清单。<b>深色模式</b>跟随系统设置自动切换，本页没有单独开关。打开某一天后地址栏会变成 #day-天数，可收藏或分享直达那一天。</li>
+<li><b>打印 / 存 PDF：</b>用浏览器打印即可，打印版会自动展开全部 45 天并隐藏 API 设置区与按钮，适合打纸质清单；模拟面试 97 题不会自动展开打印，手动展开哪组就印哪组。<b>深色模式</b>跟随系统设置自动切换，本页没有单独开关。打开某一天后地址栏会变成 #day-天数，可收藏或分享直达那一天。</li>
 <li><b>版本行：</b>一行短文本告诉你现在打开的是哪一版（手机上只显示一行，完整版本说明在页脚），和最新版对不上就是旧链接/旧文件，刷新或换新文件。</li>
 <li><b>第一次打开的开始方式选择（只出现一次）：</b>还没选过开始方式、还没有任何学习进度、开始日期也未确认时，驾驶舱顶部会出现「从今天开始学 / 自选开始日期 / 先预览计划」三选一；选过之后不再出现，只要已有学习进度或已确认开始日期也不会出现（本地存过空进度或重置归零后从没选过的人，仍会看到一次）。选错了没关系，开始日期随时能在「备份与设置」里改，进度不丢。未确认前页面只按滚动示例日期（打开页面约一周后）展示，示例日期不会被存成你的开始日期，也不会在导出文件里冒充已确认；打勾、写笔记都不会自动确认开始日期，只有你点「按这个日期排 45 天」「从今天开始」或导入一份已确认日期的备份才算确认。</li>
 <li><b>备份与设置（手机上默认折叠）：</b>导出/导入进度、日历提醒、重置、开始日期和打卡日历都收在这里，点标题展开；电脑上直接显示。首屏只留继续学习、打开今天、今日打卡、分享本站和落后提示。</li>
@@ -830,7 +831,7 @@ section{padding-top:24px}
 <li><b>笔记卡片里的证据链接：</b>点开跳到你填的证据地址。</li>
 <li><b>岗位调研背景（折叠条）：</b>点开看 27 个 JD 样本和结论；里面的<b>全部/可切入/中小集成外包/大厂平台</b>按钮是按梯队筛选岗位卡片，卡片上的来源链接跳到原始 JD（历史样本，投递前以官方页为准）。</li>
 <li><b>面试高频题（每道题一行）：</b>点题目展开参考答法，再点收起。</li>
-<li><b>模拟面试官问答：</b>97 道题只给问题、不给答案，按项目和基础分组折叠，点组名展开看题；点「随机抽一题」会从全部题目里抽一道显示，像面试官随机提问。先自己口头答完，再找 AI 或同学陪练点评，不要先偷看答案。</li>
+<li><b>模拟面试官问答：</b>97 道题只给问题、不给答案，按项目和基础分组折叠，点组名展开看题；点「随机抽一题」会按所选范围抽一道显示（默认「现在就能练」37 题，也可切到全部 97 题），像面试官随机提问。先自己口头答完，再找 AI 或同学陪练点评，不要先偷看答案。</li>
 <li><b>最终项目 / 投递策略 / 避坑取舍：</b>纯说明区，没有按钮，收尾投递前看。</li>
 </ul>
 </div>
@@ -1002,8 +1003,8 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 <section id="mock">
 <h2>模拟面试官问答</h2>
 <p class="sub">这里只有问题，没有答案。先自己口头答完（建议录音），再找 AI 或同学陪练点评；答不上来的，记下题号，回到对应天的学习内容补。标注「学完再练」的组，等学完对应周再打开。</p>
-<div class="mockbar"><button type="button" id="mockDrawBtn">随机抽一题</button><span class="sub" style="margin:0">从全部 97 题里随机抽一道，像面试官突然提问。</span></div>
-<div class="mockdraw" id="mockDraw" hidden aria-live="polite"><p class="mockgroup" id="mockDrawGroup"></p><p class="mockq" id="mockDrawQ"></p></div>
+<div class="mockbar"><button type="button" id="mockDrawBtn">随机抽一题</button><label class="sub" style="margin:0">抽题范围 <select id="mockScope" aria-label="随机抽题范围"><option value="now" selected>现在就能练（37 题）</option><option value="all">全部 97 题</option></select></label><span class="sub" style="margin:0">像面试官突然提问，先口头答完再看下一题。</span></div>
+<div class="mockdraw" id="mockDraw" aria-live="polite"><p class="mockgroup" id="mockDrawGroup">面试官提问</p><p class="mockq" id="mockDrawQ">点「随机抽一题」，面试官开始提问。</p></div>
 <div id="mockList"></div>
 </section>
 
@@ -1031,6 +1032,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </section>
 
 <footer>
+<p style="margin:0 0 10px">版本 2026-12-15（第 32 版，小瑕疵整改）：页脚学习资源链接数与实际对齐（79 条、74 个唯一链接，2026-12-15 逐个核查全部可达）；模拟面试随机抽题可选择范围（现在就能练 37 题 / 全部 97 题，默认现在就能练），抽题框常驻以便读屏首次播报；打印不再自动展开 97 道模拟题（手动展开哪组印哪组）；第 45 天模拟面试任务指向模拟面试区抽题，面试答法与 README 同步 Streamlit 表述。不改变学习流程、进度格式与任何打勾数据。第 31 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-15（第 31 版，模拟面试）：计划后面新增「模拟面试官问答」区，97 道题按项目与基础分组，只给问题不给答案，可随机抽题模拟面试官提问；先自己口头答完，再找 AI 或同学陪练点评。不改变学习流程、进度格式与任何打勾数据。第 30 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-15（第 30 版，计划调整）：第 11 天 90 分钟「最小 HTML 页面用 fetch 读取流」等时替换为 Streamlit 流式聊天工具（chat_input/chat_message/write_stream 包一层第 10 天 /chat），资源链接换 Streamlit 官方文档；总时长、FastAPI/SSE 后端学习与第 30 天原生演示页不变。不改变学习流程、进度格式与任何打勾数据。第 29 版及更早的全部功能保留。</p>
 <p style="margin:0 0 10px">版本 2026-12-14（第 29 版，界面优化，已随第 30 版合并发布）：独立复查修复：打印样式最终校正（深色模式打印不再白字白纸）、手机端比例条与标题不再裁切折行、日卡列表边框逻辑修正、分隔线加深、视频区焦点环对比补足，残留的终端式眉标与薄荷色按钮一并去除。不改变学习流程、进度格式与任何打勾数据。第 28 版及更早的全部功能保留。</p>
@@ -1059,7 +1061,7 @@ LLM_API_KEY=（只写在你本地 .env 里）</pre>
 </details>
 <b>未核实 / 局限</b>
 <ul>
-<li>岗位调研为 2026-12-11 的索引检索样本，JD 与薪资以投递时官方页面为准（JD 链接为历史样本，未做逐个存活核查）。逐日计划共 78 条学习资源（73 个唯一链接，其中 70 个唯一链接已于 2026-12-12 逐个核查状态码、跳转落点与页面标题），核查中 6 个已替换：Requests 中文文档（404）改英文官方文档、3 个 LangChain 旧概念页（跳转总览）改新文档对应页、Uvicorn 改新站 uvicorn.dev、Ubuntu 文档改直达 docs.ubuntu.com；其余 64 个当时均可正常打开且内容对题；另有 3 个唯一链接为后来补充、未纳入那次核查。文档版本仍以打开时为准。</li>
+<li>岗位调研为 2026-12-11 的索引检索样本，JD 与薪资以投递时官方页面为准（JD 链接为历史样本，未做逐个存活核查）。逐日计划共 79 条学习资源（74 个唯一链接，已于 2026-12-15 逐个核查，全部可正常打开；其中部分链接会跳转到文档新地址，落点仍为对应主题）。文档版本仍以打开时为准。</li>
 <li>DeepSeek / 智谱 / Kimi / 阶跃 / 华为 / 京东的 AI 运维专岗 JD 原文未核实到；一线初级薪资无可靠大样本统计，文中区间为标注的推断。</li>
 <li>站内视频于 2026-12-13 通过 B 站公开接口逐个核实：45 天共 33 个不同视频，视频 ID 与分 P 均存在、标题与当天主题对题（40 天对题，5 天为标注的阶段替代）。视频为第三方公开教学内容，版权归原作者，B 站下架或改名时以原站为准。Python 站内练习由 Pyodide 在浏览器本地运行，首次加载需联网。</li>
 <li>vLLM 在 Windows 原生环境支持有限，计划安排在 WSL2/Linux 下跑小模型一次；若本地跑不通，用云 GPU 短租替代并留记录，不为它卡住进度。</li>
@@ -1128,7 +1130,7 @@ var DAYS=[
 ["K8s 一次真实部署与故障演练","aux",["用 kind/minikube 建本地集群，写 Deployment/Service/ConfigMap 部署应用（本地镜像先 kind load docker-image 导入并设 imagePullPolicy: Never，API Key 用 Secret 不要放 ConfigMap）（2小时）","演练：删 Pod 看自愈、改错镜像看回滚、停模型服务看告警与日志定位（90分钟）","写第一次故障复盘（删 Pod 自愈）：现象→定位→恢复→改进（30分钟）","写第二次故障复盘（改错镜像回滚）并把 YAML 与两份复盘提交仓库（45分钟，可延后：超载时移到第 43 天与文档定稿合并做）"],[["Kubernetes 官方文档","https://kubernetes.io/zh-cn/docs/"],["kind 官方站","https://kind.sigs.k8s.io/"]],"能在 K8s 部署、回滚应用；第一次故障复盘完整，第二次复盘可延后到第 43 天与文档定稿合并补齐。"],
 ["文档与项目故事定稿","main",["README 终稿：问题、方案、架构、数据、部署、压测、复盘链接（2小时）","写项目讲稿：3 分钟版与 10 分钟版各一份（90分钟）","整理演示视频与截图，确保链接可访问（45分钟）","清理仓库敏感信息与无用文件（30分钟）"],[["GitHub README 指南","https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"]],"项目故事有数字有取舍；所有链接点开可用。"],
 ["两版简历","main",["应用开发版：突出 RAG、接口、评估数据、工具调用（2小时）","运维版：突出部署、监控、压测、故障复盘、K8s（90分钟）","每条经历自查：环境、个人职责、量化结果齐全（45分钟）","用目标岗位关键词逐条对照修改（30分钟，可延后：超载时移到第 45 天投递前补）"],[["超级简历 WonderCV","https://www.wondercv.com/"],["GitHub README 指南","https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"],["国家大学生就业服务平台","https://www.ncss.cn/"]],"两版简历各一页、每条能被追问三层且答得出。"],
-["模拟面试与开始投递","main",["按下方高频题自问自答录音，重点练 RAG 归因与故障排查（2小时）","整理投递名单：远程应用开发岗优先，建投递表（60分钟）","投出第一批 5–10 家并记录 JD 高频词（60分钟）","写 45 天总结：做到了什么、下一步补什么（30分钟）"],[["牛客网面经","https://www.nowcoder.com/"],["BOSS直聘","https://www.zhipin.com/"],["智联招聘","https://www.zhaopin.com/"],["国家大学生就业服务平台","https://www.ncss.cn/"]],"完成一轮模拟面试并复盘；第一批投递已发出，投递表在运转。"]
+["模拟面试与开始投递","main",["用下方「模拟面试官问答」区随机抽题自问自答录音（先抽现在就能练，再切全部 97 题），重点练 RAG 归因与故障排查（2小时）","整理投递名单：远程应用开发岗优先，建投递表（60分钟）","投出第一批 5–10 家并记录 JD 高频词（60分钟）","写 45 天总结：做到了什么、下一步补什么（30分钟）"],[["牛客网面经","https://www.nowcoder.com/"],["BOSS直聘","https://www.zhipin.com/"],["智联招聘","https://www.zhaopin.com/"],["国家大学生就业服务平台","https://www.ncss.cn/"]],"完成一轮模拟面试并复盘；第一批投递已发出，投递表在运转。"]
 ];
 
 var LINE={main:"主线·应用开发",aux:"辅线·运维部署",base:"共同底座"};
@@ -3019,7 +3021,7 @@ function downloadProgressBackup(prefix){
     progressCopy.startDate=null;progressCopy.startDateConfirmed=false;progressCopy.startDateUpdatedAt=0;
   }
   progressCopy.lastExport=exportedAt;
-  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-15-v31',exportedAt:exportedAt,progress:progressCopy};
+  var data={app:'ai45-learning',version:1,pageVersion:'2026-12-15-v32',exportedAt:exportedAt,progress:progressCopy};
   var _now=new Date(),_pad=function(n){return (n<10?'0':'')+n;};
   var name=(prefix||'ai45-progress-')+todayStr().replace(/-/g,'')+'-'+_pad(_now.getHours())+_pad(_now.getMinutes())+_pad(_now.getSeconds())+'.json';
   var ok=downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name);
@@ -3536,7 +3538,7 @@ window.addEventListener('beforeprint',function(){
   var atg=document.getElementById('apiToggleKey');if(atg){atg.textContent='显示 Key';atg.setAttribute('aria-pressed','false');}
   printOpenedDetails=[];
   document.querySelectorAll('details:not([open])').forEach(function(d){
-    if(d.id==='guide'||d.classList.contains('historyfold'))return; /* 说明与版本历史不自动展开打印，用户已展开才打 */
+    if(d.id==='guide'||d.classList.contains('historyfold')||d.classList.contains('mockfold'))return; /* 说明、版本历史与模拟面试不自动展开打印，用户已展开才打 */
     printOpenedDetails.push(d);
     if(false){}
     else if(d.id==='precheckFold'&&typeof setPrecheckOpen==='function')setPrecheckOpen(true);
@@ -3713,13 +3715,18 @@ function escT(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/
 list.innerHTML=MOCK_QA.map(function(g){
 return '<details class="mockfold"><summary>'+escT(g.name)+'（'+g.qs.length+' 题）<span class="mockwhen">'+escT(g.when)+'</span></summary><ol>'+g.qs.map(function(q){return '<li>'+escT(q)+'</li>';}).join('')+'</ol></details>';
 }).join('');
-var flat=[];MOCK_QA.forEach(function(g){g.qs.forEach(function(q,qi){flat.push([g.name,q,qi+1]);});});
-var last=-1;
+var flat=[];MOCK_QA.forEach(function(g){g.qs.forEach(function(q,qi){flat.push([g.name,q,qi+1,g.when]);});});
+var lastQ='';
 document.getElementById('mockDrawBtn').addEventListener('click',function(){
-var i;do{i=Math.floor(Math.random()*flat.length);}while(flat.length>1&&i===last);last=i;
-var box=document.getElementById('mockDraw');box.hidden=false;
-document.getElementById('mockDrawGroup').textContent='面试官提问 · '+flat[i][0]+' · 第 '+flat[i][2]+' 题';
-document.getElementById('mockDrawQ').textContent=flat[i][1];
+var scope=document.getElementById('mockScope');
+var pool=(scope&&scope.value==='all')?flat:flat.filter(function(x){return x[3]==='现在就能练';});
+var i;do{i=Math.floor(Math.random()*pool.length);}while(pool.length>1&&pool[i][1]===lastQ);lastQ=pool[i][1];
+var gEl=document.getElementById('mockDrawGroup'),qEl=document.getElementById('mockDrawQ');
+gEl.textContent='';qEl.textContent='';
+requestAnimationFrame(function(){
+gEl.textContent='面试官提问 · '+pool[i][0]+' · 第 '+pool[i][2]+' 题';
+qEl.textContent=pool[i][1];
+});
 });
 })();
 var QA=[
@@ -3730,7 +3737,7 @@ var QA=[
 ["RAG 回答不准，你怎么定位是检索还是生成的问题？","先看召回片段：<b>片段里没有答案</b>是检索问题（查切分、Embedding、top-k、混合检索权重）；<b>片段有答案但回答错</b>是生成问题（查 Prompt 约束、引用要求、模型能力）。用 30 题测试集量化：Recall@k 看检索，引用正确率与人工评分看生成——这是第 21、24 天你亲手做过的事，直接讲数据。"],
 ["chunk 大小怎么选？Embedding 模型换了要注意什么？","chunk 太小丢上下文、太大稀释相关性并浪费 token；用测试集对比不同大小的命中率再定，并保留重叠与元数据。<b>换 Embedding 模型必须重建全部索引</b>，新旧向量不在同一空间，不能混用。"],
 ["为什么要混合检索和重排序？代价是什么？","向量检索擅长语义、弱于专有名词与编号的精确匹配，BM25 正好互补，RRF 融合排序。重排序用 cross-encoder 对粗召回精排，精度更高但<b>增加延迟与算力</b>——讲你第 22–23 天测出的命中率与延迟变化。"],
-["流式输出怎么实现？用户中途断开怎么办？","服务端用 SSE/StreamingResponse 逐块返回，前端 fetch 读流逐字渲染，优化的是<b>首 token 延迟</b>带来的体感。断开时服务端捕获异常、停止生成、记录日志，避免白耗 token。"],
+["流式输出怎么实现？用户中途断开怎么办？","服务端用 SSE/StreamingResponse 逐块返回；前端分两层：第 11 天 Streamlit 工具用 write_stream 承接生成器逐字显示，第 30 天原生演示页用 fetch 读流逐字渲染。优化的是<b>首 token 延迟</b>带来的体感。断开时服务端捕获异常、停止生成、记录日志，避免白耗 token。"],
 ["模型 API 超时/限流/挂了，你的应用怎么办？","分层兜底：超时与重试（带退避）、限流保护、错误提示、必要时切本地 Ollama 降级。日志里凭请求 ID 能定位是上游、网络还是自己代码的问题（第 32 天做过）。"],
 ["Docker 镜像与容器区别？Compose 解决了什么？","镜像是只读模板、容器是运行实例；Compose 用一份 YAML 编排多服务、网络、数据卷与健康检查，实现一键启动与环境一致。顺带讲 .dockerignore 与镜像瘦身。"],
 ["Linux：CPU 100% / 磁盘满 / 端口占用怎么查？","<b>CPU：</b><code>top</code> 定位进程→线程→日志。<b>磁盘：</b><code>df -h</code>→<code>du</code> 找大文件；删了不释放是进程还持有句柄。<b>端口：</b><code>ss -tlnp</code>。答要点：命令 + 定位顺序 + 先止血。"],

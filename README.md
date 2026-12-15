@@ -2,7 +2,7 @@
 
 在线学习页：https://asdom-on.github.io/ai45-learning/
 
-45 天双线学习计划：主线 AI 应用开发（FastAPI、大模型 API、RAG 项目），辅线 AI 运维与模型部署（Docker、Ollama/vLLM、监控、压测、Kubernetes）。每天 4–5 小时，任务打勾、Python 练习判题、验收与笔记都在一页完成；视频电脑上站内播放，手机上主要跳 Bilibili App/原站观看后回来打勾。
+45 天双线学习计划：主线 AI 应用开发（FastAPI、大模型 API、Streamlit 轻量工具、RAG 项目），辅线 AI 运维与模型部署（Docker、Ollama/vLLM、监控、压测、Kubernetes）。每天 4–5 小时，任务打勾、Python 练习判题、验收与笔记都在一页完成；计划后面有 97 道只给问题不给答案的模拟面试官问答，可随机抽题练习。视频电脑上站内播放，手机上主要跳 Bilibili App/原站观看后回来打勾。
 
 ## 数据与隐私
 
